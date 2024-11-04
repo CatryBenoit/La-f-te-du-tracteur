@@ -1,0 +1,35 @@
+[
+  {
+    "idQuestion": 1,
+    "typequestion" : 1,
+    "Question": "Quelle est la capitale de la France?",
+    "response": "Paris"
+  },
+  {
+    "idQuestion": 2,
+    "typequestion" : 3,
+    "Question": "Quel est le plus grand océan du monde?",
+    "response": "Océan Pacifique"
+  },
+  {
+    "idQuestion": 1,
+    "typequestion" : 1,
+    "Question": "Combien de continents y a-t-il sur Terre?",
+    "response": "7"
+  },
+  {
+    "idQuestion": 3,
+    "typequestion" : 2,
+    "Question": "test5 de continents y a-t-il sur Terre?",
+    "response": "7"
+  },
+  {
+  "idQuestion": 3,
+    "typequestion" : 2,
+  "Question": "test4 de continents y a-t-il sur Terre?",
+  "response": "7"
+}
+
+]
+
+

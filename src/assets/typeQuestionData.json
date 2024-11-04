@@ -1,0 +1,14 @@
+[
+  {
+    "idTypeQuestion": 1,
+    "LabelTypeQuestion": "type 1"
+  },
+  {
+    "idTypeQuestion": 2,
+    "LabelTypeQuestion": "type 2"
+  },
+  {
+    "idTypeQuestion": 3,
+    "LabelTypeQuestion": "type 3"
+  }
+]
