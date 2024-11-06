@@ -25,7 +25,7 @@
 
 <script>
 import { ref, onMounted } from 'vue';
-import faqData from '@/assets/faqData.json';
+import faqData from '@/assets/FaqData.json';
 import typeQuestionData from '@/assets/typeQuestionData.json';
 
 export default {

@@ -1,7 +1,7 @@
 import Vue from 'vue'
 import VueRouter from 'vue-router'
 import HomeView from '../views/HomeView.vue'
-import FAQ from "@/components/FAQ.vue";
+import FAQ from "../components/FAQ.vue";
 
 Vue.use(VueRouter)
 
@@ -24,7 +24,8 @@ const routes = [
     name: 'FAQ',
     component: FAQ
   }
-];
+
+]
 
 const router = new VueRouter({
   mode: 'history',
