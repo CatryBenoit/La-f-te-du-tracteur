@@ -2,6 +2,8 @@ import Vue from 'vue'
 import VueRouter from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 import FAQ from "../components/FAQ.vue";
+import BoutiquePage from "@/components/BoutiquePage.vue";
+import Accueil from "@/components/Accueil.vue";
 
 Vue.use(VueRouter)
 
@@ -23,6 +25,16 @@ const routes = [
     path: '/FAQ',
     name: 'FAQ',
     component: FAQ
+  },
+  {
+    path: '/Boutique',
+    name: 'BoutiquePage',
+    component: BoutiquePage
+  },
+  {
+    path: '/Accueil',
+    name: 'Accueil',
+    component: Accueil
   }
 
 ]

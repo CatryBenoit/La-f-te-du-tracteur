@@ -61,7 +61,7 @@ export default {
 
 <style>
 .faq-container {
-  max-width: 600px;
+  max-width: 1200px;
   margin: auto;
 }
 
@@ -101,13 +101,15 @@ export default {
 .response {
   margin-top: 20px;
   color: #333;
+  text-align: justify;
 }
 
 .type-label {
-  font-size: 24px;
+  font-size: 48px;
   font-weight: bold;
-  margin-top: 20px;
+  margin-top: 40px;
   margin-bottom: 10px;
   color: #555;
+  display: flex;
 }
 </style>

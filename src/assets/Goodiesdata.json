@@ -1,0 +1,23 @@
+[
+  {
+    "IdGoudies": 1,
+    "LabelGoodies": "type 1",
+    "prix": "15",
+    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer gravida non neque vel laoreet. Aenean velit elit, consectetur ac quam a, condimentum accumsan lorem. Nunc in erat non erat vestibulum tempor id pulvinar ex. Aenean mi sem, gravida vitae dignissim vitae, auctor vitae dui. Fusce quis accumsan nisl, quis vulputate turpis. Cras eget fermentum leo, sit amet eleifend est. Nullam non lectus vitae massa semper efficitur.",
+    "imagegoodie": "/imagegoodies.png"
+  },
+  {
+    "IdGoudies": 2,
+    "LabelGoodies": "type 3",
+    "prix": "17",
+    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer gravida non neque vel laoreet. Aenean velit elit, consectetur ac quam a, condimentum accumsan lorem. Nunc in erat non erat vestibulum tempor id pulvinar ex. Aenean mi sem, gravida vitae dignissim vitae, auctor vitae dui. Fusce quis accumsan nisl, quis vulputate turpis. Cras eget fermentum leo, sit amet eleifend est. Nullam non lectus vitae massa semper efficitur.",
+    "imagegoodie": "/imagegoodies.png"
+  },
+  {
+    "IdGoudies": 3,
+    "LabelGoodies": "type 3",
+    "prix": "17",
+    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer gravida non neque vel laoreet. Aenean velit elit, consectetur ac quam a, condimentum accumsan lorem. Nunc in erat non erat vestibulum tempor id pulvinar ex. Aenean mi sem, gravida vitae dignissim vitae, auctor vitae dui. Fusce quis accumsan nisl, quis vulputate turpis. Cras eget fermentum leo, sit amet eleifend est. Nullam non lectus vitae massa semper efficitur.",
+    "imagegoodie": "/imagegoodies.png"
+  }
+]
