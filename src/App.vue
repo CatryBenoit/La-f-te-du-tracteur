@@ -1,19 +1,16 @@
 <template>
   <div id="app">
-    <nav>
-      <Navbar />
-
-    </nav>
+    <NavBar />
     <router-view/>
   </div>
 </template>
 
 <script>
-import Navbar from './components/AppNavbar.vue';
+import NavBar from "@/components/NavBar.vue";
 
 export default {
   components: {
-    Navbar
+    NavBar
   }
 };
 </script>

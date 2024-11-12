@@ -1,7 +1,7 @@
 import Vue from 'vue'
 import VueRouter from 'vue-router'
 import HomeView from '../views/HomeView.vue'
-import FAQ from "../components/FAQ.vue";
+import FAQ from "../views/FAQ.vue";
 import BoutiquePage from "@/components/BoutiquePage.vue";
 import Accueil from "@/components/Accueil.vue";
 
