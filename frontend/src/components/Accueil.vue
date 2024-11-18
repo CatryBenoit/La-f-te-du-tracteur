@@ -1,29 +1,66 @@
 <template>
   <div class="home-page">
     <section class="hero-section">
-     <!-- <img src="@/assets/tractor-event.jpg" alt="Fête du Tracteur" class="hero-image" /> -->
+      <!-- <img src="@/assets/tractor-event.jpg" alt="Fête du Tracteur" class="hero-image" /> -->
       <div class="hero-text">
         <h1>La Fête du Tracteur </h1>
         <p>
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer gravida non neque vel laoreet. Aenean velit elit, consectetur ac quam a, condimentum accumsan lorem. Nunc in erat non erat vestibulum tempor id pulvinar ex. Aenean mi sem, gravida vitae dignissim vitae, auctor vitae dui. Fusce quis accumsan nisl, quis vulputate turpis. Cras eget fermentum leo, sit amet eleifend est. Nullam non lectus vitae massa semper efficitur.         </p>
+          Bienvenue à La Fête du Tracteur, une célébration unique en son genre dédiée au monde agricole et à la
+          convivialité villageoise!
+        </p>
       </div>
     </section>
 
     <section class="event-description">
       <h2>À propos de l'événement</h2>
+      <img src="../assets/image_presentation.jpg" style="width: 35%">
+      <h3>Une journée inoubliable</h3>
       <p>
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer gravida non neque vel laoreet. Aenean velit elit, consectetur ac quam a, condimentum accumsan lorem. Nunc in erat non erat vestibulum tempor id pulvinar ex. Aenean mi sem, gravida vitae dignissim vitae, auctor vitae dui. Fusce quis accumsan nisl, quis vulputate turpis. Cras eget fermentum leo, sit amet eleifend est. Nullam non lectus vitae massa semper efficitur.       </p>
+        <strong>Plongez dans l’univers rural à travers :</strong><br>
+        <ul>
+          <li><strong>Un défilé de tracteurs anciens</strong>, témoins d’une riche histoire.</li>
+          <li><strong>Une course de tracteurs à pédales</strong>, pour les plus jeunes.</li>
+          <li><strong>Une ambiance festive,</strong> rythmée par des animations, de la musique et de la bonne humeur.
+          </li>
+        </ul>
+      </p>
+      <img src="../assets/course_tracteur_pedales.png" style="width: 35%; margin-right: 10px">
+      <img src="../assets/course_tracteur_pedales_2.png" style="width: 35%">
       <p>
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer gravida non neque vel laoreet. Aenean velit elit, consectetur ac quam a, condimentum accumsan lorem. Nunc in erat non erat vestibulum tempor id pulvinar ex. Aenean mi sem, gravida vitae dignissim vitae, auctor vitae dui. Fusce quis accumsan nisl, quis vulputate turpis. Cras eget fermentum leo, sit amet eleifend est. Nullam non lectus vitae massa semper efficitur.       </p>
+        Cet événement se déroulera à <strong>La Sommette</strong>, charmant village de 245 habitants.
+        Avec près de <strong>3000 visiteurs attendus</strong>, la rue principale se transforme pour accueillir cet
+        événement marquant.
+      </p>
+      <img src="../assets/la_sommette.jpg" style="width: 30%">
+      <h3>Pourquoi participer ?</h3>
+      <p>
+        <ul>
+          <li><strong>Originalité :</strong> Une fête atypique qui sort de l’ordinaire.</li>
+          <li><strong>Partage :</strong> Découvrez ou redécouvrez le monde agricole en famille.</li>
+          <li><strong>Activités pour tous :</strong> Spectacles, ateliers interactifs, et espace buvette/restauration.
+          </li>
+          <li>
+            <ul><strong>Services exclusifs :</strong>
+              <li>Réservez vos repas ou inscrivez vos enfants à la course.</li>
+              <li>Participez au défilé ou exposez vos produits en tant que commerçant.</li>
+              <li>Explorez notre carte interactive pour ne rien manquer de l’événement.</li>
+            </ul>
+          </li>
+        </ul>
+        La Fête du Tracteur, c’est <strong>un mélange de tradition et de modernité</strong> au service d’une expérience authentique et
+        chaleureuse.
+
+        Rendez-vous à La Sommette pour une journée qui ne manquera pas de laisser des souvenirs impérissables !
+      </p>
     </section>
 
     <!-- Section pour afficher plusieurs photos -->
     <section class="photo-gallery">
       <h2>Galerie Photo</h2>
       <div class="photo-box">
-       <!-- <img src="@/assets/tractor1.jpg" alt="Photo 1" class="photo-item" />
-        <img src="@/assets/tractor2.jpg" alt="Photo 2" class="photo-item" />
-        <img src="@/assets/tractor3.jpg" alt="Photo 3" class="photo-item" /> -->
+        <!-- <img src="@/assets/tractor1.jpg" alt="Photo 1" class="photo-item" />
+         <img src="@/assets/tractor2.jpg" alt="Photo 2" class="photo-item" />
+         <img src="@/assets/tractor3.jpg" alt="Photo 3" class="photo-item" /> -->
       </div>
     </section>
   </div>
@@ -82,10 +119,18 @@ export default {
 }
 
 .event-description p {
+  text-align: justify;
   font-size: 1.2em;
   line-height: 1.6;
   max-width: 800px;
-  margin: 0 auto;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.event-description h3 {
+  margin-top: 20px;
 }
 
 /* Section de la galerie photo */

@@ -16,7 +16,7 @@ app.use(logMiddleware);
 
 // Routes
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpecs));
-app.use("/api/users", userRouter);
+app.use('/api/users', userRouter);
 app.use('/api/parade', paradeRouter);
 
 app.listen (PORT);
