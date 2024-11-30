@@ -4,6 +4,8 @@ import HomeView from '../views/HomeView.vue'
 import FAQ from "../views/FAQ.vue";
 import BoutiquePage from "@/components/BoutiquePage.vue";
 import Accueil from "@/components/Accueil.vue";
+import Map from "@/views/MapVue.vue"
+
 
 Vue.use(VueRouter)
 
@@ -35,6 +37,11 @@ const routes = [
     path: '/Accueil',
     name: 'Accueil',
     component: Accueil
+  },
+  {
+    path:'/Map',
+    Name: 'Map',
+    component: Map
   }
 
 ]
