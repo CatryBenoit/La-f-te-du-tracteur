@@ -19,23 +19,23 @@
         <!-- Right aligned nav items -->
         <b-navbar-nav class="ml-auto">
 
-          <b-nav-item-dropdown text="Lang" right>
+          <b-nav-item-dropdown text="Langue" right>
             <b-dropdown-item href="#">FR</b-dropdown-item>
             <b-dropdown-item href="#">EN</b-dropdown-item>
           </b-nav-item-dropdown>
 
           <b-nav-item-dropdown right>
             <template #button-content>
-              <em>User</em>
+              <em>Utilisateur</em>
             </template>
             <!-- Afficher les éléments selon l'état de connexion -->
             <template v-if="isLoggedIn">
-              <b-dropdown-item href="/Profile">Profile</b-dropdown-item>
-              <b-dropdown-item @click="logout">Sign Out</b-dropdown-item>
+              <b-dropdown-item href="/Profile">Profil</b-dropdown-item>
+              <b-dropdown-item @click="logout">Se déconnecter</b-dropdown-item>
             </template>
             <template v-else>
-              <b-dropdown-item href="/Login">Sign In</b-dropdown-item>
-              <b-dropdown-item href="/register">Register</b-dropdown-item>
+              <b-dropdown-item href="/Login">Se connecter</b-dropdown-item>
+              <b-dropdown-item href="/register">S'inscrire</b-dropdown-item>
             </template>
           </b-nav-item-dropdown>
         </b-navbar-nav>
