@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "name": "Burger du fermier",
+    "description": "Un burger savoureux préparé avec des produits locaux, servi avec des frites croustillantes.",
+    "price": 12.50,
+    "image": "/images_repas/Burger.jpg"
+  },
+  {
+    "id": 2,
+    "name": "Salade campagnarde",
+    "description": "Une salade fraîche avec des légumes de saison, du fromage de chèvre et des noix.",
+    "price": 9.00,
+    "image": "/images_repas/salade.png"
+  },
+  {
+    "id": 3,
+    "name": "Tractor Grill",
+    "description": "Une généreuse assiette de viande grillée (steak, saucisse, poulet), accompagnée de pommes de terre sautées.",
+    "price": 15.00,
+    "image": "/images_repas/gril.jpg"
+  },
+  {
+    "id": 4,
+    "name": "Assiette végétarienne",
+    "description": "Un plat équilibré avec des légumes rôtis, du riz basmati et une sauce aux herbes.",
+    "price": 10.50,
+    "image": "https://via.placeholder.com/300x200.png?text=Assiette+v%C3%A9g%C3%A9tarienne"
+  },
+  {
+    "id": 5,
+    "name": "Dessert gourmand",
+    "description": "Un trio de desserts : tarte aux pommes, mousse au chocolat et panna cotta à la vanille.",
+    "price": 6.50,
+    "image": "https://via.placeholder.com/300x200.png?text=Dessert+gourmand"
+  },
+  {
+    "id": 6,
+    "name": "Boisson artisanale",
+    "description": "Un choix de boissons artisanales : cidre local, bière de la ferme ou jus de pommes frais.",
+    "price": 4.00,
+    "image": "https://via.placeholder.com/300x200.png?text=Boisson+artisanale"
+  }
+]
