@@ -24,8 +24,38 @@
           </li>
         </ul>
       </p>
-      <img src="../assets/course_tracteur_pedales.png" style="width: 35%; margin-right: 10px">
-      <img src="../assets/course_tracteur_pedales_2.png" style="width: 35%">
+      <!--<img src="../assets/course_tracteur_pedales.png" style="width: 35%; margin-right: 10px">
+      <img src="../assets/course_tracteur_pedales_2.png" style="width: 35%">-->
+
+      <div class="container">
+        <div class="row">
+          <!-- Colonne gauche : Carrousel -->
+          <div class="col-md-6">
+            <b-carousel
+                id="carousel-fade"
+                style="text-shadow: 0px 0px 2px #000"
+                fade
+                indicators
+                img-width="1024"
+                img-height="480"
+                @sliding-end="onSlideChange"
+            >
+              <b-carousel-slide
+                  v-for="(slide, index) in slides"
+                  :key="index"
+                  :img-src="slide.imgSrc"
+              ></b-carousel-slide>
+            </b-carousel>
+          </div>
+
+          <!-- Colonne droite : Texte associé -->
+          <div class="col-md-6" style="text-align: justify;">
+            <div v-html="currentCaption"></div>
+          </div>
+        </div>
+      </div>
+
+
       <p>
         Cet événement se déroulera à <strong>La Sommette</strong>, charmant village de 245 habitants.
         Avec près de <strong>3000 visiteurs attendus</strong>, la rue principale se transforme pour accueillir cet
@@ -47,28 +77,53 @@
             </ul>
           </li>
         </ul>
-        La Fête du Tracteur, c’est <strong>un mélange de tradition et de modernité</strong> au service d’une expérience authentique et
+        La Fête du Tracteur, c’est <strong>un mélange de tradition et de modernité</strong> au service d’une expérience
+        authentique et
         chaleureuse.
 
         Rendez-vous à La Sommette pour une journée qui ne manquera pas de laisser des souvenirs impérissables !
       </p>
     </section>
 
-    <!-- Section pour afficher plusieurs photos -->
-    <section class="photo-gallery">
-      <h2>Galerie Photo</h2>
-      <div class="photo-box">
-        <!-- <img src="@/assets/tractor1.jpg" alt="Photo 1" class="photo-item" />
-         <img src="@/assets/tractor2.jpg" alt="Photo 2" class="photo-item" />
-         <img src="@/assets/tractor3.jpg" alt="Photo 3" class="photo-item" /> -->
-      </div>
-    </section>
+
   </div>
 </template>
 
 <script>
+import image1 from "@/assets/image_presentation.jpg";
+import image2 from "@/assets/course_tracteur_pedales.png";
+import image3 from "@/assets/buvette.png"
+
+
 export default {
-  name: "HomePage"
+  name: "HomePage",
+  data() {
+    return {
+      // Liste des diapositives
+      slides: [
+        {
+          caption: "<h3>Un défilé de tracteurs anciens</h3><br>Un défilé de plus de 150 tracteurs anciens, véritables morceaux du patrimoine agricole.</p>",
+          imgSrc: image1,
+        },
+        {
+          caption: "<h3>Une course de tracteurs à pédales pour les plus jeunes</h3><br>Une course de tracteurs à pédales conviviales saura ravir les jeunes futurs défileurs!",
+          imgSrc: image2,
+        },
+        {
+          caption: "<h3>N'ayez pas peur d'avoir soif !</h3><br>Nos équipes sont là pour vous ravitailler toute la journée !",
+          imgSrc: image3,
+        },
+      ],
+      // Texte affiché dans la colonne droite
+      currentCaption: "First Slide",
+    };
+  },
+  methods: {
+    // Mise à jour du texte lors du changement de diapositive
+    onSlideChange(index) {
+      this.currentCaption = this.slides[index].caption;
+    },
+  },
 };
 </script>
 
@@ -84,13 +139,6 @@ export default {
   padding: 20px;
   margin-bottom: 30px;
   border-radius: 8px;
-}
-
-.hero-image {
-  width: 100%;
-  max-width: 700px;
-  border-radius: 8px;
-  margin-right: 20px;
 }
 
 .hero-text {
@@ -133,34 +181,23 @@ export default {
   margin-top: 20px;
 }
 
-/* Section de la galerie photo */
-.photo-gallery {
-  text-align: center;
-  margin-top: 50px;
+.hero-section {
+  background-image: url('@/assets/plein-les-yeux-1693761180.jpg'); /* Chemin vers votre image */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 100vh; /* Ajustez la hauteur selon vos besoins */
 }
 
-.photo-gallery h2 {
+.hero-section h1 {
+  color: white;
+  font-size: 6em;
+  text-shadow: black 1px 1px 5px;
+}
+
+.hero-section p {
+  color: whitesmoke;
+  text-shadow: black 1px 1px 2px;
   font-size: 2em;
-  margin-bottom: 20px;
-}
-
-.photo-box {
-  display: flex;
-  justify-content: center;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-.photo-item {
-  width: 200px;
-  height: 150px;
-  object-fit: cover;
-  border-radius: 8px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-}
-
-.photo-item:hover {
-  transform: scale(1.05);
-  transition: transform 0.3s;
 }
 </style>
