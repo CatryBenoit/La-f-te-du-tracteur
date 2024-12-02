@@ -9,13 +9,14 @@
       >
         <b-card
             :title="meal.name"
-            :img-src="meal.image"
+            :img-src= "getImagePath(meal.image)"
             :img-alt="meal.name"
             img-top
+            class="text-center h-100"
         >
           <p class="card-text">{{ meal.description }}</p>
           <p><strong>Prix:</strong> {{ meal.price.toFixed(2) }} €</p>
-          <b-button variant="primary" block @click="placeOrder(meal)">Commander</b-button>
+          <b-button class="boutton" variant="primary" block @click="placeOrder(meal)">Commander</b-button>
         </b-card>
       </div>
     </div>
@@ -50,14 +51,21 @@ export default {
   },
   methods: {
     placeOrder(meal) {
-      this.selectedMeal = meal; // Met à jour le plat sélectionné
-      this.isOrderModalVisible = true; // Affiche la modale
+      this.selectedMeal = meal;
+      this.isOrderModalVisible = true;
     },
     confirmOrder() {
-      // Action à effectuer lorsque la commande est confirmée
       console.log(`Commande confirmée pour : ${this.selectedMeal.name}`);
       alert("Votre commande a été prise en compte !");
-      this.isOrderModalVisible = false; // Ferme la modale
+      this.isOrderModalVisible = false;
+    },
+    getImagePath(image) {
+      try {
+        return require(`@/assets${image}`);
+      } catch (e) {
+        console.error("Image introuvable :", image);
+        return "";
+      }
     }
   }
 };
@@ -68,5 +76,8 @@ img {
   width:  100%;
   height: 300px;
   object-fit: cover;
+}
+.boutton{
+  margin-top: auto;
 }
 </style>
