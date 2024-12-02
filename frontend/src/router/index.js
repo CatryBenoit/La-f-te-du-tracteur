@@ -35,6 +35,30 @@ const routes = [
     path: '/Accueil',
     name: 'Accueil',
     component: Accueil
+  },
+
+  // =================== Routes des activités ====================
+  {
+    path: '/Activites',
+    name: 'activities',
+    component: () => import('../views/ActivitiesView.vue'),
+    children: [
+      {
+        path: 'repas',
+        name: 'activite-repas',
+        component: () => import('../views/ActiviteRepas.vue'), // Page pour réserver un repas
+      },
+      {
+        path: 'course-tracteur',
+        name: 'activite-course"tracteur',
+        component: () => import('../views/ActiviteCourseTracteur.vue'), // Page pour inscrire un enfant
+      },
+      {
+        path: 'concours',
+        name: 'activite-concours',
+        component: () => import('../views/ActiviteConcours'), // Page pour participer aux concours
+      }
+    ]
   }
 
 ]
