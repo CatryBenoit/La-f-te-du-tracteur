@@ -15,6 +15,17 @@ async function login(data) {
     return response
 }
 
+async function getAllUsers() {
+    let response = null;
+    try {
+        response = await LocalSource.getAllUsers();
+    } catch (error) {
+        response = {error: 1, status: 404}
+    }
+    return response
+}
+
 export default {
     login,
+    getAllUsers
 }

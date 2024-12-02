@@ -61,7 +61,7 @@ export default {
 };
 </script>
 
-<style>
+<style scoped>
 .faq-container {
   max-width: 600px;
   margin: auto;

@@ -24,12 +24,18 @@
           </b-nav-item-dropdown>
 
           <b-nav-item-dropdown right>
-            <!-- Using 'button-content' slot -->
             <template #button-content>
               <em>User</em>
             </template>
-            <b-dropdown-item href="#">Profile</b-dropdown-item>
-            <b-dropdown-item href="#">Sign Out</b-dropdown-item>
+            <!-- Afficher les éléments selon l'état de connexion -->
+            <template v-if="isLoggedIn">
+              <b-dropdown-item href="/Profile">Profile</b-dropdown-item>
+              <b-dropdown-item @click="logout">Sign Out</b-dropdown-item>
+            </template>
+            <template v-else>
+              <b-dropdown-item href="/Login">Sign In</b-dropdown-item>
+              <b-dropdown-item href="/register">Register</b-dropdown-item>
+            </template>
           </b-nav-item-dropdown>
         </b-navbar-nav>
       </b-collapse>
@@ -38,7 +44,17 @@
 </template>
 
 <script>
+import {mapState, mapActions} from 'vuex';
+
 export default {
-  name: 'NavBar'
+  name: 'NavBar',
+  computed: {
+    ...mapState({
+      isLoggedIn: state => state.user
+    })
+  },
+  methods: {
+    ...mapActions(['login', 'logout'])
+  }
 }
 </script>

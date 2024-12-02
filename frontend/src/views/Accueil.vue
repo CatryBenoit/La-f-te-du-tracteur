@@ -1,9 +1,10 @@
 <template>
-  <div class="home-page">
+  <div class="home-page text-center">
     <section class="hero-section">
       <!-- <img src="@/assets/tractor-event.jpg" alt="Fête du Tracteur" class="hero-image" /> -->
       <div class="hero-text">
-        <h1>La Fête du Tracteur </h1>
+        <h1>La Fête du Tracteur</h1>
+        <h2>Dimanche 7 septembre</h2>
         <p>
           Bienvenue à La Fête du Tracteur, une célébration unique en son genre dédiée au monde agricole et à la
           convivialité villageoise!
@@ -192,6 +193,12 @@ export default {
 .hero-section h1 {
   color: white;
   font-size: 6em;
+  text-shadow: black 1px 1px 5px;
+}
+
+.hero-section h2 {
+  color: white;
+  font-size: 3.5em;
   text-shadow: black 1px 1px 5px;
 }
 

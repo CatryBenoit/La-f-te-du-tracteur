@@ -1,31 +1,68 @@
 <template>
-  <div>
-    <form @submit.prevent="login({username, password})">
-      <div>
-        <label for="username">Nom d'utilisateur:</label>
-        <input type="text" v-model="username" required/>
-      </div>
-      <div>
-        <label for="password">Mot de passe:</label>
-        <input type="password" v-model="password" required/>
-      </div>
-      <button @click="login({username, password})" type="submit">Se connecter</button>
-    </form>
+  <div class="container">
+    <b-form @submit="handleLogin" @reset="onReset">
+      <b-form-group
+          id="input-group-1"
+          label="Nom d'utilisateur"
+          label-for="input-1"
+      >
+        <b-form-input
+            id="input-1"
+            v-model="form.username"
+            type="text"
+            placeholder="Nom d'utilisateur"
+            required
+        ></b-form-input>
+      </b-form-group>
+
+      <b-form-group
+          id="input-group-2"
+          label="Mot de passe"
+          label-for="input-2"
+      >
+        <b-form-input
+            id="input-2"
+            v-model="form.password"
+            type="text"
+            placeholder="Mot de passe"
+            required
+        ></b-form-input>
+      </b-form-group>
+
+      <b-button type="submit" variant="primary">Submit</b-button>
+      <b-button type="reset" variant="danger">Reset</b-button>
+    </b-form>
   </div>
 </template>
 
 <script>
-import {mapActions} from 'vuex';
+import {mapActions, mapGetters} from "vuex"
 
 export default {
+  name: "LoginForm",
   data() {
     return {
-      username: '',
-      password: ''
-    };
+      form: {
+        username: '',
+        password: '',
+      }
+    }
+  },
+  computed: {
+    ...mapGetters(['getUserType']),
   },
   methods: {
-    ...mapActions(['login'])
+    ...mapActions(['login']),
+    async handleLogin() {
+      const success = await this.login({username: this.form.username, password: this.form.password});
+      if (success) {
+        await this.$router.push('/');
+      }
+    },
+    onReset() {
+      this.form.username = ''
+      this.form.password = ''
+    }
   }
 };
 </script>

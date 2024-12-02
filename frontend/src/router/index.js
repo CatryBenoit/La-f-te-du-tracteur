@@ -1,6 +1,5 @@
 import Vue from 'vue'
 import VueRouter from 'vue-router'
-import HomeView from '../views/HomeView.vue'
 import FAQ from "../views/FAQ.vue";
 import BoutiquePage from "@/views/BoutiquePage.vue";
 import Accueil from "@/views/Accueil.vue";
@@ -10,8 +9,7 @@ Vue.use(VueRouter)
 const routes = [
   {
     path: '/',
-    name: 'home',
-    component: HomeView
+    redirect: '/Accueil',
   },
   {
     path: '/about',
@@ -40,6 +38,16 @@ const routes = [
     path: '/Login',
     name: "Login",
     component: () => import( '@/views/LoginView.vue')
+  },
+  {
+    path: '/Provider',
+    name: 'Provider',
+    component: () => import ('@/views/ProviderView.vue')
+  },
+  {
+    path: '/Profile',
+    name: 'Profile',
+    component: () => import('@/views/UserProfile.vue')
   }
 ]
 
