@@ -1,0 +1,23 @@
+[
+  {
+    "title": "Réserver un repas",
+    "description": "Profitez d’un délicieux repas en famille.",
+    "image": "https://via.placeholder.com/300x200.png?text=Repas",
+    "variant": "primary",
+    "path": "/Activites/repas"
+  },
+  {
+    "title": "Course de tracteurs à pédale",
+    "description": "Inscrivez votre enfant à une course excitante !",
+    "image": "https://via.placeholder.com/300x200.png?text=Course",
+    "variant": "success",
+    "path": "/Activites/course-tracteur"
+  },
+  {
+    "title": "Concours et jeux",
+    "description": "Participez à nos jeux concours et gagnez des prix !",
+    "image": "https://via.placeholder.com/300x200.png?text=Concours",
+    "variant": "warning",
+    "path": "/Activites/concours"
+  }
+]
