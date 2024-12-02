@@ -11,9 +11,10 @@
       <b-collapse id="nav-collapse" is-nav>
         <b-navbar-nav>
           <b-nav-item href="/Accueil">Accueil</b-nav-item>
+          <b-nav-item href="/Activites">Activités</b-nav-item>
+          <b-nav-item href="/Map">Carte interactive</b-nav-item>
           <b-nav-item href="/Boutique">Boutique</b-nav-item>
           <b-nav-item href="/FAQ">FAQ</b-nav-item>
-          <b-nav-item href="/Activites">Activités</b-nav-item>
         </b-navbar-nav>
 
         <!-- Right aligned nav items -->

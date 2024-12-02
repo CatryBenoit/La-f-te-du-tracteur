@@ -10,7 +10,6 @@
 
     <!-- Contenu conditionnel -->
     <div v-if="activeTab === 'active'">
-      <p>Votre planning</p>
       <table class="table table-bordered">
         <thead>
         <tr>
@@ -69,8 +68,6 @@
 
 
     <div v-if="activeTab === 'link'">
-      <p>Contenu pour l'onglet Link.</p>
-
       <table class="table table-bordered">
         <thead>
         <tr>
@@ -95,7 +92,6 @@
 
 
     <div v-if="activeTab === 'long-link'">
-      <p>Contenu pour l'onglet Link with a long name.</p>
       <table class="table table-bordered">
         <thead>
         <tr>

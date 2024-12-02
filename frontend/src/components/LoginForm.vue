@@ -23,7 +23,7 @@
         <b-form-input
             id="input-2"
             v-model="form.password"
-            type="text"
+            type="texte"
             placeholder="Mot de passe"
             required
         ></b-form-input>
