@@ -99,7 +99,14 @@ export default {
           nomActivite:"Boutique",
           description:"Un souvenir de la Fête du Tracteur !Découvrez notre boutique avec une sélection d’articles uniques : jouets, vêtements, et accessoires sur le thème du tracteur",
           imagePopup:"boutique.jpeg"
-        },
+        },{
+          id: 5,
+          coords: [47.191847753261214, 6.509701907295282],
+          imageUrl:"tracteur.png",
+          nomActivite:"Tours de trateur",
+          description:"Explorez la campagne en tracteur ! Profitez d’un tour en tracteur pour une escapade tranquille et pittoresque, idéale pour toute la famille.",
+          imagePopup:"tourTrateur.jpeg"
+        }
 
       ]
     };
