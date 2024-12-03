@@ -1,23 +1,26 @@
 [
   {
     "title": "Réserver un repas",
-    "description": "Profitez d’un délicieux repas en famille.",
-    "image": "https://via.placeholder.com/300x200.png?text=Repas",
+    "description": "Profitez d’un délicieux repas en famille. ",
+    "image": "/restauration.jpg",
     "variant": "primary",
+    "texteBouton": "commander",
     "path": "/Activites/repas"
   },
   {
     "title": "Course de tracteurs à pédale",
-    "description": "Inscrivez votre enfant à une course excitante !",
-    "image": "https://via.placeholder.com/300x200.png?text=Course",
+    "description": "Inscrivez votre enfant à une course palpitante !",
+    "image": "/course_tracteur_pedales.png",
     "variant": "success",
+    "texteBouton": "s'inscrire",
     "path": "/Activites/course-tracteur"
   },
   {
     "title": "Concours et jeux",
     "description": "Participez à nos jeux concours et gagnez des prix !",
-    "image": "https://via.placeholder.com/300x200.png?text=Concours",
+    "image": "/concours.jpg",
     "variant": "warning",
+    "texteBouton": "s'inscrire",
     "path": "/Activites/concours"
   }
 ]
