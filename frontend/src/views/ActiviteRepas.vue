@@ -35,11 +35,21 @@
         <p><strong>Prix :</strong> {{ selectedMeal.price ? selectedMeal.price.toFixed(2) : '' }} €</p>
       </div>
     </b-modal>
+    <div>
+      <h2>Panier</h2>
+      <ul>
+        <li v-for="(meal, index) in cart" :key="index">
+          {{ meal.name }} - {{ meal.price }} €
+        </li>
+      </ul>
+      <p v-if="cart.length === 0">Votre panier est vide</p>
+    </div>
   </div>
 </template>
 
 <script>
 import mealsData from '../assets/RepasData.json';
+import {mapActions,mapState} from 'vuex';
 
 export default {
   data() {
@@ -49,14 +59,29 @@ export default {
       selectedMeal: {} // Stocke les informations du plat sélectionné
     };
   },
+  computed: {
+    ...mapState("activites", ["cart"]) // Liaison directe avec l'état Vuex
+  },
   methods: {
+    ...mapActions('activites', ['addMealToCart']),
+
     placeOrder(meal) {
-      this.selectedMeal = meal;
-      this.isOrderModalVisible = true;
+      this.selectedMeal = meal; // Stocke le plat sélectionné pour la confirmation
+      this.isOrderModalVisible = true; // Affiche la modale
+      console.log("Plat sélectionné:", meal);
     },
     confirmOrder() {
-      console.log(`Commande confirmée pour : ${this.selectedMeal.name}`);
-      alert("Votre commande a été prise en compte !");
+      console.log("Plat sélectionné avant ajout au panier :", this.selectedMeal);
+
+      this.addMealToCart(this.selectedMeal)
+          .then(() => {
+            console.log("Plat ajouté au panier via Vuex :", this.selectedMeal);
+            console.log("État du panier après ajout :", this.$store.state.activites.cart);
+          })
+          .catch((error) => {
+            console.error("Erreur lors de l'ajout au panier :", error);
+          });
+
       this.isOrderModalVisible = false;
     },
     getImagePath(image) {
@@ -70,6 +95,7 @@ export default {
   }
 };
 </script>
+
 <style scoped>
 img {
   float: left;
@@ -77,7 +103,7 @@ img {
   height: 300px;
   object-fit: cover;
 }
-.boutton{
+.boutton {
   margin-top: auto;
 }
 </style>
