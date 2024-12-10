@@ -18,49 +18,18 @@
         </tr>
         </thead>
         <tbody>
-        <tr>
-          <th scope="row">8h</th>
-          <td></td>
-        </tr>
-        <tr>
-          <th scope="row">9h</th>
-          <td></td>
-        </tr>
-        <tr>
-          <th scope="row">10h</th>
-          <td></td>
-        </tr>
-        <tr>
-          <th scope="row">11h</th>
-          <td></td>
-        </tr>
-        <tr>
-          <th scope="row">12h</th>
-          <td>Repas</td>
-        </tr>
-        <tr>
-          <th scope="row">13h</th>
-          <td></td>
-        </tr>
-        <tr>
-          <th scope="row">14h</th>
-          <td>Défilé</td>
-        </tr>
-        <tr>
-          <th scope="row">15h</th>
-          <td></td>
-        </tr>
-        <tr>
-          <th scope="row">16h</th>
-          <td></td>
-        </tr>
-        <tr>
-          <th scope="row">17h</th>
-          <td></td>
-        </tr>
-        <tr>
-          <th scope="row">18h</th>
-          <td></td>
+        <tr v-for="(activity, hour) in user.planning" :key="hour">
+          <td>{{ hour }}:00</td>
+          <td>{{ activity }}</td>
+          <td>
+            <div class="d-flex justify-content-end">
+              <b-button-group>
+                <b-button v-if="activity" squared variant="outline-primary" @click="editActivity(hour)">Modifier</b-button>
+                <b-button v-if="activity" squared variant="outline-danger" @click="deleteActivity(hour)">Supprimer</b-button>
+                <b-button v-if="!activity" squared variant="outline-success" @click="addActivity(sessionStorage.getItem(login), hour, 'new event')">Ajouter</b-button>
+              </b-button-group>
+            </div>
+          </td>
         </tr>
         </tbody>
       </table>
@@ -69,22 +38,22 @@
 
     <div v-if="activeTab === 'link'">
       <table class="table table-bordered">
-        <thead>
-        <tr>
-          <th>ID</th>
-          <th>Login</th>
-          <th>Nom</th>
-          <th>Prénom</th>
-          <th>Email</th>
-        </tr>
-        </thead>
         <tbody>
         <tr>
-          <td>{{ user.name }}</td>
+          <th scope="row">Nom</th>
           <td>{{ user.login }}</td>
+        </tr>
+        <tr>
+          <th scope="row">Name</th>
           <td>{{ user.name }}</td>
+        </tr>
+        <tr>
+          <th scope="row">FirstName</th>
           <td>{{ user.firstName }}</td>
-          <td>{{ user.mail || user.email }}</td>
+        </tr>
+        <tr>
+          <th scope="row">E-mail</th>
+          <td>{{ user.email || user.mail }}</td>
         </tr>
         </tbody>
       </table>
@@ -122,7 +91,7 @@
 </template>
 
 <script>
-import {getAllUsers, getUserByLogin} from '@/datasource/dataController'
+import {getAllUsers, getUserByLogin, getPlanning, addPlanningEvent} from '@/datasource/dataController'
 
 export default {
   data() {
@@ -132,11 +101,13 @@ export default {
       users: [],
       user: null,
       login: sessionStorage.getItem('login'),
-    };
+      planning: this.getUserPlanning(sessionStorage.getItem('login')),
+    }
   },
   mounted() {
     this.fetchUsers();
     this.fetchUserByLogin();
+    this.getUserPlanning();
   },
   methods: {
     setActiveTab(tabName) {
@@ -155,6 +126,21 @@ export default {
         console.log(this.user);
       } catch (error) {
         console.error('Error fetching user:', error);
+      }
+    },
+    async getUserPlanning(login) {
+      try {
+        this.planning = await getPlanning(login);
+        console.log(this.planning);
+      } catch (error) {
+        console.error('Error fetching plannning:', error);
+      }
+    },
+    async addActivity(login, hour, event) {
+      try {
+        await addPlanningEvent(login, hour, event);
+      } catch (error) {
+        console.error('Error adding planning event:', error);
       }
     }
   }

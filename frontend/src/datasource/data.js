@@ -6,7 +6,20 @@ let users = [{
     "password": "$2a$10$WkJFz5ZbSBUSwt5hK0fGYeAPqdGKTp2V3Hse/nAYe493bBfgNyfNy",
     "mail": "user@1.com",
     "session": "",
-    "role": "visiteur"
+    "role": "visiteur",
+    "planning": {
+        "8": "fg",
+        "9": "",
+        "10": "",
+        "11": "",
+        "12": "",
+        "13": "",
+        "14": "",
+        "15": "",
+        "16": "",
+        "17": "",
+        "18": ""
+    }
 }, {
     "id": 2,
     "login": "user2",
@@ -15,7 +28,20 @@ let users = [{
     "password": "$2a$10$WkJFz5ZbSBUSwt5hK0fGYeAPqdGKTp2V3Hse/nAYe493bBfgNyfNy",
     "mail": "user@2.com",
     "session": "",
-    "role": "prestataire"
+    "role": "prestataire",
+    "planning": {
+        "8": "",
+        "9": "",
+        "10": "",
+        "11": "",
+        "12": "",
+        "13": "",
+        "14": "",
+        "15": "",
+        "16": "",
+        "17": "",
+        "18": ""
+    }
 },{
     "id": 3,
     "name": "3",
@@ -24,7 +50,20 @@ let users = [{
     "lastName": "user",
     "email": "user@3.com",
     "session": "",
-    "role": "admin"
+    "role": "admin",
+    "planning": {
+        "8": "",
+        "9": "",
+        "10": "",
+        "11": "",
+        "12": "",
+        "13": "",
+        "14": "",
+        "15": "",
+        "16": "",
+        "17": "",
+        "18": ""
+    }
 }]
 
 export {

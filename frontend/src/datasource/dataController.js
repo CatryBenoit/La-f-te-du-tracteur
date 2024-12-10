@@ -40,6 +40,15 @@ function login(data) {
     }
 }
 
+export function getPlanning(login) {
+    let user = users.find(e => e.login === login)
+    if (!user) {
+        return {error: 1, status: 404, data: 'incorrect login'}
+    }
+    console.log(user.planning)
+    return user.planning;
+}
+
 export function getUserByLogin(login) {
     return users.find(user => user.login === login);
 }
@@ -48,6 +57,12 @@ export function getAllUsers() {
     return users;
 }
 
+export function addPlanningEvent(login, hour, event) {
+    let user = users.find(user => user.login === login);
+    user.planning.hour = event;
+    console.log(user.planning.hour);
+}
+
 export default {
-    login, getUserByLogin, getAllUsers,
+    login, getUserByLogin, getAllUsers, getPlanning
 }
