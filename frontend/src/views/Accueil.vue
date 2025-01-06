@@ -84,6 +84,11 @@
 
         Rendez-vous à La Sommette pour une journée qui ne manquera pas de laisser des souvenirs impérissables !
       </p>
+
+      <div class="newsletter-section">
+        <h3>Restez informé des dernières actualités !</h3>
+        <NewsLetterForm @subscribe-newsletter="handleSubscription" />
+      </div>
     </section>
 
 
@@ -91,13 +96,18 @@
 </template>
 
 <script>
+import axios from "axios";
 import image1 from "@/assets/image_presentation.jpg";
 import image2 from "@/assets/course_tracteur_pedales.png";
 import image3 from "@/assets/buvette.png"
+import NewsLetterForm from "@/components/NewsLetterForm.vue";
 
 
 export default {
   name: "HomePage",
+  components: {
+    NewsLetterForm,
+  },
   data() {
     return {
       // Liste des diapositives
@@ -123,6 +133,20 @@ export default {
     // Mise à jour du texte lors du changement de diapositive
     onSlideChange(index) {
       this.currentCaption = this.slides[index].caption;
+    },
+    handleSubscription(email) {
+      console.log("E-mail reçu dans handleSubscription :", email);
+      // Appeler une API backend pour gérer l'abonnement
+      axios
+          .post("http://localhost:3000/api/newsletter/subscribe", { email })
+          .then((response) => {
+            console.log("Réponse backend :", response.data);
+            alert("Abonnement réussi ! Les e-mails ont été envoyés.");
+          })
+          .catch((error) => {
+            console.error("Erreur lors de l'inscription :", error);
+            alert("Une erreur est survenue lors de l'inscription. Veuillez réessayer.");
+          });
     },
   },
 };
@@ -207,4 +231,20 @@ export default {
   text-shadow: black 1px 1px 2px;
   font-size: 2em;
 }
+
+.newsletter-section {
+  text-align: center;
+  padding: 20px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  margin-top: auto;
+}
+
+.home-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  justify-content: space-between;
+}
+
 </style>
