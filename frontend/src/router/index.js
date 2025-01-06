@@ -1,6 +1,6 @@
 import Vue from 'vue'
 import VueRouter from 'vue-router'
-import FAQ from "../views/FAQ.vue";
+import FAQ from "@/views/FAQ.vue";
 import BoutiquePage from "@/views/BoutiquePage.vue";
 import Accueil from "@/views/Accueil.vue";
 
@@ -14,10 +14,7 @@ const routes = [
     {
         path: '/about',
         name: 'about',
-        // route level code-splitting
-        // this generates a separate chunk (about.[hash].js) for this route
-        // which is lazy-loaded when the route is visited.
-        component: () => import(/* webpackChunkName: "about" */ '../views/AboutView.vue')
+        component: () => import('@/views/AboutView.vue')
     },
     {
         path: '/FAQ',
@@ -62,22 +59,22 @@ const routes = [
     {
         path: '/Activites',
         name: 'activities',
-        component: () => import('../views/ActivitiesView.vue'),
+        component: () => import('@/views/ActivitiesView.vue'),
         children: [
             {
                 path: 'repas',
                 name: 'activity-meal',
-                component: () => import('../views/ActiviteRepas.vue'), // Page pour réserver un repas
+                component: () => import('@/views/ActiviteRepas.vue'), // Page pour réserver un repas
             },
             {
                 path: 'course-tracteur',
                 name: 'activity-tractor-race',
-                component: () => import('../views/ActiviteCourseTracteur.vue'), // Page pour inscrire un enfant
+                component: () => import('@/views/ActiviteCourseTracteur.vue'), // Page pour inscrire un enfant
             },
             {
                 path: 'concours',
                 name: 'activity-contests',
-                component: () => import('../views/ActiviteConcours.vue'), // Page pour participer aux concours
+                component: () => import('@/views/ActiviteConcours.vue'), // Page pour participer aux concours
             }
         ]
     }
