@@ -52,6 +52,11 @@ const routes = [
         component: () => import('@/views/MapVue.vue')
     },
     {
+        path: '/InscriptionDefiler',
+        name: 'InscriptionDefiler',
+        component: () => import ('@/views/InscriptionDefiler.vue')
+    },
+    {
         path: '/Activites',
         name: 'activities',
         component: () => import('@/views/ActivitiesView.vue'),
