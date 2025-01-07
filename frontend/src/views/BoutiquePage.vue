@@ -22,27 +22,29 @@
 <script>
 import goodiesData from '@/assets/Goodiesdata.json';
 import ProductDetails from './Goodies.vue';
+import { mapActions } from 'vuex';
 
 export default {
   components: { ProductDetails },
   data() {
-    console.log(goodiesData);
     return {
       goodies: goodiesData,
-      selectedProduct: null // Produit actuellement sélectionné
+      selectedProduct: null, // Produit actuellement sélectionné
     };
   },
   methods: {
+    ...mapActions("activites", ["addGoodieToCart"]),
     acheter(goodie) {
-      alert(`Vous avez choisi d'acheter: ${goodie.LabelGoodies} pour ${goodie.prix} €`);
-      // plutart
+      this.addGoodieToCart(goodie); // Ajoute le goodie au panier via Vuex
+      alert(`Vous avez ajouté "${goodie.LabelGoodies}" au panier.`);
     },
     selectProduct(product) {
       this.selectedProduct = product; // Définit le produit sélectionné
-    }
-  }
+    },
+  },
 };
 </script>
+
 <style scoped>
 .grid-container {
   display: flex;

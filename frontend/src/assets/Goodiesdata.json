@@ -4,20 +4,23 @@
     "LabelGoodies": "Mug Tractoriste du dimanche",
     "prix": "12",
     "description": "Ce mug robuste arbore un dessin humoristique d’un tracteur dans un champ. Idéal pour commencer la journée avec un bon café avant de grimper sur le tracteur !",
-    "image": "/images_goodies/mug_tractoriste.jpg"
+    "image": "/images_goodies/mug_tractoriste.jpg",
+    "type": "goodie"
   },
   {
     "IdGoudies": 2,
     "LabelGoodies": "Casquette Champion des Labours",
     "prix": "17",
     "description": " Une casquette réglable brodée avec un petit tracteur et le texte Champion des Labours. Parfaite pour protéger du soleil en plein champ ou pour se la jouer stylé à la fête.",
-    "image": "/images_goodies/casquette.jpg"
+    "image": "/images_goodies/casquette.jpg",
+    "type": "goodie"
   },
   {
     "IdGoudies": 3,
     "LabelGoodies": "Miniature de tracteur en métal",
     "prix": "65",
     "description": " Une réplique miniature 1/32 du JOHN DEERE 6250R W7836 WIKING. Un incontournable pour les collectionneurs ou les amateurs de belles mécaniques agricoles.",
-    "image": "/images_goodies/tracteur_miniature.jpg"
+    "image": "/images_goodies/tracteur_miniature.jpg",
+    "type": "goodie"
   }
 ]

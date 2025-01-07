@@ -12,7 +12,7 @@
       >
         <b-card
             :title="activity.title"
-            :img-src="activity.image"
+            :img-src="getImagePath(activity.image)"
             img-alt="Image de l'activité"
             img-top
             class="text-center h-100"
@@ -20,11 +20,12 @@
           <p class="mb-2">{{ activity.description }}</p>
           <b-button
               :variant="activity.variant"
-              class="w-100"
+              class="custom-button"
               @click="goToActivity(activity.path)"
           >
-            S'inscrire
+            {{ activity.texteBouton }}
           </b-button>
+
         </b-card>
       </b-col>
     </b-row>
@@ -48,12 +49,25 @@ export default {
     goToActivity(path) {
       this.$router.push(path); // Redirige vers la route spécifiée
     },
+    getImagePath(image) {
+      return require(`@/assets${image}`);
+    }
   },
 };
 </script>
 
 <style scoped>
-h1 {
-  font-weight: bold;
+img {
+  float: left;
+  width:  100%;
+  height: 300px;
+  object-fit: cover;
+}
+
+/* Aligne le bouton en bas */
+.custom-button {
+  margin-top: auto;
+  width: 100%; /* Assure un bouton plein largeur */
+  align-self: end;
 }
 </style>

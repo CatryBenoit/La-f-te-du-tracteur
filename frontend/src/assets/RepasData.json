@@ -25,20 +25,21 @@
     "name": "Assiette végétarienne",
     "description": "Un plat équilibré avec des légumes rôtis, du riz basmati et une sauce aux herbes.",
     "price": 10.50,
-    "image": "https://via.placeholder.com/300x200.png?text=Assiette+v%C3%A9g%C3%A9tarienne"
+    "image": "/images_repas/vegan.jpg"
   },
   {
     "id": 5,
     "name": "Dessert gourmand",
     "description": "Un trio de desserts : tarte aux pommes, mousse au chocolat et panna cotta à la vanille.",
     "price": 6.50,
-    "image": "https://via.placeholder.com/300x200.png?text=Dessert+gourmand"
+    "image": "/images_repas/tarte_pomme.jpeg"
   },
   {
     "id": 6,
     "name": "Boisson artisanale",
     "description": "Un choix de boissons artisanales : cidre local, bière de la ferme ou jus de pommes frais.",
     "price": 4.00,
-    "image": "https://via.placeholder.com/300x200.png?text=Boisson+artisanale"
+    "image": "/images_repas/biere.jpeg"
   }
 ]
+

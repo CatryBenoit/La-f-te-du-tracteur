@@ -77,6 +77,16 @@ const routes = [
                 component: () => import('@/views/ActiviteConcours.vue'), // Page pour participer aux concours
             }
         ]
+    },
+    {
+        path: '/Panier',
+        name: 'Panier',
+        component: () => import('@/views/PanierView.vue')
+    },
+    {
+        path: "/commande",
+        name: "OrderForm",
+        component: ()=> import('@/views/OrderForm.vue')
     }
 ]
 

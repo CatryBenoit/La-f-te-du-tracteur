@@ -3,6 +3,7 @@ import Vuex from 'vuex'
 import VuexPersist from 'vuex-persist';
 
 import Services from "@/services/services"
+import activites from "./activites";
 
 Vue.use(Vuex)
 
@@ -55,6 +56,6 @@ export default new Vuex.Store({
         }
     },
     modules: {
-
+        activites
     }
 });
