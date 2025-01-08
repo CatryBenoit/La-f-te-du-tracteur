@@ -2,6 +2,7 @@
   <div class="signup-form">
     <h1>Formulaire d'inscription - Défilé de Tracteurs</h1>
     <form @submit.prevent="handleSubmit">
+      <!-- Prénom -->
       <div class="form-group">
         <label for="firstName">Prénom :</label>
         <input
@@ -14,6 +15,7 @@
         <span class="error" v-if="errors.firstName">{{ errors.firstName }}</span>
       </div>
 
+      <!-- Nom -->
       <div class="form-group">
         <label for="lastName">Nom :</label>
         <input
@@ -26,6 +28,7 @@
         <span class="error" v-if="errors.lastName">{{ errors.lastName }}</span>
       </div>
 
+      <!-- Email -->
       <div class="form-group">
         <label for="email">Adresse Email :</label>
         <input
@@ -38,6 +41,7 @@
         <span class="error" v-if="errors.email">{{ errors.email }}</span>
       </div>
 
+      <!-- Modèle du tracteur -->
       <div class="form-group">
         <label for="tractorModel">Modèle de votre tracteur :</label>
         <input
@@ -50,6 +54,7 @@
         <span class="error" v-if="errors.tractorModel">{{ errors.tractorModel }}</span>
       </div>
 
+      <!-- Image du tracteur (optionnelle) -->
       <div class="form-group">
         <label for="tractorImage">Image de votre tracteur (optionnelle) :</label>
         <input
@@ -60,6 +65,7 @@
         />
       </div>
 
+      <!-- Bouton de soumission -->
       <button type="submit">S'inscrire</button>
     </form>
   </div>
@@ -73,7 +79,7 @@ export default {
         firstName: 'Gege',
         lastName: 'Lefermier',
         email: 'Gegedu90@gmail.com',
-        tractorModel: 'Valtra',
+        tractorModel: 'Valtra S 353 double wheel',
         tractorImage: null,
       },
       errors: {
@@ -123,15 +129,32 @@ export default {
       }
     },
 
-    handleSubmit() {
+    async handleSubmit() {
       this.validateField('firstName');
       this.validateField('lastName');
       this.validateField('email');
       this.validateField('tractorModel');
 
       if (!this.errors.firstName && !this.errors.lastName && !this.errors.email && !this.errors.tractorModel) {
-        alert('Inscription réussie !');
-        console.log('Données du formulaire :', this.form);
+        try {
+          const response = await fetch('http://localhost:3000/api/inscriptions', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(this.form),
+          });
+
+          if (!response.ok) {
+            const error = await response.json();
+            alert(`Erreur : ${error.error}`);
+          } else {
+            const result = await response.json();
+            alert(result.message);
+            console.log('Données soumises :', this.form);
+          }
+        } catch (err) {
+          console.error('Erreur réseau :', err);
+          alert('Erreur réseau. Veuillez réessayer plus tard.');
+        }
       } else {
         alert('Veuillez corriger les erreurs avant de soumettre.');
       }
