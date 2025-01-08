@@ -25,7 +25,40 @@ async function getAllUsers() {
     return response
 }
 
+async function getAllActivite() {
+    let response = null;
+    try {
+        response = await LocalSource.getAllActivite();
+    } catch (error) {
+        response = {error: 1, status: 404}
+    }
+    return response
+}
+
+async function getAllEmplacement() {
+    let response = null;
+    try {
+        response = await LocalSource.getAllEmplacement();
+    } catch (error) {
+        response = {error: 1, status: 404}
+    }
+    return response
+}
+
+async function getAlltypesactivite() {
+    let response = null;
+    try {
+        response = await LocalSource.getAlltypesactivite();
+    } catch (error) {
+        response = {error: 1, status: 404}
+    }
+    return response
+}
+
 export default {
     login,
-    getAllUsers
+    getAllUsers,
+    getAllActivite,
+    getAllEmplacement,
+    getAlltypesactivite
 }

@@ -1,6 +1,9 @@
 //const bcrypt = require('bcryptjs')
 import {users} from "@/datasource/data";
-import {v4 as uuid} from 'uuid'
+import {activites} from "@/datasource/data";
+import {emplacements} from "@/datasource/data";
+import {types_activite} from "@/datasource/data";
+import {v4 as uuid} from 'uuid';
 
 function login(data) {
     if ((!data.username) || (!data.password)) {
@@ -62,7 +65,24 @@ export function addPlanningEvent(login, hour, event) {
     user.planning.hour = event;
     console.log(user.planning.hour);
 }
-
+export function getAllActivite(){
+    let act = activites;
+    console.log("ok1")
+    console.log(act);
+    return act;
+}
+export function getAllEmplacement(){
+    let empl = emplacements;
+    console.log("ok emplacement")
+    console.log(empl);
+    return empl;
+}
+export function getAlltypesactivite() {
+    let type = types_activite;
+    console.log("ok types_activite")
+    console.log(type);
+    return type;
+}
 export default {
-    login, getUserByLogin, getAllUsers, getPlanning
+    login, getUserByLogin, getAllUsers, getPlanning, getAllActivite,getAllEmplacement, getAlltypesactivite
 }
