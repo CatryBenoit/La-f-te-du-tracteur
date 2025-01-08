@@ -70,10 +70,10 @@ export default {
   data() {
     return {
       form: {
-        firstName: '',
-        lastName: '',
-        email: '',
-        tractorModel: '',
+        firstName: 'Gege',
+        lastName: 'Lefermier',
+        email: 'Gegedu90@gmail.com',
+        tractorModel: 'Valtra',
         tractorImage: null,
       },
       errors: {
