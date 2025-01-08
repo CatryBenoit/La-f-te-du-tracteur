@@ -19,6 +19,5 @@ app.use(cors());
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpecs));
 app.use('/api/users', userRouter);
 app.use('/api/parade', paradeRouter);
-app.use("/api/newsletter", newsletterRouter);
 
 app.listen (PORT);
