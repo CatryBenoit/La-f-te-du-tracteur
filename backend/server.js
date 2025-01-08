@@ -7,7 +7,6 @@ const swaggerSpecs = require("./config/swagger.js");
 const paradeRouter = require('./routes/parade.router');
 const userRouter = require("./routes/user.router");
 const logMiddleware = require("./middlewares/logMiddleware");
-
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -20,5 +19,6 @@ app.use(cors());
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpecs));
 app.use('/api/users', userRouter);
 app.use('/api/parade', paradeRouter);
+app.use("/api/newsletter", newsletterRouter);
 
 app.listen (PORT);

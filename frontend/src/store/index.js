@@ -17,9 +17,11 @@ export default new Vuex.Store({
     state: {
         user: null,
         userType: null,
+
     },
     getters: {
         getUserType: state => state.userType,
+
     },
     mutations: {
         updateUser(state, user) {
@@ -53,7 +55,8 @@ export default new Vuex.Store({
             commit('updateUser', null);
             commit('updateUserType', null);
             await this.$router.push('/');
-        }
+        },
+
     },
     modules: {
         activites
