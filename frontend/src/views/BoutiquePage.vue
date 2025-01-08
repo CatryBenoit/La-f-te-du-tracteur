@@ -22,10 +22,15 @@
 <script>
 import goodiesData from '@/assets/Goodiesdata.json';
 import ProductDetails from './Goodies.vue';
-import { mapActions } from 'vuex';
+import { mapActions,mapState } from 'vuex';
 
 export default {
   components: { ProductDetails },
+  computed: {
+    ...mapState({
+      isLoggedIn: state => state.user
+    })
+  },
   data() {
     return {
       goodies: goodiesData,
@@ -35,8 +40,13 @@ export default {
   methods: {
     ...mapActions("activites", ["addGoodieToCart"]),
     acheter(goodie) {
-      this.addGoodieToCart(goodie); // Ajoute le goodie au panier via Vuex
-      alert(`Vous avez ajouté "${goodie.LabelGoodies}" au panier.`);
+      if (this.isLoggedIn){
+        this.addGoodieToCart(goodie); // Ajoute le goodie au panier via Vuex
+        alert(`Vous avez ajouté "${goodie.LabelGoodies}" au panier.`);
+      } else {
+        this.$router.push({name: "Login"});
+        alert(`Veuillez vous connecter pour acheter ce produit`);
+      }
     },
     selectProduct(product) {
       this.selectedProduct = product; // Définit le produit sélectionné
