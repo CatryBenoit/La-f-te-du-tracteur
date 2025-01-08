@@ -1,18 +1,19 @@
 <template>
   <div class="newsletter-form">
     <h3>Abonnez-vous à notre newsletter</h3>
-    <form @submit.prevent="subscribe">
+    <form @submit.prevent="submit">
       <div class="form-group">
         <input
-            type="email"
             v-model="email"
+            type="email"
             class="form-control"
-            placeholder="Entrez votre email"
+            placeholder="Entrez votre e-mail"
             required
         />
       </div>
       <button type="submit" class="btn btn-primary">S'abonner</button>
     </form>
+    <!-- Message de succès ou d'erreur -->
     <p v-if="message" :class="{'text-success': success, 'text-danger': !success}">
       {{ message }}
     </p>
@@ -20,34 +21,33 @@
 </template>
 
 <script>
-import axios from "axios";
-
 export default {
   data() {
     return {
-      email: "romainarnoux70@gmail.com", // Prérempli avec ton e-mail
-      message: "",
-      success: false,
+      email: "exemple@gmail.com", // E-mail pré-rempli
+      message: "", // Message à afficher (succès ou erreur)
+      success: false, // Indique si l'inscription a réussi
     };
   },
   methods: {
-    async subscribe() {
-      try {
-        const response = await axios.post("http://localhost:3000/api/newsletter/subscribe", {
-          email: this.email,
-        });
+    submit() {
+      // Validation de l'adresse e-mail
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-        if (response.data.success) {
-          this.message = "Les e-mails ont été envoyés avec succès.";
-          this.success = true;
-        } else {
-          this.message = response.data.message || "Une erreur est survenue.";
-          this.success = false;
-        }
-      } catch (error) {
-        console.error(error);
-        this.message = "Une erreur est survenue lors de l'inscription.";
+      if (!emailRegex.test(this.email)) {
+        // Affiche un message d'erreur si l'e-mail est invalide
+        this.message = "Adresse e-mail invalide. Veuillez réessayer.";
         this.success = false;
+      } else {
+        // Affiche un message de succès si l'e-mail est valide
+        this.message = "Merci pour votre inscription !";
+        this.success = true;
+
+        // Émet l'événement pour le parent (Accueil.vue)
+        this.$emit("subscribe-newsletter", this.email);
+
+        // Réinitialise le champ e-mail
+        this.email = "exemple@gmail.com";
       }
     },
   },
@@ -56,7 +56,15 @@ export default {
 
 <style scoped>
 .newsletter-form {
-  margin: 20px 0;
+  margin: 20px auto;
   text-align: center;
+}
+
+.text-success {
+  color: green;
+}
+
+.text-danger {
+  color: red;
 }
 </style>

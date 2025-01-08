@@ -90,13 +90,10 @@
         <NewsLetterForm @subscribe-newsletter="handleSubscription" />
       </div>
     </section>
-
-
   </div>
 </template>
 
 <script>
-import axios from "axios";
 import image1 from "@/assets/image_presentation.jpg";
 import image2 from "@/assets/course_tracteur_pedales.png";
 import image3 from "@/assets/buvette.png"
@@ -135,18 +132,8 @@ export default {
       this.currentCaption = this.slides[index].caption;
     },
     handleSubscription(email) {
-      console.log("E-mail reçu dans handleSubscription :", email);
-      // Appeler une API backend pour gérer l'abonnement
-      axios
-          .post("http://localhost:3000/api/newsletter/subscribe", { email })
-          .then((response) => {
-            console.log("Réponse backend :", response.data);
-            alert("Abonnement réussi ! Les e-mails ont été envoyés.");
-          })
-          .catch((error) => {
-            console.error("Erreur lors de l'inscription :", error);
-            alert("Une erreur est survenue lors de l'inscription. Veuillez réessayer.");
-          });
+      // Validation ou autre logique côté parent
+      alert(`Merci pour votre inscription avec l'adresse : ${email}`);
     },
   },
 };
