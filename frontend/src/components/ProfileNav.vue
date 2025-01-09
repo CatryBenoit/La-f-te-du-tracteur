@@ -151,7 +151,6 @@ export default {
 .container {
   font-family: 'Montserrat', sans-serif;
 }
-
 .table th, .table td {
   font-size: 1rem;
 }

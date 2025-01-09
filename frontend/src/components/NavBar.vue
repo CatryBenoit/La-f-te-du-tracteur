@@ -1,8 +1,8 @@
 <template>
-  <div>
-    <b-navbar toggleable="lg" type="dark" variant="success">
+  <div :class="['navbar-wrapper', { hidden: isHidden }]">
+    <b-navbar toggleable="lg" type="dark" variant="success" class="custom-navbar">
       <div class="d-flex align-items-center">
-        <img src="@/assets/logosae.webp" class="img-fluid" style="max-height: 4vh;" alt="Logo">
+        <img src="@/assets/logosae.webp" class="img-fluid navbar-logo" alt="Logo">
       </div>
       <b-navbar-brand href="#">Fête du tracteur</b-navbar-brand>
 
@@ -65,24 +65,24 @@ export default {
   },
   methods: {
     ...mapActions(['login', 'logout']),
-    handleScroll() {
-      const currentScrollY = window.scrollY;
-      this.isHidden = currentScrollY > this.lastScrollY && currentScrollY > 100; // Cacher si on descend
-      this.lastScrollY = currentScrollY;
-    },
     handleLogout() {
       this.$store.commit('logout');
       this.logout();
       this.$router.push('/Accueil');
     },
-    mounted() {
-      window.addEventListener('scroll', this.handleScroll); // Ajouter le détecteur de défilement
+    handleScroll() {
+      const currentScrollY = window.scrollY;
+      this.isHidden = currentScrollY > this.lastScrollY && currentScrollY > 100; // Cacher si on descend
+      this.lastScrollY = currentScrollY;
     },
-    beforeDestroy() {
-      window.removeEventListener('scroll', this.handleScroll); // Retirer l'événement
-    },
-  }
-}
+  },
+  mounted() {
+    window.addEventListener('scroll', this.handleScroll); // Ajouter le détecteur de défilement
+  },
+  beforeDestroy() {
+    window.removeEventListener('scroll', this.handleScroll); // Retirer l'événement
+  },
+};
 </script>
 
 <style scoped>
@@ -93,34 +93,28 @@ export default {
   padding: 10px 20px;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Ombre portée */
 }
-
 .b-navbar-brand {
   font-size: 1.5rem;
   font-weight: 600;
   color: white !important;
 }
-
 .b-navbar-nav .b-nav-item {
   margin: 0 10px;
   font-weight: 500;
   color: white !important;
   transition: color 0.3s, transform 0.3s; /* Effet fluide */
 }
-
 .b-navbar-nav .b-nav-item:hover {
   color: #e9ecef !important; /* Couleur plus claire au survol */
   transform: scale(1.1); /* Effet d'agrandissement */
 }
-
 .b-navbar-nav .b-nav-item.router-link-exact-active {
   border-bottom: 2px solid white; /* Soulignement pour l'onglet actif */
 }
-
 .b-navbar-nav .b-nav-item-dropdown {
   font-weight: 500;
   color: white !important;
 }
-
 /* Style pour le logo */
 .navbar-logo {
   max-height: 6vh;
@@ -129,8 +123,6 @@ export default {
   border-radius: 50%; /* Rond si nécessaire */
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.3); /* Ombre légère */
 }
-
-
 /* Style pour la navigation cachée */
 .navbar-wrapper {
   position: fixed;
@@ -139,11 +131,9 @@ export default {
   z-index: 1000;
   transition: transform 0.3s ease-in-out;
 }
-
 .navbar-wrapper.hidden {
   transform: translateY(-100%); /* Cacher la barre */
 }
-
 .hero-text {
   max-width: 600px;
   margin: 0 auto;
@@ -151,15 +141,12 @@ export default {
   color: white;
   text-shadow: black 1px 1px 5px;
 }
-
 .hero-text h1 {
   font-size: 6em;
 }
-
 .hero-text h2 {
   font-size: 3.5em;
 }
-
 .hero-text p {
   font-size: 2em;
   line-height: 1.5;

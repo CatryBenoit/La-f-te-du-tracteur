@@ -155,10 +155,12 @@ export default {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #f0f0f0;
-  padding: 20px;
-  margin-bottom: 30px;
-  border-radius: 8px;
+  padding-top: 150px;
+  background-image: url('@/assets/plein-les-yeux-1693761180.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 100vh;
 }
 
 .hero-text {
