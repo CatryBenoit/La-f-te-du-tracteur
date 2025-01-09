@@ -1,14 +1,14 @@
 [
   {
     "idTypeQuestion": 1,
-    "LabelTypeQuestion": "Lieux et date "
+    "LabelTypeQuestion": "Lieux et date"
   },
   {
     "idTypeQuestion": 2,
-    "LabelTypeQuestion": "Activité"
+    "LabelTypeQuestion": "Activités"
   },
   {
     "idTypeQuestion": 3,
-    "LabelTypeQuestion": "Stand"
+    "LabelTypeQuestion": "Stands"
   }
 ]

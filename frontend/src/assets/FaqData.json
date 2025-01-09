@@ -2,37 +2,67 @@
   {
     "idQuestion": 1,
     "typequestion": 1,
-    "Question": "Ou se passe la fête du tracteur ?",
+    "Question": "Où se passe la fête du tracteur ?",
     "response": "La fête du tracteur se déroule à La Sommette."
   },
   {
     "idQuestion": 2,
     "typequestion": 1,
     "Question": "Quand se déroule la fête du tracteur ?",
-    "response": "la fête du tracteur se déroulera le dimanche 7 septembre 2025"
+    "response": "La fête du tracteur se déroulera le dimanche 7 septembre 2025."
   },
   {
     "idQuestion": 3,
     "typequestion": 1,
-    "Question": "Comment se rendre a la fête du tracteur",
-    "response": "Vous pouvez vous rendre à la fête du tracteur en voiture"
+    "Question": "Comment se rendre à la fête du tracteur ?",
+    "response": "Vous pouvez vous rendre à la fête du tracteur en voiture."
   },
   {
     "idQuestion": 4,
     "typequestion": 1,
-    "Question": "Y a-t-il un parking sur place ? ",
-    "response": "Un grand parking vous attends sur place"
+    "Question": "Y a-t-il un parking sur place ?",
+    "response": "Un grand parking vous attend sur place."
   },
   {
     "idQuestion": 5,
     "typequestion": 2,
-    "Question": "Ou voir les activité proposer ?",
-    "response": "Consultez la section 'Activités' pour découvrir toutes les activités à découvrir le jour J"
+    "Question": "Où voir les activités proposées ?",
+    "response": "Consultez la section 'Activités' pour découvrir toutes les activités à découvrir le jour J."
   },
   {
     "idQuestion": 6,
     "typequestion": 2,
     "Question": "Comment s'inscrire au défilé ?",
-    "response": "Un formulaire sera prochainement mis à disposition pour vous inscrire"
+    "response": "Un formulaire sera prochainement mis à disposition pour vous inscrire."
+  },
+  {
+    "idQuestion": 7,
+    "typequestion": 3,
+    "Question": "Quels types de stands seront présents ?",
+    "response": "Vous trouverez des stands de produits locaux, des stands alimentaires, et des stands artisanaux."
+  },
+  {
+    "idQuestion": 8,
+    "typequestion": 3,
+    "Question": "Est-ce qu'il y aura des stands alimentaires ?",
+    "response": "Oui, plusieurs stands alimentaires proposeront des plats et des boissons tout au long de la journée."
+  },
+  {
+    "idQuestion": 9,
+    "typequestion": 3,
+    "Question": "Peut-on acheter des produits locaux sur place ?",
+    "response": "Oui, des producteurs locaux proposeront leurs produits dans des stands dédiés."
+  },
+  {
+    "idQuestion": 10,
+    "typequestion": 3,
+    "Question": "Y aura-t-il des stands pour les enfants ?",
+    "response": "Oui, des stands avec des activités pour enfants seront disponibles."
+  },
+  {
+    "idQuestion": 11,
+    "typequestion": 3,
+    "Question": "Les stands acceptent-ils les paiements par carte bancaire ?",
+    "response": "La plupart des stands acceptent les paiements par carte bancaire, mais il est conseillé d'apporter un peu d'espèces."
   }
 ]
