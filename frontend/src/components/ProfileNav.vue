@@ -146,3 +146,14 @@ export default {
   }
 };
 </script>
+
+<style scoped>
+/* Ajout de Montserrat comme police par défaut */
+.container {
+  font-family: 'Montserrat', sans-serif;
+}
+
+.table th, .table td {
+  font-size: 1rem;
+}
+</style>

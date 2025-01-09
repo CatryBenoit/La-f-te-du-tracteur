@@ -194,12 +194,17 @@ export default {
 }
 
 .hero-section {
-  background-image: url('@/assets/plein-les-yeux-1693761180.jpg'); /* Chemin vers votre image */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 150px; /* Ajout d'espacement */
+  background-image: url('@/assets/plein-les-yeux-1693761180.jpg'); /* Chemin vers ton image */
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  height: 100vh; /* Ajustez la hauteur selon vos besoins */
+  height: 100vh; /* Ajuste la hauteur si nécessaire */
 }
+
 
 .hero-section h1 {
   color: white;
