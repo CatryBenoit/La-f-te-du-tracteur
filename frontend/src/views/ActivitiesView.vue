@@ -3,7 +3,7 @@
     <h1 class="text-center mb-4">Liste des activités</h1>
     <b-row>
       <b-col
-          v-for="(activity, index) in activities"
+          v-for="(activite, index) in activites"
           :key="index"
           cols="12"
           md="6"
@@ -11,23 +11,26 @@
           class="mb-4"
       >
         <b-card
-            :title="activity.title"
-            :img-src="getImagePath(activity.image)"
+            :title="activite.nom"
+            :img-src="getImagePath(activite.image)"
             img-alt="Image de l'activité"
             img-top
             class="text-center h-100"
         >
-          <p class="mb-2">{{ activity.description }}</p>
+          <p class="mb-2">{{ activite.description }}</p>
           <b-button
-              :variant="activity.variant"
+              variant="success"
               class="custom-button"
-              @click="goToActivity(activity.path)"
+              @click="goToActivity(activite.path)"
           >
-            {{ activity.texteBouton }}
+            {{ activite.texteBouton }}
           </b-button>
-
         </b-card>
       </b-col>
+
+
+
+
     </b-row>
     <hr>
     <router-view></router-view>
@@ -37,15 +40,22 @@
 
 
 <script>
-import activitiesData from '@/assets/ActiviteData.json'
+import services from '../services/services.js';
+
 export default {
   name: 'ActivitiesView',
+  created() {
+    this.setData(); // Chargement initial des données
+  },
   data() {
     return {
-      activities: activitiesData, // Charger les données dans une propriété data
+      activites: []
     };
   },
   methods: {
+    async setData() {
+      this.activites = await services.getAlltypesactivite();
+    },
     goToActivity(path) {
       this.$router.push(path); // Redirige vers la route spécifiée
     },

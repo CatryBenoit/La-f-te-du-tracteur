@@ -3,6 +3,7 @@ import {users} from "@/datasource/data";
 import {activites} from "@/datasource/data";
 import {emplacements} from "@/datasource/data";
 import {types_activite} from "@/datasource/data";
+import {repas} from "@/datasource/data";
 import {v4 as uuid} from 'uuid';
 
 function login(data) {
@@ -57,7 +58,13 @@ export function getUserByLogin(login) {
 }
 
 export function getAllUsers() {
+    console.log(users)
     return users;
+}
+export function getAllRepas() {
+    console.log("ok repas")
+    console.log(repas)
+    return repas;
 }
 
 export function addPlanningEvent(login, hour, event) {
@@ -84,5 +91,5 @@ export function getAlltypesactivite() {
     return type;
 }
 export default {
-    login, getUserByLogin, getAllUsers, getPlanning, getAllActivite,getAllEmplacement, getAlltypesactivite
+    login, getUserByLogin, getAllUsers, getPlanning, getAllActivite,getAllEmplacement, getAlltypesactivite, getAllRepas
 }

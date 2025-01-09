@@ -54,11 +54,21 @@ async function getAlltypesactivite() {
     }
     return response
 }
+async function getAllRepas() {
+    let response = null;
+    try {
+        response = await LocalSource.getAllRepas();
+    } catch (error) {
+        response = {error: 1, status: 404}
+    }
+    return response
+}
 
 export default {
     login,
     getAllUsers,
     getAllActivite,
     getAllEmplacement,
-    getAlltypesactivite
+    getAlltypesactivite,
+    getAllRepas
 }
