@@ -74,6 +74,7 @@ export default new Vuex.Store({
         },
         async fetchUserPlanningByProvider({ commit }, providerId) {
             // Appeler le service pour obtenir les données
+            console.log('store', providerId);
             const planning = await Services.getEventsWithSchedulesByProvider(providerId);
             console.log(planning);
             // Mettre à jour le state via mutation

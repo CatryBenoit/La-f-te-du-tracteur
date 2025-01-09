@@ -58,6 +58,7 @@ export async function deletePlanningEvent(event) {
 async function getEventsWithSchedulesByProvider(provider_id) {
     let response;
     try {
+        console.log('services', provider_id)
         response = await LocalSource.getEventsWithSchedulesByProvider(provider_id);
     } catch (error) {
         response = {error: 1, status: 404}
@@ -136,16 +137,10 @@ async function getAlltypesactivite() {
     }
     return response
 }
-async function getAllRepas() {
-    let response = null;
-    try {
-        response = await LocalSource.getAllRepas();
-    } catch (error) {
-        response = {error: 1, status: 404}
-    }
-    return response
+async function changeActiviteEmplacement(idEmplacement, idActivite){
+    console.log("ddd")
+    await LocalSource.changeActiviteEmplacement(idEmplacement, idActivite);
 }
-
 export default {
     login,
     getAllUsers,
@@ -160,5 +155,5 @@ export default {
     getAllActivite,
     getAllEmplacement,
     getAlltypesactivite,
-    getAllRepas
+    changeActiviteEmplacement
 }

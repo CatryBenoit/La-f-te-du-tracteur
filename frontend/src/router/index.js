@@ -40,7 +40,7 @@ const routes = [{
     component: AccountHome,
     children: [{path: 'login', name: 'Login', component: LoginView},
         {path: 'profile', name: 'Profile', component: UserProfile},
-     /*{path: 'profile/edit', name: 'EditProfile', component: EditProfile},
+        /*{path: 'profile/edit', name: 'EditProfile', component: EditProfile},
         {path: 'events', name: 'EventSchedule', component: EventSchedule}*/]
 }, {
     path: '/InscriptionDefiler', name: 'InscriptionDefiler', component: () => import ('@/views/InscriptionDefiler.vue')
@@ -58,7 +58,10 @@ const routes = [{
     path: '/Panier', name: 'Panier', component: () => import('@/views/PanierView.vue')
 }, {
     path: "/commande", name: "OrderForm", component: () => import('@/views/OrderForm.vue')
-}]
+},{
+    path: "/adminMap", name: "AdminMap", component: () => import('../views/MapAdminGestion.vue')
+}
+]
 
 const router = new VueRouter({
     mode: 'history', base: process.env.BASE_URL, routes

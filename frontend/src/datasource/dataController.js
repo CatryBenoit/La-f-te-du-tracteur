@@ -1,6 +1,10 @@
 //const bcrypt = require('bcryptjs')
-import {users, planning, event, event_schedules, emplacements, types_activite, activites} from "@/datasource/data";
-import {v4 as uuid} from 'uuid'
+import {users} from "@/datasource/data";
+import {activites} from "@/datasource/data";
+import {emplacements} from "@/datasource/data";
+import {types_activite, planning, event_schedules, event} from "@/datasource/data";
+
+import {v4 as uuid} from 'uuid';
 
 function login(data) {
     if ((!data.username) || (!data.password)) {
@@ -23,8 +27,8 @@ function login(data) {
 
     if (typeof window !== 'undefined') {
         /*sessionStorage.setItem('user', JSON.stringify({
-            id: user.id, name: user.name, firstName: user.firstName, mail: user.mail, session: user.session
-        }));*/
+        id: user.id, name: user.name, firstName: user.firstName, mail: user.mail, session: user.session
+    }));*/
 
         let u;
 
@@ -52,6 +56,17 @@ function login(data) {
 
         return {error: 0, status: 200, data: u}
     }
+
+}
+
+export function getPlanning(id) {
+    console.log('controller', id);
+    let userPlanning = planning.filter(e => e.user_id === id);
+    console.log(userPlanning);
+    if (!userPlanning) {
+        return {error: 1, status: 404, data: 'no planning found'}
+    }
+    return {error: 0, status: 200, data: userPlanning}
 }
 
 export function getUserByLogin(login) {
@@ -67,18 +82,21 @@ export function addPlanningEvent(login, hour, event) {
     user.planning.hour = event;
     console.log(user.planning.hour);
 }
-export function getAllActivite(){
+
+export function getAllActivite() {
     let act = activites;
     console.log("ok1")
     console.log(act);
     return act;
 }
-export function getAllEmplacement(){
+
+export function getAllEmplacement() {
     let empl = emplacements;
     console.log("ok emplacement")
     console.log(empl);
     return empl;
 }
+
 export function getAlltypesactivite() {
     let type = types_activite;
     console.log("ok types_activite")
@@ -86,49 +104,11 @@ export function getAlltypesactivite() {
     return type;
 }
 
-function getPlanning(id) {
-    console.log(id);
-    let userPlanning = planning.filter(e => e.user_id === id);
-    console.log(userPlanning);
-    if (!userPlanning) {
-        return {error: 1, status: 404, data: 'no planning found'}
-    }
-    return {error: 0, status: 200, data: userPlanning}
-}
-
-function deletePlanningEvent(event) {
-    let index = planning.findIndex(e => e.id === event.id);
-    if (index === -1) {
-        return {error: 1, status: 404, data: 'no event found'}
-    }
-    planning.splice(index, 1);
-    console.log(planning);
-    let userPlanning = planning.filter(e => e.user_id === event.user_id);
-
-    console.log(userPlanning);
-    return {error: 0, status: 200, data: userPlanning}
-}
-
-function getProviderPlanning(id) {
-    let providerPlanning = event.filter(e => e.provider_id === id);
-    if (!providerPlanning) {
-        return {error: 1, status: 404, data: 'no planning found'}
-    }
-    return {error: 0, status: 200, data: providerPlanning}
-}
-
-export function getProviderPlanningSchedule(id) {
-    let providerPlanning = event_schedules.filter(e => e.provider_id === id);
-    if (!providerPlanning) {
-        return {error: 1, status: 404, data: 'no planning found'}
-    }
-    return {error: 0, status: 200, data: providerPlanning}
-}
-
 function getEventsWithSchedulesByProvider(provider_id) {
     // Filtrer les événements par provider_id
+    console.log('controller', provider_id)
     const filteredEvents = event.filter(e => e.provider_id === provider_id);
-
+    console.log(filteredEvents)
     // Associer les horaires aux événements filtrés
     const eventsWithSchedules = filteredEvents.map(ev => {
         const schedules = event_schedules.filter(schedule => schedule.event_id === ev.id);
@@ -185,10 +165,7 @@ function deleteSchedule(scheduleId) {
 function addProviderEvent(newEvent, providerId) {
     console.log('controller', newEvent, providerId);
     let newEventData = {
-        id: event.length + 1,
-        title: newEvent.title,
-        description: newEvent.description,
-        provider_id: providerId
+        id: event.length + 1, title: newEvent.title, description: newEvent.description, provider_id: providerId
     }
     console.log(newEventData);
     event.push(newEventData);
@@ -215,16 +192,32 @@ function addEventSchedule(newSchedule, eventId) {
     return {error: 0, status: 200, data: getEventsWithSchedulesByProvider(providerId).data};
 }
 
+function deletePlanningEvent(event) {
+    let index = planning.findIndex(e => e.id === event.id);
+    if (index === -1) {
+        return {error: 1, status: 404, data: 'no event found'}
+    }
+    planning.splice(index, 1);
+    console.log(planning);
+    let userPlanning = planning.filter(e => e.user_id === event.user_id);
+
+    console.log(userPlanning);
+    return {error: 0, status: 200, data: userPlanning}
+}
 
 export default {
     login,
-    addPlanningEvent,
-    deletePlanningEvent,
-    getProviderPlanning,
+    getUserByLogin,
+    getAllUsers,
+    getPlanning,
+    getAllActivite,
+    getAllEmplacement,
+    getAlltypesactivite,
     getEventsWithSchedulesByProvider,
+    addEventSchedule,
+    addProviderEvent,
+    addPlanningEvent,
     deleteProviderEvent,
     deleteSchedule,
-    addProviderEvent,
-    addEventSchedule,
-    getPlanning,
+    deletePlanningEvent
 }

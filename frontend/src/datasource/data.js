@@ -27,7 +27,6 @@ let users = [{
     "session": "",
     "user_type": "2",
 }]
-
 let planning = [
     {
         "id": 1,
@@ -82,7 +81,6 @@ let event_schedules = [
         "event_id": 2,
     }
 ]
-
 let types_activite = [
     {
         "id": 1,
@@ -103,16 +101,6 @@ let types_activite = [
         "id": 4,
         "nom": "Tour",
         "icone": "tracteur.png"
-    },
-    {
-        "id": 5,
-        "nom": "activiteEnfant",
-        "icone": "activitéEnfant.png"
-    },
-    {
-        "id": 6,
-        "nom": "Nos Fermes",
-        "icone": "Ferme.png"
     }
 ];
 let activites =[
@@ -215,7 +203,8 @@ let emplacements =[
     }
 ];
 
-
 export {
-    users, planning, event, event_schedules, types_activite, emplacements, activites
+    users,types_activite, activites, emplacements, event_schedules, event, planning
 }
+
+
