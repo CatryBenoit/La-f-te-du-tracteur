@@ -1,8 +1,8 @@
 <template>
-  <div :class="['navbar-wrapper', { hidden: isHidden }]">
-    <b-navbar toggleable="lg" type="dark" variant="success" class="custom-navbar">
+  <div>
+    <b-navbar toggleable="lg" type="dark" variant="success">
       <div class="d-flex align-items-center">
-        <img src="@/assets/logosae.webp" class="img-fluid navbar-logo" alt="Logo">
+        <img src="@/assets/logosae.webp" class="img-fluid" style="max-height: 4vh;" alt="Logo">
       </div>
       <b-navbar-brand href="#">Fête du tracteur</b-navbar-brand>
 
@@ -16,6 +16,7 @@
           <b-nav-item href="/Boutique">Boutique</b-nav-item>
           <b-nav-item v-if="isLoggedIn" href="/Panier">Panier</b-nav-item>
           <b-nav-item href="/FAQ">FAQ</b-nav-item>
+          <b-nav-item href="/account/login">compte</b-nav-item>
         </b-navbar-nav>
 
         <!-- Right aligned nav items -->
@@ -33,10 +34,10 @@
             <!-- Afficher les éléments selon l'état de connexion -->
             <template v-if="isLoggedIn">
               <b-dropdown-item href="/Profile">Profil</b-dropdown-item>
-              <b-dropdown-item @click="logout">Se déconnecter</b-dropdown-item>
+              <b-dropdown-item @click="handleLogout">Se déconnecter</b-dropdown-item>
             </template>
             <template v-else>
-              <b-dropdown-item href="/Login">Se connecter</b-dropdown-item>
+              <b-dropdown-item href="/account/login">Se connecter</b-dropdown-item>
               <b-dropdown-item href="/register">S'inscrire</b-dropdown-item>
             </template>
           </b-nav-item-dropdown>
@@ -47,7 +48,7 @@
 </template>
 
 <script>
-import { mapState, mapActions } from 'vuex';
+import {mapState, mapActions} from 'vuex';
 
 export default {
   name: 'NavBar',
@@ -59,8 +60,8 @@ export default {
   },
   computed: {
     ...mapState({
-      isLoggedIn: state => state.user,
-    }),
+      isLoggedIn: state => state.user
+    })
   },
   methods: {
     ...mapActions(['login', 'logout']),
@@ -69,14 +70,19 @@ export default {
       this.isHidden = currentScrollY > this.lastScrollY && currentScrollY > 100; // Cacher si on descend
       this.lastScrollY = currentScrollY;
     },
-  },
-  mounted() {
-    window.addEventListener('scroll', this.handleScroll); // Ajouter le détecteur de défilement
-  },
-  beforeDestroy() {
-    window.removeEventListener('scroll', this.handleScroll); // Retirer l'événement
-  },
-};
+    handleLogout() {
+      this.$store.commit('logout');
+      this.logout();
+      this.$router.push('/Accueil');
+    },
+    mounted() {
+      window.addEventListener('scroll', this.handleScroll); // Ajouter le détecteur de défilement
+    },
+    beforeDestroy() {
+      window.removeEventListener('scroll', this.handleScroll); // Retirer l'événement
+    },
+  }
+}
 </script>
 
 <style scoped>

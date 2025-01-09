@@ -1,68 +1,57 @@
 <template>
   <div class="container">
-    <b-form @submit="handleLogin" @reset="onReset">
-      <b-form-group
-          id="input-group-1"
-          label="Nom d'utilisateur"
-          label-for="input-1"
-      >
-        <b-form-input
-            id="input-1"
-            v-model="form.username"
-            type="text"
-            placeholder="Nom d'utilisateur"
-            required
-        ></b-form-input>
-      </b-form-group>
-
-      <b-form-group
-          id="input-group-2"
-          label="Mot de passe"
-          label-for="input-2"
-      >
-        <b-form-input
-            id="input-2"
-            v-model="form.password"
-            type="password"
-            placeholder="Mot de passe"
-            required
-        ></b-form-input>
-      </b-form-group>
-
-      <b-button type="submit" variant="primary">Submit</b-button>
-      <b-button type="reset" variant="danger">Reset</b-button>
-    </b-form>
+    <div class="auth-form">
+      <h1>Connexion</h1>
+      <form @submit.prevent="handleLogin">
+        <div class="form-group">
+          <label for="login">Login :</label>
+          <input
+              id="login"
+              type="text"
+              v-model="form.login"
+              class="form-control"
+              placeholder="Entrez votre login"
+              required
+          />
+        </div>
+        <div class="form-group">
+          <label for="password">Mot de passe :</label>
+          <input
+              id="password"
+              type="password"
+              v-model="form.password"
+              class="form-control"
+              placeholder="Entrez votre mot de passe"
+              required
+          />
+        </div>
+        <button type="submit" class="btn btn-primary">Se connecter</button>
+      </form>
+    </div>
   </div>
 </template>
 
 <script>
-import {mapActions, mapGetters} from "vuex"
+import {mapActions} from "vuex"
 
 export default {
   name: "LoginForm",
   data() {
     return {
       form: {
-        username: '',
+        login: '',
         password: '',
       }
     }
   },
-  computed: {
-    ...mapGetters(['getUserType']),
-  },
   methods: {
     ...mapActions(['login']),
     async handleLogin() {
-      const success = await this.login({username: this.form.username, password: this.form.password});
+      const success = await this.login({username: this.form.login, password: this.form.password});
       if (success) {
-        await this.$router.push('/');
+        await this.$router.push('/account/profile');
       }
     },
-    onReset() {
-      this.form.username = ''
-      this.form.password = ''
-    }
   }
 };
 </script>

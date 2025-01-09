@@ -3,7 +3,8 @@
     <b-nav tabs justified>
       <b-nav-item :active="activeTab === 'active'" @click="setActiveTab('active')">Votre planning</b-nav-item>
       <b-nav-item :active="activeTab === 'link'" @click="setActiveTab('link')">Mes informations</b-nav-item>
-      <b-nav-item v-if="role === 'admin'" :active="activeTab === 'gestion'" @click="setActiveTab('long-link')">Gestion
+      <b-nav-item v-if="user.role === 'admin'" :active="activeTab === 'gestion'" @click="setActiveTab('long-link')">
+        Gestion
         des utilisateurs
       </b-nav-item>
     </b-nav>
@@ -18,15 +19,14 @@
         </tr>
         </thead>
         <tbody>
-        <tr v-for="(activity, hour) in user.planning" :key="hour">
-          <td>{{ hour }}:00</td>
-          <td>{{ activity }}</td>
+        <tr v-for="(activity, index) in user.planning" :key="index">
+          <td>{{ activity.title }}</td>
+          <td>{{ activity.start }} {{ activity.end }}</td>
           <td>
             <div class="d-flex justify-content-end">
               <b-button-group>
-                <b-button v-if="activity" squared variant="outline-primary" @click="editActivity(hour)">Modifier</b-button>
-                <b-button v-if="activity" squared variant="outline-danger" @click="deleteActivity(hour)">Supprimer</b-button>
-                <b-button v-if="!activity" squared variant="outline-success" @click="addActivity(sessionStorage.getItem(login), hour, 'new event')">Ajouter</b-button>
+                <b-button squared variant="outline-danger" @click="deleteActivity(activity)">Supprimer</b-button>
+                <!--<b-button squared variant="outline-success" @click="addActivity(sessionStorage.getItem(login), hour, 'new event')">Ajouter</b-button>-->
               </b-button-group>
             </div>
           </td>
@@ -46,10 +46,6 @@
         <tr>
           <th scope="row">Name</th>
           <td>{{ user.name }}</td>
-        </tr>
-        <tr>
-          <th scope="row">FirstName</th>
-          <td>{{ user.firstName }}</td>
         </tr>
         <tr>
           <th scope="row">E-mail</th>
@@ -77,7 +73,6 @@
           <td>{{ user.id }}</td>
           <td>{{ user.login }}</td>
           <td>{{ user.name }}</td>
-          <td>{{ user.firstName }}</td>
           <td>{{ user.mail || user.email }}</td>
           <td>{{ user.role }}</td>
         </tr>
@@ -91,25 +86,26 @@
 </template>
 
 <script>
-import {getAllUsers, getUserByLogin, getPlanning, addPlanningEvent} from '@/datasource/dataController'
+import {getAllUsers, addPlanningEvent} from '@/datasource/dataController'
+import {mapActions, mapState} from "vuex";
 
 export default {
   data() {
     return {
       activeTab: 'active', // Onglet actif par défaut
-      role: sessionStorage.getItem('role'),
       users: [],
-      user: null,
-      login: sessionStorage.getItem('login'),
-      planning: this.getUserPlanning(sessionStorage.getItem('login')),
+      planning: []
     }
+  },
+  computed: {
+    ...mapState(['user']),
   },
   mounted() {
     this.fetchUsers();
-    this.fetchUserByLogin();
-    this.getUserPlanning();
+    this.loadPlanning();
   },
   methods: {
+    ...mapActions(['getPlanning', 'deletePlanningEvent']),
     setActiveTab(tabName) {
       this.activeTab = tabName; // Met à jour l'onglet actif
     },
@@ -120,29 +116,32 @@ export default {
         console.error('Error fetching users:', error);
       }
     },
-    async fetchUserByLogin() {
-      try {
-        this.user = await getUserByLogin(this.login);
-        console.log(this.user);
-      } catch (error) {
-        console.error('Error fetching user:', error);
-      }
-    },
-    async getUserPlanning(login) {
-      try {
-        this.planning = await getPlanning(login);
-        console.log(this.planning);
-      } catch (error) {
-        console.error('Error fetching plannning:', error);
-      }
-    },
     async addActivity(login, hour, event) {
       try {
         await addPlanningEvent(login, hour, event);
       } catch (error) {
         console.error('Error adding planning event:', error);
       }
-    }
+    },
+    async loadPlanning() {
+      try {
+        if (this.user?.login) {
+          this.planning = await this.getPlanning(this.user.id);
+        } else {
+          console.warn("User login is not available.");
+        }
+      } catch (error) {
+        console.error('Error fetching planning:', error);
+      }
+    },
+    async deleteActivity(activity) {
+      try {
+        console.log('vue');
+        await this.deletePlanningEvent(activity);
+      } catch (error) {
+        console.error('Error deleting planning event:', error);
+      }
+    },
   }
 };
 </script>
