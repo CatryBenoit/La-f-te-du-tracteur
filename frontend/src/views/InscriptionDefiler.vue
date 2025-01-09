@@ -68,13 +68,6 @@
       <!-- Bouton de soumission -->
       <button type="submit">S'inscrire</button>
     </form>
-
-    <h2>Liste des inscrits :</h2>
-    <ul>
-      <li v-for="(user, index) in registeredUsers" :key="index">
-        {{ user.firstName }} {{ user.lastName }} ({{ user.email }})
-      </li>
-    </ul>
   </div>
 </template>
 
