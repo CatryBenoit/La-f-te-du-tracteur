@@ -1,115 +1,150 @@
 <template>
-  <div>
-    <div class="faq-container">
-      <div v-for="type in sortedQuestions" :key="type.idTypeQuestion">
-        <!-- label -->
-        <h2 class="type-label">{{ type.LabelTypeQuestion }}</h2>
+  <div class="faq-container">
+    <h1 class="faq-title">Foire aux Questions</h1>
+    <div class="faq-types">
+      <button
+          v-for="type in types"
+          :key="type.idTypeQuestion"
+          @click="setActiveType(type.idTypeQuestion)"
+          :class="['faq-type-button', { active: activeType === type.idTypeQuestion }]"
+      >
+        {{ type.LabelTypeQuestion }}
+      </button>
+    </div>
 
-        <!-- question -->
-        <div
-            v-for="item in type.questions"
-            :key="item.idQuestion"
-            class="faq-box"
-            @click="toggleAnswer(item.idQuestion)"
-        >
-          <div class="question-container">
-            <p class="question">{{ item.Question }}</p>
-            <span class="arrow" :class="{ rotated: activeIndex === item.idQuestion }">&#9660;</span>
-          </div>
-          <div v-if="activeIndex === item.idQuestion" class="response">
-            <p>{{ item.response }}</p>
-          </div>
-        </div>
+    <div v-if="activeType" class="faq-questions">
+      <h2>Questions sur {{ getActiveTypeLabel() }}</h2>
+      <div
+          v-for="question in getQuestionsByType(activeType)"
+          :key="question.idQuestion"
+          class="faq-question-card"
+      >
+        <h3 @click="toggleQuestion(question.idQuestion)">
+          {{ question.Question }}
+        </h3>
+        <p v-if="activeQuestion === question.idQuestion">
+          {{ question.response }}
+        </p>
       </div>
     </div>
   </div>
 </template>
 
 <script>
-import {ref, onMounted} from 'vue';
-import faqData from '@/assets/FaqData.json';
-import typeQuestionData from '@/assets/typeQuestionData.json';
+import questionsData from "@/assets/FaqData.json";
+import typesData from "@/assets/typeQuestionData.json";
 
 export default {
-  setup() {
-    const activeIndex = ref(null);
-    const sortedQuestions = ref([]);
-
-    onMounted(() => {
-      // Trier les questions par type
-      const groupedQuestions = typeQuestionData.map(type => {
-        return {
-          ...type,
-          questions: faqData.filter(question => question.typequestion === type.idTypeQuestion)
-        };
-      });
-
-      // Filtrer les types sans questions
-      sortedQuestions.value = groupedQuestions.filter(type => type.questions.length > 0);
-    });
-
-    const toggleAnswer = (id) => {
-      activeIndex.value = activeIndex.value === id ? null : id;
-    };
-
+  name: "FaqPage",
+  data() {
     return {
-      sortedQuestions,
-      activeIndex,
-      toggleAnswer,
+      questions: questionsData,
+      types: typesData,
+      activeType: null,
+      activeQuestion: null,
     };
+  },
+  methods: {
+    setActiveType(typeId) {
+      this.activeType = typeId;
+      this.activeQuestion = null;
+    },
+    getQuestionsByType(typeId) {
+      return this.questions.filter((question) => question.typequestion === typeId);
+    },
+    toggleQuestion(questionId) {
+      this.activeQuestion = this.activeQuestion === questionId ? null : questionId;
+    },
+    getActiveTypeLabel() {
+      const type = this.types.find((t) => t.idTypeQuestion === this.activeType);
+      return type ? type.LabelTypeQuestion : "";
+    },
   },
 };
 </script>
 
 <style scoped>
 .faq-container {
-  max-width: 600px;
-  margin: auto;
+  margin-top: 75px; /* Ajuste la marge supérieure */
 }
 
-.faq-box {
-  border: 1px solid #ddd;
-  border-radius: 5px;
-  padding: 15px;
-  margin-bottom: 10px;
-  cursor: pointer;
-  transition: background-color 0.3s;
+h1 {
+  margin-bottom: 20px; /* Espace sous le titre */
+  font-size: 2.5rem; /* Taille du titre ajustée */
+  text-align: center; /* Centrer le titre */
+  color: #333; /* Couleur du texte */
 }
 
-.faq-box:hover {
-  background-color: #f9f9f9;
-}
 
-.question-container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.question {
-  font-weight: bold;
-  font-size: 30px;
-}
-
-.arrow {
-  font-size: 20px;
-  transition: transform 0.3s;
-}
-
-.rotated {
-  transform: rotate(180deg);
-}
-
-.response {
-  margin-top: 20px;
+.faq-title {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
   color: #333;
 }
 
-.type-label {
-  font-size: 24px;
-  font-weight: bold;
-  margin-top: 20px;
-  margin-bottom: 10px;
+.faq-types {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.faq-type-button {
+  padding: 10px 20px;
+  font-size: 1.2rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background-color: #f9f9f9;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.faq-type-button:hover {
+  background-color: #e0e0e0;
+}
+
+.faq-type-button.active {
+  background-color: #28a745;
+  color: white;
+  border-color: #28a745;
+}
+
+.faq-questions {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  text-align: left;
+}
+
+.faq-question-card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 15px;
+  background-color: #fff;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.faq-question-card:hover {
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+  transform: translateY(-3px);
+}
+
+.faq-question-card h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #333;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.faq-question-card h3:hover {
+  color: #28a745;
+}
+
+.faq-question-card p {
+  margin-top: 10px;
+  font-size: 1rem;
   color: #555;
 }
 </style>

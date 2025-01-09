@@ -1,123 +1,120 @@
 let users = [{
-    id: 1,
-    login: "user1",
-    name: "1",
-    firstName: "user",
-    password: "$2a$10$WkJFz5ZbSBUSwt5hK0fGYeAPqdGKTp2V3Hse/nAYe493bBfgNyfNy",
-    mail: "user@1.com",
-    session: "",
-    role: "visiteur",
-    planning: {
-        "8": "fg", "9": "", "10": "", "11": "", "12": "", "13": "", "14": "", "15": "", "16": "", "17": "", "18": ""
+    "id": 1,
+    "name": "1",
+    "login": "user1",
+    "password": "$2a$10$WkJFz5ZbSBUSwt5hK0fGYeAPqdGKTp2V3Hse/nAYe493bBfgNyfNy",
+    "email": "user@1.com",
+    "session": "",
+    "user_type": "0",
+}, {
+    "id": 2,
+    "login": "user2",
+    "name": "2",
+    "firstName": "user",
+    "password": "$2a$10$WkJFz5ZbSBUSwt5hK0fGYeAPqdGKTp2V3Hse/nAYe493bBfgNyfNy",
+    "email": "user@2.com",
+    "session": "",
+    "user_type": "1",
+    "title": "provider",
+    "description": "provider description",
+}, {
+    "id": 3,
+    "name": "3",
+    "login": "user3",
+    "firstName": "user",
+    "lastName": "user",
+    "email": "user@3.com",
+    "session": "",
+    "user_type": "2",
+}]
+
+let planning = [
+    {
+        "id": 1,
+        "title": "event 1",
+        "description": "description 1",
+        "start": "2021-10-01T08:00:00",
+        "end": "2021-10-01T09:00:00",
+        "user_id": 1
+    },
+    {
+        "id": 2,
+        "title": "event 2",
+        "description": "description 2",
+        "start": "2021-10-01T08:00:00",
+        "end": "2021-10-01T09:00:00",
+        "user_id": 1
     }
-},
+]
+
+let event = [
     {
-        id: 2,
-        login: "user2",
-        name: "2",
-        firstName: "user",
-        password: "$2a$10$WkJFz5ZbSBUSwt5hK0fGYeAPqdGKTp2V3Hse/nAYe493bBfgNyfNy",
-        mail: "user@2.com",
-        session: "",
-        role: "prestataire",
-        planning: {
-            "8": "", "9": "", "10": "", "11": "", "12": "", "13": "", "14": "", "15": "", "16": "", "17": "", "18": ""
-        }
+        "id": 1,
+        "title": "event 1",
+        "description": "description 1",
+        "provider_id": 2,
     },
     {
-        id: 3,
-        login: "user3",
-        name: "3",
-        firstName: "user",
-        lastName: "user",
-        email: "user@3.com",
-        session: "",
-        role: "admin",
-        planning: {
-            "8": "", "9": "", "10": "", "11": "", "12": "", "13": "", "14": "", "15": "", "16": "", "17": "", "18": ""
-        }
-    },
-    // Prestataires ajoutés comme utilisateurs
-    {
-        id: 4,
-        name: "SnackExpress",
-        login: "snackexpress",
-        firstName: "Snack",
-        mail: "contact@snackexpress.com",
-        session: "",
-        role: "prestataire",
-        planning: {}
-    },
-    {
-        id: 5,
-        name: "KidsFun",
-        login: "kidsfun",
-        firstName: "Kids",
-        mail: "info@kidsfun.com",
-        session: "",
-        role: "prestataire",
-        planning: {}
-    },
-    {
-        id: 6,
-        name: "LocalFarm",
-        login: "localfarm",
-        firstName: "Farm",
-        mail: "hello@localfarm.com",
-        session: "",
-        role: "prestataire",
-        planning: {}
-    },
-    {
-        id: 7,
-        name: "TractorTours",
-        login: "tractortours",
-        firstName: "Tractor",
-        mail: "support@tractortours.com",
-        session: "",
-        role: "prestataire",
-        planning: {}
+        "id": 2,
+        "title": "event 2",
+        "description": "description 2",
+        "provider_id": 2,
     }
-];
+]
+
+let event_schedules = [
+    {
+        "id": 1,
+        "start_time": "2021-10-01T08:00:00",
+        "end_time": "2021-10-01T09:00:00",
+        "event_id": 1,
+    },
+    {
+        "id": 2,
+        "start_time": "2021-10-01T08:00:00",
+        "end_time": "2021-10-01T09:00:00",
+        "event_id": 1,
+    },
+    {
+        "id": 3,
+        "start_time": "2021-10-01T08:00:00",
+        "end_time": "2021-10-01T09:00:00",
+        "event_id": 2,
+    }
+]
+
 let types_activite = [
     {
-        id: 1,
-        nom: "Restauration",
-        icone: "iconRestaration.png",
-        description: "Savourez une variété de plats délicieux et des spécialités locales.",
-        image: "/restauration.jpg",
-        texteBouton: "commander",
-        path: "/Activites/repas"
+        "id": 1,
+        "nom": "Restauration",
+        "icone": "iconRestaration.png"
     },
     {
-        id: 2,
-        nom: "Animation",
-        icone: "Course.png",
-        description: "Participez à des activités interactives et des jeux amusants pour tous les âges.",
-        image:"/course_tracteur_pedales_2.png",
-        texteBouton: "s'inscrire",
-        path: "/Activites/course-tracteur"
+        "id": 2,
+        "nom": "Animation",
+        "icone": "Course.png"
     },
     {
-        id: 3,
-        nom: "Boutique",
-        icone: "Souvenir.png",
-        description: "Découvrez une sélection de souvenirs uniques et de produits locaux.",
-        image: "/boutique.jpeg",
-        texteBouton: "Voir",
-        path: "/Boutique"
+        "id": 3,
+        "nom": "Boutique",
+        "icone": "Souvenir.png"
     },
     {
-        id: 4,
-        nom: "Tour",
-        icone: "tracteur.png",
-        description: "Profitez d'une promenade inoubliable en tracteur dans un cadre pittoresque.",
-        image:"/image_presentation.jpg",
-        texteBouton: "S'inscrire",
-        path: "/Boutique"
+        "id": 4,
+        "nom": "Tour",
+        "icone": "tracteur.png"
+    },
+    {
+        "id": 5,
+        "nom": "activiteEnfant",
+        "icone": "activitéEnfant.png"
+    },
+    {
+        "id": 6,
+        "nom": "Nos Fermes",
+        "icone": "Ferme.png"
     }
 ];
-
 let activites =[
     {
         "id": 1,
@@ -218,60 +215,7 @@ let emplacements =[
     }
 ];
 
-const repas = [
-    {
-        id: 1,
-        name: "Burger du fermier",
-        description: "Un burger savoureux préparé avec des produits locaux, servi avec des frites croustillantes.",
-        price: 12.50,
-        image: "/images_repas/Burger.jpg",
-        prestataire_id: 3
-    },
-    {
-        id: 2,
-        name: "Salade campagnarde",
-        description: "Une salade fraîche avec des légumes de saison, du fromage de chèvre et des noix.",
-        price: 9.00,
-        image: "/images_repas/salade.png",
-        prestataire_id: 3
-    },
-    {
-        id: 3,
-        name: "Tractor Grill",
-        description: "Une généreuse assiette de viande grillée (steak, saucisse, poulet), accompagnée de pommes de terre sautées.",
-        price: 15.00,
-        image: "/images_repas/gril.jpg",
-        prestataire_id: 3
-    },
-    {
-        id: 4,
-        name: "Assiette végétarienne",
-        description: "Un plat équilibré avec des légumes rôtis, du riz basmati et une sauce aux herbes.",
-        price: 10.50,
-        image: "/images_repas/vegan.jpg",
-        prestataire_id: 3
-    },
-    {
-        id: 5,
-        name: "Dessert gourmand",
-        description: "Un trio de desserts : tarte aux pommes, mousse au chocolat et panna cotta à la vanille.",
-        price: 6.50,
-        image: "/images_repas/tarte_pomme.jpeg",
-        prestataire_id: 3
-    },
-    {
-        id: 6,
-        name: "Boisson artisanale",
-        description: "Un choix de boissons artisanales : cidre local, bière de la ferme ou jus de pommes frais.",
-        price: 4.00,
-        image: "/images_repas/biere.jpeg",
-        prestataire_id: 1
-    }
-];
-
 
 export {
-    users,types_activite, activites, emplacements, repas
+    users, planning, event, event_schedules, types_activite, emplacements, activites
 }
-
-

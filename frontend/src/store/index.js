@@ -3,7 +3,6 @@ import Vuex from 'vuex'
 import VuexPersist from 'vuex-persist';
 
 import Services from "@/services/services"
-import activites from "./activites";
 
 Vue.use(Vuex)
 
@@ -17,11 +16,9 @@ export default new Vuex.Store({
     state: {
         user: null,
         userType: null,
-
     },
     getters: {
         getUserType: state => state.userType,
-
     },
     mutations: {
         updateUser(state, user) {
@@ -29,7 +26,13 @@ export default new Vuex.Store({
         },
         updateUserType(state, userType) {
             state.userType = userType
-        }
+        },
+        updatePlanning(state, planning) {
+            state.user.planning = planning
+        },
+        SET_USER_PLANNING(state, planning) {
+            state.user.planning = planning;
+        },
     },
     actions: {
         async login({commit}, data) {
@@ -53,12 +56,71 @@ export default new Vuex.Store({
         async logout({commit}) {
             console.log('logout');
             commit('updateUser', null);
-            commit('updateUserType', null);
-            await this.$router.push('/');
+            commit('updatUeserType', null);
         },
+        async getPlanning({commit}, id) {
+            let response = await Services.getPlanning(id);
 
+            if (response.error === 0) {
+                commit('updatePlanning', response.data);
+            }
+        },
+        async deletePlanningEvent({commit}, event) {
+            let response = await Services.deletePlanningEvent(event);
+
+            if (response.error === 0) {
+                commit('updatePlanning', response.data);
+            }
+        },
+        async fetchUserPlanningByProvider({ commit }, providerId) {
+            // Appeler le service pour obtenir les données
+            const planning = await Services.getEventsWithSchedulesByProvider(providerId);
+            console.log(planning);
+            // Mettre à jour le state via mutation
+            commit("SET_USER_PLANNING", planning.data);
+        },
+        async deleteProviderEvent({ commit }, eventId) {
+            try {
+                const response = await Services.deleteProviderEvent(eventId);
+                if (response.error === 0) {
+                    // Mettre à jour la liste des événements après suppression
+                    commit("SET_USER_PLANNING", response.data);
+                    console.log("Événement supprimé avec succès.");
+                } else {
+                    console.error("Erreur : Impossible de supprimer l'événement.");
+                }
+            } catch (error) {
+                console.error(`Erreur lors de la suppression de l'événement : ${error.message}`);
+            }
+        },
+        async addProviderEvent({ commit }, { newEvent, providerId }) {
+            try {
+                console.log("store", newEvent, providerId);
+                const response = await Services.addProviderEvent(newEvent, providerId);
+                if (response.error === 0) {
+                    // Mettre à jour la liste des événements après ajout
+                    commit("SET_USER_PLANNING", response.data);
+                    console.log("Événement ajouté avec succès.");
+                } else {
+                    console.error("Erreur : Impossible d'ajouter l'événement.");
+                }
+            } catch (error) {
+                console.error(`Erreur lors de l'ajout de l'événement : ${error.message}`);
+            }
+        },
+        async addProviderSchedule({commit}, {newSchedule, eventId}) {
+            try {
+                console.log("store", newSchedule, eventId);
+                const response = await Services.addEventSchedule(newSchedule, eventId);
+                if (response.error === 0) {
+                    console.log("Horaire ajouté avec succès.");
+                    commit("SET_USER_PLANNING", response.data);
+                } else {
+                    console.error("Erreur : Impossible d'ajouter l'horaire.");
+                }
+            } catch (error) {
+                console.error(`Erreur lors de l'ajout de l'horaire : ${error.message}`);
+            }
+        }
     },
-    modules: {
-        activites
-    }
 });

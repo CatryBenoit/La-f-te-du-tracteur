@@ -85,18 +85,23 @@
         Rendez-vous à La Sommette pour une journée qui ne manquera pas de laisser des souvenirs impérissables !
       </p>
 
+      <div class="signup-button-section">
+        <router-link to="/inscriptionDefiler">
+          <button class="btn btn-primary" style="margin-bottom: 20px;">
+            Inscrivez-vous au défilé !
+          </button>
+        </router-link>
+      </div>
+
       <div class="newsletter-section">
         <h3>Restez informé des dernières actualités !</h3>
         <NewsLetterForm @subscribe-newsletter="handleSubscription" />
       </div>
     </section>
-
-
   </div>
 </template>
 
 <script>
-import axios from "axios";
 import image1 from "@/assets/image_presentation.jpg";
 import image2 from "@/assets/course_tracteur_pedales.png";
 import image3 from "@/assets/buvette.png"
@@ -135,18 +140,8 @@ export default {
       this.currentCaption = this.slides[index].caption;
     },
     handleSubscription(email) {
-      console.log("E-mail reçu dans handleSubscription :", email);
-      // Appeler une API backend pour gérer l'abonnement
-      axios
-          .post("http://localhost:3000/api/newsletter/subscribe", { email })
-          .then((response) => {
-            console.log("Réponse backend :", response.data);
-            alert("Abonnement réussi ! Les e-mails ont été envoyés.");
-          })
-          .catch((error) => {
-            console.error("Erreur lors de l'inscription :", error);
-            alert("Une erreur est survenue lors de l'inscription. Veuillez réessayer.");
-          });
+      // Validation ou autre logique côté parent
+      alert(`Merci pour votre inscription avec l'adresse : ${email}`);
     },
   },
 };
@@ -207,12 +202,17 @@ export default {
 }
 
 .hero-section {
-  background-image: url('@/assets/plein-les-yeux-1693761180.jpg'); /* Chemin vers votre image */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 150px; /* Ajout d'espacement */
+  background-image: url('@/assets/plein-les-yeux-1693761180.jpg'); /* Chemin vers ton image */
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  height: 100vh; /* Ajustez la hauteur selon vos besoins */
+  height: 100vh; /* Ajuste la hauteur si nécessaire */
 }
+
 
 .hero-section h1 {
   color: white;
