@@ -4,7 +4,6 @@ import FAQ from "@/views/FAQ.vue";
 import BoutiquePage from "@/views/BoutiquePage.vue";
 import Accueil from "@/views/Accueil.vue";
 
-
 Vue.use(VueRouter)
 
 const routes = [
@@ -88,14 +87,7 @@ const routes = [
         path: "/commande",
         name: "OrderForm",
         component: ()=> import('@/views/OrderForm.vue')
-    },
-    {
-        path: "/adminMap",
-        name: "adminMap",
-        component: ()=> import("../views/MapAdminGestion.vue")
-
     }
-
 ]
 
 const router = new VueRouter({

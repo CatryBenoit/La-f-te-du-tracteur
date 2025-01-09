@@ -108,16 +108,22 @@ export default {
   },
 };
 </script>
-
 <style scoped>
 .order-form {
-  max-width: 400px;
-  margin: 0 auto;
+  max-width: 500px;
+  margin: 100px auto;
   padding: 20px;
-  border: 1px solid #ddd;
-  border-radius: 5px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
   background-color: #fff;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.order-form h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 1.8em;
+  color: #333;
 }
 
 .form-group {
@@ -128,23 +134,41 @@ label {
   display: block;
   font-weight: bold;
   margin-bottom: 5px;
+  color: #555;
 }
 
 input {
   width: 100%;
-  padding: 8px;
-  border: 1px solid #ddd;
+  padding: 10px;
+  border: 1px solid #ccc;
   border-radius: 4px;
+  font-size: 16px;
+  background-color: #f9f9f9;
+  color: #333;
+}
+
+input::placeholder {
+  color: #aaa;
+  font-style: italic;
+}
+
+input:focus {
+  border-color: #007bff;
+  outline: none;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
 }
 
 .submit-button {
   width: 100%;
   padding: 10px;
+  font-size: 16px;
+  font-weight: bold;
   background-color: #28a745;
   color: white;
   border: none;
   border-radius: 5px;
   cursor: pointer;
+  text-align: center;
 }
 
 .submit-button:hover {

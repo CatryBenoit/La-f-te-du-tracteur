@@ -83,25 +83,6 @@ export function getAlltypesactivite() {
     console.log(type);
     return type;
 }
-export function changeActiviteEmplacement(idEmplacement, idActivite) {
-    let emplacement = emplacements.find(empl => empl.id === idEmplacement);
-    if (!emplacement) {
-        console.error(`Emplacement avec l'ID ${idEmplacement} introuvable`);
-        return { error: 1, status: 404, message: "Emplacement introuvable" };
-    }
-
-    let activite = activites.find(act => act.id === idActivite);
-    if (!activite) {
-        console.error(`Activité avec l'ID ${idActivite} introuvable`);
-        return { error: 1, status: 404, message: "Activité introuvable" };
-    }
-
-    emplacement.activite_id = idActivite;
-    console.log(`Activité "${activite.nomActivite}" a été associée à l'emplacement ID ${idEmplacement}`);
-    return { error: 0, status: 200, message: `Activité ${activite.nomActivite} associée avec succès à l'emplacement ${idEmplacement}` };
-}
-
-
 export default {
-    login, getUserByLogin, getAllUsers, getPlanning, getAllActivite,getAllEmplacement, getAlltypesactivite,changeActiviteEmplacement
+    login, getUserByLogin, getAllUsers, getPlanning, getAllActivite,getAllEmplacement, getAlltypesactivite
 }
