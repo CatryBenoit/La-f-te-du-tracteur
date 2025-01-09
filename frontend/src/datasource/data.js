@@ -37,7 +37,6 @@ let users = [{
             "8": "", "9": "", "10": "", "11": "", "12": "", "13": "", "14": "", "15": "", "16": "", "17": "", "18": ""
         }
     },
-    // Prestataires ajoutés comme utilisateurs
     {
         id: 4,
         name: "SnackExpress",
@@ -99,6 +98,16 @@ let types_activite = [
         "id": 4,
         "nom": "Tour",
         "icone": "tracteur.png"
+    },
+    {
+        "id": 5,
+        "nom": "activite Enfant",
+        "icone": "activitéEnfant.png"
+    },
+    {
+        "id": 6,
+        "nom": "Nos agriculteur",
+        "icone": "Agriculteur.png"
     }
 ];
 let activites =[
@@ -153,7 +162,7 @@ let activites =[
         "description": "Un souvenir de la Fête du Tracteur ! Découvrez notre boutique avec une sélection d’articles uniques : jouets, vêtements, et accessoires sur le thème du tracteur.",
         "imageUrl": "Souvenir.png",
         "imagePopup": "boutique.jpeg",
-        "type_activite_id": 3,
+        "type_activite_id": 6,
         "prestataire_id": 3
     }
 ];
@@ -186,17 +195,17 @@ let emplacements =[
     },
     {
         "id": 6,
-        "coords": [47.19237050106173, 6.508623148075889],
+        "coords": [47.19187021613386,6.509288795121773],
         "activite_id": null
     },
     {
         "id": 7,
-        "coords": [47.19146173477216, 6.505773303271907],
+        "coords": [47.19184566126106,6.509093553486034],
         "activite_id": null
     },
     {
         "id": 8,
-        "coords": [47.191636029645274, 6.50806373409583],
+        "coords": [47.19167971749127,6.5089711632069225],
         "activite_id": null
     }
 ];

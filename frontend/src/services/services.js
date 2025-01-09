@@ -54,11 +54,15 @@ async function getAlltypesactivite() {
     }
     return response
 }
-
+async function changeActiviteEmplacement(idEmplacement, idActivite){
+    console.log("ddd")
+    await LocalSource.changeActiviteEmplacement(idEmplacement, idActivite);
+}
 export default {
     login,
     getAllUsers,
     getAllActivite,
     getAllEmplacement,
-    getAlltypesactivite
+    getAlltypesactivite,
+    changeActiviteEmplacement
 }

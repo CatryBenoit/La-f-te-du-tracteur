@@ -1,7 +1,6 @@
 <template>
-
-  <div id="boxMap">
-    <div class="filter">
+<div>
+  <div class="filter">
     <label for="filterType">Filtrer par type :</label>
     <select v-model="selectedType" @change="filterMarkers">
       <option value="">Tous</option>
@@ -10,6 +9,8 @@
       </option>
     </select>
   </div>
+  <div id="boxMap">
+
     <l-map  style="height: 100%" :zoom="zoom" :center="center">
       <l-tile-layer :url="url" :attribution="attribution"></l-tile-layer>
         <l-marker v-for="marker in filteredMarkers" :key="marker.id" :lat-lng="marker.coords">
@@ -35,6 +36,7 @@
         </l-polyline>
     </l-map>
   </div>
+</div>
 </template>
 
 <script>
@@ -128,7 +130,7 @@ export default {
       url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
       attribution: '&copy; <a target="_blank" href="http://osm.org/copyright">OpenStreetMap</a> contributors',
       zoom: 20,
-      center: [47.192159140120694, 6.510195399505898],
+      center: [47.192690126407484,6.510163745260753],
       polyline: {
         latlngs: [
           [47.19153575346031, 6.512531404445543],
@@ -167,8 +169,8 @@ export default {
 
 <style>
 #boxMap{
-  width: 1200px;
-  height: 800px;
+  width: 800px;
+  height: 600px;
   border: 5px solid #000000; /* Bordure noire */
   margin: auto; /* Centrer horizontalement */
   position: absolute; /* Pour centrer verticalement */
