@@ -1,8 +1,7 @@
 <template>
   <div class="container">
-    <h1>Boutique</h1>
     <div class="grid-container">
-      <div v-for="(goodie, index) in goodies" :key="index" class="goodie-card" >
+      <div v-for="(goodie, index) in goodies" :key="index" class="goodie-card">
         <img :src="goodie.image" alt="Image du goodie" class="goodie-image" />
         <div class="goodie-info">
           <h2 @click="selectProduct(goodie)">{{ goodie.LabelGoodies }}</h2>
@@ -22,34 +21,34 @@
 <script>
 import goodiesData from '@/assets/Goodiesdata.json';
 import ProductDetails from './Goodies.vue';
-import { mapActions,mapState } from 'vuex';
+import { mapActions, mapState } from 'vuex';
 
 export default {
   components: { ProductDetails },
   computed: {
     ...mapState({
-      isLoggedIn: state => state.user
-    })
+      isLoggedIn: state => state.user,
+    }),
   },
   data() {
     return {
       goodies: goodiesData,
-      selectedProduct: null, // Produit actuellement sélectionné
+      selectedProduct: null,
     };
   },
   methods: {
     ...mapActions("activites", ["addGoodieToCart"]),
     acheter(goodie) {
-      if (this.isLoggedIn){
-        this.addGoodieToCart(goodie); // Ajoute le goodie au panier via Vuex
+      if (this.isLoggedIn) {
+        this.addGoodieToCart(goodie);
         alert(`Vous avez ajouté "${goodie.LabelGoodies}" au panier.`);
       } else {
-        this.$router.push({name: "Login"});
+        this.$router.push({ name: 'Login' });
         alert(`Veuillez vous connecter pour acheter ce produit`);
       }
     },
     selectProduct(product) {
-      this.selectedProduct = product; // Définit le produit sélectionné
+      this.selectedProduct = product;
     },
   },
 };
@@ -57,12 +56,11 @@ export default {
 
 <style scoped>
 .grid-container {
-  display: flex;
-  justify-content: center;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 20px;
-  width: 100%;
-  max-width: 1200px;
+  justify-content: center;
+  padding: 40px 20px;
 }
 
 .goodie-card {
@@ -72,51 +70,69 @@ export default {
   align-items: center;
   border: 1px solid #ddd;
   padding: 15px;
-  border-radius: 5px;
+  border-radius: 8px;
   background-color: #fff;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  height: 300px; /* Hauteur uniforme */
-  width: 100%; /* Largeur adaptative */
-  max-width: 250px; /* Largeur maximale */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.goodie-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
 }
 
 .goodie-image {
-  width: 120px;
-  height: 120px;
-  object-fit: cover;
-  margin-bottom: 15px;
+  width: 100%;
+  height: auto;
+  max-height: 140px;
+  object-fit: contain;
+  margin-bottom: 10px;
 }
 
 .goodie-info {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
   text-align: center;
-  height: 100%; /* Prend toute la hauteur */
 }
 
 .goodie-info h2 {
   font-size: 1.2rem;
   margin-bottom: 10px;
-  cursor: pointer; /* Change le curseur en une main pour indiquer un élément cliquable */
+  color: #007bff;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.goodie-info h2:hover {
+  color: #0056b3;
 }
 
 .goodie-info p {
-  flex-grow: 1; /* Utilise l'espace restant */
+  font-size: 1rem;
+  margin-bottom: 15px;
+  color: #333;
 }
 
 .buy-button {
-  margin-top: 10px;
-  padding: 8px 16px;
+  padding: 10px 20px;
   background-color: #28a745;
-  color: #fff;
+  color: white;
   border: none;
   border-radius: 5px;
+  font-size: 0.9rem;
   cursor: pointer;
+  transition: background-color 0.3s ease;
 }
 
 .buy-button:hover {
   background-color: #218838;
+}
+
+.container {
+  padding: 30px 15px;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 </style>
