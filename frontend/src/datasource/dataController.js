@@ -3,6 +3,7 @@ import {users} from "@/datasource/data";
 import {activites} from "@/datasource/data";
 import {emplacements} from "@/datasource/data";
 import {types_activite, planning, event_schedules, event} from "@/datasource/data";
+import {repas} from "@/datasource/data";
 
 import {v4 as uuid} from 'uuid';
 
@@ -204,6 +205,12 @@ function deletePlanningEvent(event) {
     console.log(userPlanning);
     return {error: 0, status: 200, data: userPlanning}
 }
+export function getAllRepas() {
+    console.log("ok repas")
+    console.log(repas)
+    return repas;
+}
+
 
 export default {
     login,
@@ -219,5 +226,6 @@ export default {
     addPlanningEvent,
     deleteProviderEvent,
     deleteSchedule,
-    deletePlanningEvent
+    deletePlanningEvent,
+    getAllRepas
 }

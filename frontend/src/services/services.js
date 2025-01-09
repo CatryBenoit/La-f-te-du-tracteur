@@ -141,6 +141,16 @@ async function changeActiviteEmplacement(idEmplacement, idActivite){
     console.log("ddd")
     await LocalSource.changeActiviteEmplacement(idEmplacement, idActivite);
 }
+async function getAllRepas() {
+    let response = null;
+    try {
+        response = await LocalSource.getAllRepas();
+    } catch (error) {
+        response = {error: 1, status: 404}
+    }
+    return response
+}
+
 export default {
     login,
     getAllUsers,
@@ -155,5 +165,6 @@ export default {
     getAllActivite,
     getAllEmplacement,
     getAlltypesactivite,
-    changeActiviteEmplacement
+    changeActiviteEmplacement,
+    getAllRepas
 }
