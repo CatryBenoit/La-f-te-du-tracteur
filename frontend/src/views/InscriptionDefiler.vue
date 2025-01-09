@@ -68,6 +68,13 @@
       <!-- Bouton de soumission -->
       <button type="submit">S'inscrire</button>
     </form>
+
+    <h2>Liste des inscrits :</h2>
+    <ul>
+      <li v-for="(user, index) in registeredUsers" :key="index">
+        {{ user.firstName }} {{ user.lastName }} ({{ user.email }})
+      </li>
+    </ul>
   </div>
 </template>
 
@@ -88,6 +95,7 @@ export default {
         email: '',
         tractorModel: '',
       },
+      registeredUsers: [], // Tableau local des utilisateurs inscrits
     };
   },
   methods: {
@@ -104,10 +112,14 @@ export default {
         this.errors.lastName = '';
       }
 
-      if (field === 'email' && !this.validateEmail(this.form.email)) {
-        this.errors.email = 'Un email valide est requis.';
-      } else {
-        this.errors.email = '';
+      if (field === 'email') {
+        if (!this.validateEmail(this.form.email)) {
+          this.errors.email = 'Un email valide est requis.';
+        } else if (this.isEmailUsed(this.form.email)) {
+          this.errors.email = 'Cet email est déjà utilisé.';
+        } else {
+          this.errors.email = '';
+        }
       }
 
       if (field === 'tractorModel' && !this.form.tractorModel.trim()) {
@@ -122,6 +134,10 @@ export default {
       return re.test(email);
     },
 
+    isEmailUsed(email) {
+      return this.registeredUsers.some((user) => user.email === email);
+    },
+
     handleFileUpload(event) {
       const file = event.target.files[0];
       if (file) {
@@ -129,35 +145,35 @@ export default {
       }
     },
 
-    async handleSubmit() {
+    handleSubmit() {
       this.validateField('firstName');
       this.validateField('lastName');
       this.validateField('email');
       this.validateField('tractorModel');
 
       if (!this.errors.firstName && !this.errors.lastName && !this.errors.email && !this.errors.tractorModel) {
-        try {
-          const response = await fetch('http://localhost:3000/api/inscriptions', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(this.form),
-          });
-
-          if (!response.ok) {
-            const error = await response.json();
-            alert(`Erreur : ${error.error}`);
-          } else {
-            const result = await response.json();
-            alert(result.message);
-            console.log('Données soumises :', this.form);
-          }
-        } catch (err) {
-          console.error('Erreur réseau :', err);
-          alert('Erreur réseau. Veuillez réessayer plus tard.');
-        }
+        this.registeredUsers.push({...this.form});
+        alert('Inscription réussie!');
+        this.resetForm();
       } else {
         alert('Veuillez corriger les erreurs avant de soumettre.');
       }
+    },
+
+    resetForm() {
+      this.form = {
+        firstName: '',
+        lastName: '',
+        email: '',
+        tractorModel: '',
+        tractorImage: null,
+      };
+      this.errors = {
+        firstName: '',
+        lastName: '',
+        email: '',
+        tractorModel: '',
+      };
     },
   },
 };
