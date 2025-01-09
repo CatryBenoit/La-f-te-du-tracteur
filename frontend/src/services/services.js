@@ -58,6 +58,7 @@ export async function deletePlanningEvent(event) {
 async function getEventsWithSchedulesByProvider(provider_id) {
     let response;
     try {
+        console.log('services', provider_id)
         response = await LocalSource.getEventsWithSchedulesByProvider(provider_id);
     } catch (error) {
         response = {error: 1, status: 404}

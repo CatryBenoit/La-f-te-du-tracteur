@@ -2,7 +2,8 @@
 import {users} from "@/datasource/data";
 import {activites} from "@/datasource/data";
 import {emplacements} from "@/datasource/data";
-import {types_activite} from "@/datasource/data";
+import {types_activite, planning, event_schedules, event} from "@/datasource/data";
+
 import {v4 as uuid} from 'uuid';
 
 function login(data) {
@@ -26,30 +27,46 @@ function login(data) {
 
     if (typeof window !== 'undefined') {
         /*sessionStorage.setItem('user', JSON.stringify({
-            id: user.id, name: user.name, firstName: user.firstName, mail: user.mail, session: user.session
-        }));*/
+        id: user.id, name: user.name, firstName: user.firstName, mail: user.mail, session: user.session
+    }));*/
 
-        let u = {
-            id: user.id,
-            login: user.login,
-            name: user.name,
-            firstName: user.firstName,
-            mail: user.mail,
-            session: user.session,
-            role: user.role
+        let u;
+
+        if (user.user_type === '1') {
+            u = {
+                id: user.id,
+                name: user.name,
+                login: user.login,
+                email: user.email,
+                session: user.session,
+                user_type: user.user_type,
+                title: user.title,
+                description: user.description
+            }
+        } else {
+            u = {
+                id: user.id,
+                name: user.name,
+                login: user.login,
+                email: user.email,
+                session: user.session,
+                user_type: user.user_type
+            }
         }
 
         return {error: 0, status: 200, data: u}
     }
+
 }
 
-export function getPlanning(login) {
-    let user = users.find(e => e.login === login)
-    if (!user) {
-        return {error: 1, status: 404, data: 'incorrect login'}
+export function getPlanning(id) {
+    console.log('controller', id);
+    let userPlanning = planning.filter(e => e.user_id === id);
+    console.log(userPlanning);
+    if (!userPlanning) {
+        return {error: 1, status: 404, data: 'no planning found'}
     }
-    console.log(user.planning)
-    return user.planning;
+    return {error: 0, status: 200, data: userPlanning}
 }
 
 export function getUserByLogin(login) {
@@ -65,24 +82,142 @@ export function addPlanningEvent(login, hour, event) {
     user.planning.hour = event;
     console.log(user.planning.hour);
 }
-export function getAllActivite(){
+
+export function getAllActivite() {
     let act = activites;
     console.log("ok1")
     console.log(act);
     return act;
 }
-export function getAllEmplacement(){
+
+export function getAllEmplacement() {
     let empl = emplacements;
     console.log("ok emplacement")
     console.log(empl);
     return empl;
 }
+
 export function getAlltypesactivite() {
     let type = types_activite;
     console.log("ok types_activite")
     console.log(type);
     return type;
 }
+
+function getEventsWithSchedulesByProvider(provider_id) {
+    // Filtrer les événements par provider_id
+    console.log('controller', provider_id)
+    const filteredEvents = event.filter(e => e.provider_id === provider_id);
+    console.log(filteredEvents)
+    // Associer les horaires aux événements filtrés
+    const eventsWithSchedules = filteredEvents.map(ev => {
+        const schedules = event_schedules.filter(schedule => schedule.event_id === ev.id);
+        return {
+            ...ev, schedules
+        };
+    });
+    return {error: 0, status: 200, data: eventsWithSchedules};
+}
+
+function deleteProviderEvent(eventId) {
+    try {
+        const eventIndex = event.findIndex(e => e.id === eventId);
+        if (eventIndex === -1) {
+            throw new Error("Événement introuvable.");
+        }
+
+        const providerId = event[eventIndex].provider_id;
+
+        // Supprimer les horaires liés à l'événement
+        for (let i = event_schedules.length - 1; i >= 0; i--) {
+            if (event_schedules[i].event_id === eventId) {
+                event_schedules.splice(i, 1);
+            }
+        }
+
+        // Supprimer l'événement
+        event.splice(eventIndex, 1);
+
+        console.log(event);
+        console.log(event_schedules);
+
+        // Retourner les événements restants pour ce fournisseur
+        return {error: 0, status: 200, data: getEventsWithSchedulesByProvider(providerId).data};
+    } catch (error) {
+        console.error(`Erreur lors de la suppression de l'événement : ${error.message}`);
+        return {error: 1, status: 500, data: error.message};
+    }
+}
+
+function deleteSchedule(scheduleId) {
+    console.log('controller');
+    console.log(scheduleId);
+    let scheduleIndex = event_schedules.findIndex(s => s.id === scheduleId);
+    if (!scheduleIndex) {
+        scheduleIndex = 0;
+    }
+    console.log(scheduleIndex)
+    console.log(event_schedules);
+    event_schedules.splice(scheduleIndex, 1);
+    return {error: 0, status: 200, data: 'ok'};
+}
+
+function addProviderEvent(newEvent, providerId) {
+    console.log('controller', newEvent, providerId);
+    let newEventData = {
+        id: event.length + 1, title: newEvent.title, description: newEvent.description, provider_id: providerId
+    }
+    console.log(newEventData);
+    event.push(newEventData);
+
+    console.log('retour', getEventsWithSchedulesByProvider(providerId).data);
+
+    return {error: 0, status: 200, data: getEventsWithSchedulesByProvider(providerId).data};
+}
+
+function addEventSchedule(newSchedule, eventId) {
+    console.log('controller', newSchedule, eventId);
+    let newScheduleData = {
+        id: event_schedules.length + 1,
+        start_time: newSchedule.start_time,
+        end_time: newSchedule.end_time,
+        event_id: eventId
+    }
+    console.log(newScheduleData);
+    event_schedules.push(newScheduleData);
+
+    let providerId = event.find(e => e.id === eventId).provider_id;
+    console.log('retour', getEventsWithSchedulesByProvider(providerId).data);
+
+    return {error: 0, status: 200, data: getEventsWithSchedulesByProvider(providerId).data};
+}
+
+function deletePlanningEvent(event) {
+    let index = planning.findIndex(e => e.id === event.id);
+    if (index === -1) {
+        return {error: 1, status: 404, data: 'no event found'}
+    }
+    planning.splice(index, 1);
+    console.log(planning);
+    let userPlanning = planning.filter(e => e.user_id === event.user_id);
+
+    console.log(userPlanning);
+    return {error: 0, status: 200, data: userPlanning}
+}
+
 export default {
-    login, getUserByLogin, getAllUsers, getPlanning, getAllActivite,getAllEmplacement, getAlltypesactivite
+    login,
+    getUserByLogin,
+    getAllUsers,
+    getPlanning,
+    getAllActivite,
+    getAllEmplacement,
+    getAlltypesactivite,
+    getEventsWithSchedulesByProvider,
+    addEventSchedule,
+    addProviderEvent,
+    addPlanningEvent,
+    deleteProviderEvent,
+    deleteSchedule,
+    deletePlanningEvent
 }

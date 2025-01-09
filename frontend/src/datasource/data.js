@@ -1,84 +1,86 @@
 let users = [{
-    id: 1,
-    login: "user1",
-    name: "1",
-    firstName: "user",
-    password: "$2a$10$WkJFz5ZbSBUSwt5hK0fGYeAPqdGKTp2V3Hse/nAYe493bBfgNyfNy",
-    mail: "user@1.com",
-    session: "",
-    role: "visiteur",
-    planning: {
-        "8": "fg", "9": "", "10": "", "11": "", "12": "", "13": "", "14": "", "15": "", "16": "", "17": "", "18": ""
+    "id": 1,
+    "name": "1",
+    "login": "user1",
+    "password": "$2a$10$WkJFz5ZbSBUSwt5hK0fGYeAPqdGKTp2V3Hse/nAYe493bBfgNyfNy",
+    "email": "user@1.com",
+    "session": "",
+    "user_type": "0",
+}, {
+    "id": 2,
+    "login": "user2",
+    "name": "2",
+    "firstName": "user",
+    "password": "$2a$10$WkJFz5ZbSBUSwt5hK0fGYeAPqdGKTp2V3Hse/nAYe493bBfgNyfNy",
+    "email": "user@2.com",
+    "session": "",
+    "user_type": "1",
+    "title": "provider",
+    "description": "provider description",
+}, {
+    "id": 3,
+    "name": "3",
+    "login": "user3",
+    "firstName": "user",
+    "lastName": "user",
+    "email": "user@3.com",
+    "session": "",
+    "user_type": "2",
+}]
+let planning = [
+    {
+        "id": 1,
+        "title": "event 1",
+        "description": "description 1",
+        "start": "2021-10-01T08:00:00",
+        "end": "2021-10-01T09:00:00",
+        "user_id": 1
+    },
+    {
+        "id": 2,
+        "title": "event 2",
+        "description": "description 2",
+        "start": "2021-10-01T08:00:00",
+        "end": "2021-10-01T09:00:00",
+        "user_id": 1
     }
-},
+]
+
+let event = [
     {
-        id: 2,
-        login: "user2",
-        name: "2",
-        firstName: "user",
-        password: "$2a$10$WkJFz5ZbSBUSwt5hK0fGYeAPqdGKTp2V3Hse/nAYe493bBfgNyfNy",
-        mail: "user@2.com",
-        session: "",
-        role: "prestataire",
-        planning: {
-            "8": "", "9": "", "10": "", "11": "", "12": "", "13": "", "14": "", "15": "", "16": "", "17": "", "18": ""
-        }
+        "id": 1,
+        "title": "event 1",
+        "description": "description 1",
+        "provider_id": 2,
     },
     {
-        id: 3,
-        login: "user3",
-        name: "3",
-        firstName: "user",
-        lastName: "user",
-        email: "user@3.com",
-        session: "",
-        role: "admin",
-        planning: {
-            "8": "", "9": "", "10": "", "11": "", "12": "", "13": "", "14": "", "15": "", "16": "", "17": "", "18": ""
-        }
-    },
-    // Prestataires ajoutés comme utilisateurs
-    {
-        id: 4,
-        name: "SnackExpress",
-        login: "snackexpress",
-        firstName: "Snack",
-        mail: "contact@snackexpress.com",
-        session: "",
-        role: "prestataire",
-        planning: {}
-    },
-    {
-        id: 5,
-        name: "KidsFun",
-        login: "kidsfun",
-        firstName: "Kids",
-        mail: "info@kidsfun.com",
-        session: "",
-        role: "prestataire",
-        planning: {}
-    },
-    {
-        id: 6,
-        name: "LocalFarm",
-        login: "localfarm",
-        firstName: "Farm",
-        mail: "hello@localfarm.com",
-        session: "",
-        role: "prestataire",
-        planning: {}
-    },
-    {
-        id: 7,
-        name: "TractorTours",
-        login: "tractortours",
-        firstName: "Tractor",
-        mail: "support@tractortours.com",
-        session: "",
-        role: "prestataire",
-        planning: {}
+        "id": 2,
+        "title": "event 2",
+        "description": "description 2",
+        "provider_id": 2,
     }
-];
+]
+
+let event_schedules = [
+    {
+        "id": 1,
+        "start_time": "2021-10-01T08:00:00",
+        "end_time": "2021-10-01T09:00:00",
+        "event_id": 1,
+    },
+    {
+        "id": 2,
+        "start_time": "2021-10-01T08:00:00",
+        "end_time": "2021-10-01T09:00:00",
+        "event_id": 1,
+    },
+    {
+        "id": 3,
+        "start_time": "2021-10-01T08:00:00",
+        "end_time": "2021-10-01T09:00:00",
+        "event_id": 2,
+    }
+]
 let types_activite = [
     {
         "id": 1,
@@ -202,7 +204,7 @@ let emplacements =[
 ];
 
 export {
-    users,types_activite, activites, emplacements
+    users,types_activite, activites, emplacements, event_schedules, event, planning
 }
 
 
