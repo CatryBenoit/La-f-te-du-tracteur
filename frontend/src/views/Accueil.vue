@@ -85,6 +85,14 @@
         Rendez-vous à La Sommette pour une journée qui ne manquera pas de laisser des souvenirs impérissables !
       </p>
 
+      <div class="signup-button-section">
+        <router-link to="/inscriptionDefiler">
+          <button class="btn btn-primary" style="margin-bottom: 20px;">
+            Inscrivez-vous au défilé !
+          </button>
+        </router-link>
+      </div>
+
       <div class="newsletter-section">
         <h3>Restez informé des dernières actualités !</h3>
         <NewsLetterForm @subscribe-newsletter="handleSubscription" />
