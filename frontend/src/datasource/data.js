@@ -83,24 +83,40 @@ let event_schedules = [
 ]
 let types_activite = [
     {
-        "id": 1,
-        "nom": "Restauration",
-        "icone": "iconRestaration.png"
+        id: 1,
+        nom: "Restauration",
+        icone: "iconRestaration.png",
+        description: "Savourez une variété de plats délicieux et des spécialités locales.",
+        image: "/restauration.jpg",
+        texteBouton: "commander",
+        path: "/Activites/repas"
     },
     {
-        "id": 2,
-        "nom": "Animation",
-        "icone": "Course.png"
+        id: 2,
+        nom: "Animation",
+        icone: "Course.png",
+        description: "Participez à des activités interactives et des jeux amusants pour tous les âges.",
+        image:"/course_tracteur_pedales_2.png",
+        texteBouton: "s'inscrire",
+        path: "/Activites/course-tracteur"
     },
     {
-        "id": 3,
-        "nom": "Boutique",
-        "icone": "Souvenir.png"
+        id: 3,
+        nom: "Boutique",
+        icone: "Souvenir.png",
+        description: "Découvrez une sélection de souvenirs uniques et de produits locaux.",
+        image: "/boutique.jpeg",
+        texteBouton: "Voir",
+        path: "/Boutique"
     },
     {
-        "id": 4,
-        "nom": "Tour",
-        "icone": "tracteur.png"
+        id: 4,
+        nom: "Tour",
+        icone: "tracteur.png",
+        description: "Profitez d'une promenade inoubliable en tracteur dans un cadre pittoresque.",
+        image:"/image_presentation.jpg",
+        texteBouton: "S'inscrire",
+        path: "/Boutique"
     }
 ];
 let activites =[
@@ -202,9 +218,59 @@ let emplacements =[
         "activite_id": null
     }
 ];
+const repas = [
+    {
+        id: 1,
+        name: "Burger du fermier",
+        description: "Un burger savoureux préparé avec des produits locaux, servi avec des frites croustillantes.",
+        price: 12.50,
+        image: "/images_repas/Burger.jpg",
+        prestataire_id: 3
+    },
+    {
+        id: 2,
+        name: "Salade campagnarde",
+        description: "Une salade fraîche avec des légumes de saison, du fromage de chèvre et des noix.",
+        price: 9.00,
+        image: "/images_repas/salade.png",
+        prestataire_id: 3
+    },
+    {
+        id: 3,
+        name: "Tractor Grill",
+        description: "Une généreuse assiette de viande grillée (steak, saucisse, poulet), accompagnée de pommes de terre sautées.",
+        price: 15.00,
+        image: "/images_repas/gril.jpg",
+        prestataire_id: 3
+    },
+    {
+        id: 4,
+        name: "Assiette végétarienne",
+        description: "Un plat équilibré avec des légumes rôtis, du riz basmati et une sauce aux herbes.",
+        price: 10.50,
+        image: "/images_repas/vegan.jpg",
+        prestataire_id: 3
+    },
+    {
+        id: 5,
+        name: "Dessert gourmand",
+        description: "Un trio de desserts : tarte aux pommes, mousse au chocolat et panna cotta à la vanille.",
+        price: 6.50,
+        image: "/images_repas/tarte_pomme.jpeg",
+        prestataire_id: 3
+    },
+    {
+        id: 6,
+        name: "Boisson artisanale",
+        description: "Un choix de boissons artisanales : cidre local, bière de la ferme ou jus de pommes frais.",
+        price: 4.00,
+        image: "/images_repas/biere.jpeg",
+        prestataire_id: 1
+    }
+];
 
 export {
-    users,types_activite, activites, emplacements, event_schedules, event, planning
+    users,types_activite, activites, emplacements, event_schedules, event, planning,repas
 }
 
 
