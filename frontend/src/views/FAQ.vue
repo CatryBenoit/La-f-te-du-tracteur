@@ -65,14 +65,14 @@ export default {
 
 <style scoped>
 .faq-container {
-  margin-top: 75px; /* Ajuste la marge supérieure */
+  margin-top: 75px;
 }
 
 h1 {
-  margin-bottom: 20px; /* Espace sous le titre */
-  font-size: 2.5rem; /* Taille du titre ajustée */
-  text-align: center; /* Centrer le titre */
-  color: #333; /* Couleur du texte */
+  margin-bottom: 20px;
+  font-size: 2.5rem;
+  text-align: center;
+  color: #333;
 }
 
 

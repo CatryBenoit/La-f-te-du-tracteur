@@ -25,7 +25,6 @@
           <l-popup class="popup">
             <h3>{{ marker.nomActivite }}</h3>
           </l-popup>
-
           <l-icon ref="icon">
             <img
                 :src="require(`@/assets/${marker.imageUrl}`)"
@@ -53,7 +52,6 @@
             </option>
           </select>
         </div>
-
         <div>
           <label for="selectedActivity">Sélectionnez une activité :</label>
           <select v-model="selectedActivity">
@@ -67,7 +65,6 @@
             </option>
           </select>
         </div>
-
         <button type="submit">Associer</button>
       </form>
     </div>
@@ -99,7 +96,7 @@ export default {
     LPopup,
   },
   created() {
-    this.setData(); // Chargement initial des données
+    this.setData();
   },
   methods: {
     async setData() {
@@ -108,7 +105,6 @@ export default {
       this.typeActivite = await this.setType();
       this.generateMarkers();
       this.findActivitesSansEmplacement();
-
     },
     getTypeActiviteName(typeId) {
       const type = this.typeActivite.find(t => t.id === typeId);
@@ -117,22 +113,18 @@ export default {
     redirectToInscription() {
       this.$router.push('/InscriptionDefiler');
     },
-
     async setactivite() {
       let rep = await services.getAllActivite();
       return rep;
     },
-
     async setEmplacement() {
       let rep = await services.getAllEmplacement();
       return rep;
     },
-
     async setType() {
       let rep = await services.getAlltypesactivite();
       return rep;
     },
-
     generateMarkers() {
       this.markers = this.emplacement
           .map(emplacement => {
@@ -155,17 +147,15 @@ export default {
               };
             }
           })
-          .filter(marker => marker !== undefined); // Supprimer les valeurs undefined
+          .filter(marker => marker !== undefined);
     },
 
-
     setIdemplacment(id) {
-      this.EmplacementSelect = id; // Stocke l'ID sélectionné dans une variable
-      console.log('Emplacement ID sélectionné :', id); // Affiche l'ID dans la console
+      this.EmplacementSelect = id;
+      console.log('Emplacement ID sélectionné :', id);
     },
 
     findActivitesSansEmplacement() {
-      // Trouver les activités qui ne sont associées à aucun emplacement
       const emplacementsIds = this.emplacement.map(emp => emp.activite_id);
       this.activitesSansEmplacement = this.activite.filter(
           act => !emplacementsIds.includes(act.id)
@@ -173,18 +163,12 @@ export default {
     },
 
     async changeActiviteEmplacement(idEmplacement, idActivite) {
-
       console.log(idEmplacement);
       console.log(idActivite);
       console.log("change")
       await services.changeActiviteEmplacement(idEmplacement, idActivite);
       await this.setData();
     }
-
-
-
-
-
   },
 
   data() {
@@ -211,7 +195,7 @@ export default {
 #boxMap {
   width: 700px;
   height: 700px;
-  border: 5px solid #000000; /* Bordure noire */
+  border: 5px solid #000000;
 }
 .iconRestaration{
   height: 40px;
@@ -258,29 +242,23 @@ export default {
   width: 100%;
 }
 
-
 #activitiesSansEmplacement {
   margin-right: 20px;
   width: 200px;
-  overflow-y: auto; /* Défilement vertical si le contenu dépasse */
-  max-height: 400px; /* Limiter la hauteur */
+  overflow-y: auto;
+  max-height: 400px;
 }
 
-
 .activity-list {
-  list-style-type: none; /* Supprime les puces */
+  list-style-type: none;
   padding: 0;
   margin: 0;
 }
-
-
 
 .activity-list li:hover {
   background-color: #e0e0e0;
   cursor: pointer;
 }
-
-
 
 .scroll-container {
   display: flex;
@@ -325,14 +303,15 @@ export default {
   color: #666;
   margin-left: 5px;
 }
+
 #formSection {
   margin-top: 20px;
   padding: 20px;
   border: 1px solid #ccc;
   background-color: #f9f9f9;
   width: 100%;
-  max-width: 700px; /* Limite la largeur du formulaire */
-  text-align: left; /* Alignement du contenu à gauche */
+  max-width: 700px;
+  text-align: left;
 }
 
 #formSection form {
@@ -362,6 +341,7 @@ export default {
 #formSection button:hover {
   background-color: #218838;
 }
+
 #emplacment {
   display: flex;
   flex-direction: column;
@@ -369,6 +349,5 @@ export default {
   justify-content: space-between;
   align-items: center;
 }
-
 
 </style>

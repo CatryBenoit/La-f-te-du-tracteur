@@ -49,11 +49,10 @@ export default {
   methods: {
     ...mapActions("activites", ["addMealToCart", "addGoodieToCart", "removeFromCart"]),
     addItemToCart(item) {
-      // Vérifie si le type est défini correctement
       if (item.type === "meal") {
-        this.addMealToCart(item); // Ajoute un repas
+        this.addMealToCart(item);
       } else if (item.type === "goodie") {
-        this.addGoodieToCart(item); // Ajoute un goodie
+        this.addGoodieToCart(item);
       } else {
         console.error("Type de produit inconnu :", item);
       }

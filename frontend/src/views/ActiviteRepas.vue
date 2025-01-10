@@ -20,7 +20,7 @@
         </b-card>
       </div>
     </div>
-    <!-- Modale pour afficher les détails de la commande -->
+    <!-- détails de la commande -->
     <b-modal
         id="order-modal"
         v-model="isOrderModalVisible"
@@ -44,17 +44,17 @@ import services from '../services/services.js';
 
 export default {
   created() {
-    this.setData(); // Chargement initial des données
+    this.setData();
   },
   data() {
     return {
       repas: [],
-      isOrderModalVisible: false, // Contrôle la visibilité de la modale
-      selectedMeal: {} // Stocke les informations du plat sélectionné
+      isOrderModalVisible: false,
+      selectedMeal: {}
     };
   },
   computed: {
-    ...mapState({isLoggedIn: state => state.user},"activites", ["cart"]) // Liaison directe avec l'état Vuex
+    ...mapState({isLoggedIn: state => state.user},"activites", ["cart"])
   },
   methods: {
     ...mapActions('activites', ['addMealToCart']),
@@ -63,8 +63,8 @@ export default {
       this.repas = await services.getAllRepas();
     },
     placeOrder(meal) {
-      this.selectedMeal = meal; // Stocke le plat sélectionné pour la confirmation
-      this.isOrderModalVisible = true; // Affiche la modale
+      this.selectedMeal = meal;
+      this.isOrderModalVisible = true;
       console.log("Plat sélectionné:", meal);
     },
     confirmOrder() {

@@ -45,7 +45,7 @@ import services from '../services/services.js';
 export default {
   name: 'ActivitiesView',
   created() {
-    this.setData(); // Chargement initial des données
+    this.setData();
   },
   data() {
     return {
@@ -57,7 +57,7 @@ export default {
       this.activites = await services.getAlltypesactivite();
     },
     goToActivity(path) {
-      this.$router.push(path); // Redirige vers la route spécifiée
+      this.$router.push(path);
     },
     getImagePath(image) {
       return require(`@/assets${image}`);
@@ -74,10 +74,9 @@ img {
   object-fit: cover;
 }
 
-/* Aligne le bouton en bas */
 .custom-button {
   margin-top: auto;
-  width: 100%; /* Assure un bouton plein largeur */
+  width: 100%;
   align-self: end;
 }
 </style>

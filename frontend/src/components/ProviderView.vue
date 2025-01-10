@@ -26,7 +26,7 @@
                 <button class="btn btn-outline-danger" @click="deleteProviderSchedule(schedule)">Supprimer</button>
               </li>
             </ul>
-            <!-- Formulaire pour ajouter des horaires -->
+            <!-- formulaire ajout horaires -->
             <div>
               <button class="btn btn-outline-success mt-2" @click="toggleAddScheduleForm(event.id)">
                 Ajouter un horaire
@@ -74,7 +74,7 @@
 
       <button class="btn btn-outline-success" @click="toggleAddEventForm">Ajouter un événement</button>
 
-      <!-- Formulaire pour ajouter un événement -->
+      <!-- formulaire ajout événement -->
       <div v-if="showAddEventForm" class="mt-4">
         <form @submit.prevent="submitAddEvent">
           <div class="form-group">
@@ -101,8 +101,6 @@
         </form>
       </div>
     </div>
-
-
     <div v-if="activeTab==='link'">
       <table class="table table-bordered">
         <tbody>
@@ -117,7 +115,6 @@
         </tbody>
       </table>
     </div>
-
   </div>
 </template>
 
@@ -129,9 +126,9 @@ export default {
   name: "ProviderView",
   data() {
     return {
-      activeTab: "active", // Onglet actif par défaut
-      showAddEventForm: false, // État du formulaire d'ajout d'événement
-      showAddScheduleForm: {}, // Gestion de l'état du formulaire d'ajout d'horaires par événement
+      activeTab: "active",
+      showAddEventForm: false,
+      showAddScheduleForm: {},
       newEvent: {
         title: "",
         description: "",
@@ -153,7 +150,7 @@ export default {
       "addProviderSchedule",
     ]),
     setActiveTab(tabName) {
-      this.activeTab = tabName; // Met à jour l'onglet actif
+      this.activeTab = tabName;
     },
     formatDate(dateString) {
       const options = {
@@ -192,8 +189,8 @@ export default {
         await this.addProviderEvent({newEvent, providerId});
 
         console.log(`Événement "${newEvent.title}" ajouté avec succès.`);
-        this.showAddEventForm = false; // Masquer le formulaire après ajout
-        this.newEvent = {title: "", description: ""}; // Réinitialiser le formulaire
+        this.showAddEventForm = false;
+        this.newEvent = {title: "", description: ""};
       } catch (error) {
         console.error(`Erreur lors de l'ajout de l'événement : ${error.message}`);
       }
@@ -205,8 +202,8 @@ export default {
         await this.addProviderSchedule({newSchedule, eventId});
 
         console.log(`Horaire ajouté à l'événement ${eventId}.`);
-        this.toggleAddScheduleForm(eventId); // Masquer le formulaire après ajout
-        this.newSchedule = {start_time: "", end_time: ""}; // Réinitialiser le formulaire
+        this.toggleAddScheduleForm(eventId);
+        this.newSchedule = {start_time: "", end_time: ""};
       } catch (error) {
         console.error(`Erreur lors de l'ajout de l'horaire : ${error.message}`);
       }
@@ -222,5 +219,5 @@ export default {
 </script>
 
 <style scoped>
-/* Ajoutez vos styles ici si nécessaire */
+/* à ajouter plus tard */
 </style>

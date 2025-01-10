@@ -9,16 +9,14 @@ export default({
         cart: []
     },
     getters: {
-    cart: (state) => state.cart, // Getter pour accéder au panier
+    cart: (state) => state.cart,
     },
     mutations: {
         addToCart(state, item) {
             const existingItem = state.cart.find((cartItem) => cartItem.id === item.id && cartItem.type === item.type);
             if (existingItem) {
-                // Si l'élément existe déjà, augmente la quantité
                 existingItem.quantity += 1;
             } else {
-                // Sinon, ajoute un nouvel élément
                 state.cart.push({ ...item, quantity: 1 });
             }
         },
@@ -28,7 +26,7 @@ export default({
                 if (existingItem.quantity > 1) {
                     existingItem.quantity -= 1; // Réduit la quantité
                 } else {
-                    state.cart = state.cart.filter((item) => item.id !== itemId); // Supprime complètement
+                    state.cart = state.cart.filter((item) => item.id !== itemId);
                 }
             }
         },
@@ -38,10 +36,10 @@ export default({
     },
     actions: {
         addMealToCart({ commit }, meal) {
-            commit("addToCart", { ...meal, type: "meal" }); // Ajoute un repas
+            commit("addToCart", { ...meal, type: "meal" });
         },
         addGoodieToCart({ commit }, goodie) {
-            commit("addToCart", { ...goodie, type: "goodie" }); // Ajoute un goodie
+            commit("addToCart", { ...goodie, type: "goodie" });
         },
         removeFromCart({ commit }, itemId) {
             commit("removeFromCart", itemId);

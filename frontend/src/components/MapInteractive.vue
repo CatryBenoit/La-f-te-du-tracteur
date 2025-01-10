@@ -61,7 +61,7 @@ export default {
     LPopup,
   },
   created() {
-    this.setData(); // Chargement initial des données
+    this.setData();
   },
   methods: {
     async setData() {
@@ -75,17 +75,14 @@ export default {
     redirectToInscription() {
       this.$router.push('/InscriptionDefiler');
     },
-
     async setactivite() {
       let rep = await services.getAllActivite();
       return rep;
     },
-
     async setEmplacement() {
       let rep = await services.getAllEmplacement();
       return rep;
     },
-
     async setType() {
       let rep = await services.getAlltypesactivite();
       return rep;
@@ -93,7 +90,7 @@ export default {
 
     generateMarkers() {
       this.markers = this.emplacement
-          .filter(emplacement => emplacement.activite_id !== null) // Filtrer les emplacements avec une activité valide
+          .filter(emplacement => emplacement.activite_id !== null)
           .map(emplacement => {
             const activite = this.activite.find(act => act.id === emplacement.activite_id);
             if (activite) {
@@ -109,7 +106,7 @@ export default {
               };
             }
           })
-          .filter(marker => marker !== undefined); // Supprimer les valeurs undefined
+          .filter(marker => marker !== undefined);
     },
     filterMarkers() {
       if (this.selectedType) {
@@ -117,10 +114,9 @@ export default {
             marker => marker.type_activite_id === this.selectedType
         );
       } else {
-        this.filteredMarkers = this.markers; // Affiche tous les marqueurs si aucun type n'est sélectionné
+        this.filteredMarkers = this.markers;
       }
     },
-
     redirectToprestataireOrShop(providerId, type){
       console.log(type)
       console.log(providerId)
@@ -131,10 +127,7 @@ export default {
         console.log("provider");
         this.$router.push('/provider/' + providerId)
       }
-
     }
-
-
   },
 
   data() {
@@ -183,10 +176,10 @@ export default {
 #boxMap{
   width: 800px;
   height: 600px;
-  border: 5px solid #000000; /* Bordure noire */
-  margin: auto; /* Centrer horizontalement */
-  position: absolute; /* Pour centrer verticalement */
-  top: 50%; /* Centrer verticalement */
+  border: 5px solid #000000;
+  margin: auto;
+  position: absolute;
+  top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
 }

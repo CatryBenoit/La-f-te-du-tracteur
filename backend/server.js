@@ -10,12 +10,12 @@ const logMiddleware = require("./middlewares/logMiddleware");
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Middlewares
+// middlewares
 app.use(express.json());
 app.use(logMiddleware);
 app.use(cors());
 
-// Routes
+// routes
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpecs));
 app.use('/api/users', userRouter);
 app.use('/api/parade', paradeRouter);

@@ -11,7 +11,7 @@
       </li>
     </ul>
 
-    <!-- Affiche le formulaire correspondant -->
+    <!-- affichage formulaire correspondant -->
     <div class="form-container">
       <LoginForm v-if="activeTab === 'login'" />
       <RegisterForm v-if="activeTab === 'register'" :onRegisterSuccess="switchTab" />
@@ -31,7 +31,7 @@ export default {
   },
   data() {
     return {
-      activeTab: 'login', // Par défaut, l'onglet "login" est actif
+      activeTab: 'login',
     };
   },
   methods: {

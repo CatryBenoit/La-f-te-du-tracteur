@@ -81,18 +81,15 @@ export default new Vuex.Store({
             }
         },
         async fetchUserPlanningByProvider({ commit }, providerId) {
-            // Appeler le service pour obtenir les données
             console.log('store', providerId);
             const planning = await Services.getEventsWithSchedulesByProvider(providerId);
             console.log(planning);
-            // Mettre à jour le state via mutation
             commit("SET_USER_PLANNING", planning.data);
         },
         async deleteProviderEvent({ commit }, eventId) {
             try {
                 const response = await Services.deleteProviderEvent(eventId);
                 if (response.error === 0) {
-                    // Mettre à jour la liste des événements après suppression
                     commit("SET_USER_PLANNING", response.data);
                     console.log("Événement supprimé avec succès.");
                 } else {
@@ -107,7 +104,6 @@ export default new Vuex.Store({
                 console.log("store", newEvent, providerId);
                 const response = await Services.addProviderEvent(newEvent, providerId);
                 if (response.error === 0) {
-                    // Mettre à jour la liste des événements après ajout
                     commit("SET_USER_PLANNING", response.data);
                     console.log("Événement ajouté avec succès.");
                 } else {

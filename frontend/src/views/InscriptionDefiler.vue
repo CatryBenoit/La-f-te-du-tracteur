@@ -2,7 +2,7 @@
   <div class="signup-form">
     <h1>Formulaire d'inscription - Défilé de Tracteurs</h1>
     <form @submit.prevent="handleSubmit">
-      <!-- Prénom -->
+      <!-- prénom -->
       <div class="form-group">
         <label for="firstName">Prénom :</label>
         <input
@@ -15,7 +15,7 @@
         <span class="error" v-if="errors.firstName">{{ errors.firstName }}</span>
       </div>
 
-      <!-- Nom -->
+      <!-- nom -->
       <div class="form-group">
         <label for="lastName">Nom :</label>
         <input
@@ -28,7 +28,7 @@
         <span class="error" v-if="errors.lastName">{{ errors.lastName }}</span>
       </div>
 
-      <!-- Email -->
+      <!-- email -->
       <div class="form-group">
         <label for="email">Adresse Email :</label>
         <input
@@ -41,7 +41,7 @@
         <span class="error" v-if="errors.email">{{ errors.email }}</span>
       </div>
 
-      <!-- Modèle du tracteur -->
+      <!-- modèle tracteur -->
       <div class="form-group">
         <label for="tractorModel">Modèle de votre tracteur :</label>
         <input
@@ -54,7 +54,7 @@
         <span class="error" v-if="errors.tractorModel">{{ errors.tractorModel }}</span>
       </div>
 
-      <!-- Image du tracteur (optionnelle) -->
+      <!-- image tracteur optionnelle -->
       <div class="form-group">
         <label for="tractorImage">Image de votre tracteur (optionnelle) :</label>
         <input
@@ -65,7 +65,7 @@
         />
       </div>
 
-      <!-- Bouton de soumission -->
+      <!-- bouton submit -->
       <button type="submit">S'inscrire</button>
     </form>
   </div>
@@ -88,7 +88,7 @@ export default {
         email: '',
         tractorModel: '',
       },
-      registeredUsers: [], // Tableau local des utilisateurs inscrits
+      registeredUsers: [],
     };
   },
   methods: {

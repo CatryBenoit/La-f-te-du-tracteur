@@ -9,7 +9,7 @@
       </b-nav-item>
     </b-nav>
 
-    <!-- Contenu conditionnel -->
+    <!-- contenu conditionnel -->
     <div v-if="activeTab === 'active'">
       <table class="table table-bordered">
         <thead>
@@ -92,7 +92,7 @@ import {mapActions, mapState} from "vuex";
 export default {
   data() {
     return {
-      activeTab: 'active', // Onglet actif par défaut
+      activeTab: 'active',
       users: [],
       planning: []
     }
@@ -147,7 +147,6 @@ export default {
 </script>
 
 <style scoped>
-/* Ajout de Montserrat comme police par défaut */
 .container {
   font-family: 'Montserrat', sans-serif;
 }

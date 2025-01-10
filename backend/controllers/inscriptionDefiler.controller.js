@@ -3,14 +3,13 @@ const path = require('path');
 
 exports.handleInscription = (req, res) => {
     const { firstName, lastName, email, tractorModel } = req.body;
-    const tractorImage = req.body.tractorImage || null; // Placeholder pour une gestion d'image future
+    const tractorImage = req.body.tractorImage || null;
 
-    // Validation simple
     if (!firstName || !lastName || !email || !tractorModel) {
         return res.status(400).json({ error: 'Tous les champs requis ne sont pas remplis.' });
     }
 
-    // Préparation des données
+    // préparation des données
     const data = {
         firstName,
         lastName,
@@ -20,14 +19,13 @@ exports.handleInscription = (req, res) => {
         submittedAt: new Date(),
     };
 
-    // Sauvegarde des données dans un fichier JSON (simple pour démarrer)
+    // sauvegarde données dans fichier JSON
     const filePath = path.join(__dirname, '../datasource/submissions.json');
     fs.readFile(filePath, 'utf8', (err, fileData) => {
         if (err && err.code !== 'ENOENT') {
             console.error(err);
             return res.status(500).json({ error: 'Erreur serveur lors de la lecture du fichier.' });
         }
-
         const submissions = fileData ? JSON.parse(fileData) : [];
         submissions.push(data);
 

@@ -62,7 +62,7 @@ export default {
         const providerId = parseInt(this.$route.params.id);
         const response = await getPublicProviderDetails(providerId);
         if (response.error === 0) {
-          this.provider = response.data.provider; // Assurez-vous d'utiliser la clé correcte
+          this.provider = response.data.provider;
         } else {
           console.error("Erreur API :", response.data);
           alert("Impossible de charger les données du prestataire.");
@@ -99,5 +99,6 @@ export default {
 </script>
 
 <style scoped>
-/* Ajoutez des styles personnalisés si nécessaire */
+/* à ajouter plus tard */
 </style>
+

@@ -1,7 +1,7 @@
 const bcrypt = require('bcryptjs');
 
-const password = 'user1'; // Remplacez par le mot de passe que vous voulez hasher
-const saltRounds = 10; // Nombre de rounds de salage (plus élevé est plus sécurisé, mais plus lent)
+const password = 'user1'; // à remplacer par le mot de passe que à hasher
+const saltRounds = 10; // nombre de rounds de salage (plus élevé -> plus sécurisé -> plus lent)
 
 bcrypt.genSalt(saltRounds, function(err, salt) {
     if (err) throw err;

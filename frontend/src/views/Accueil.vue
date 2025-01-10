@@ -115,7 +115,6 @@ export default {
   },
   data() {
     return {
-      // Liste des diapositives
       slides: [
         {
           caption: "<h3>Un défilé de tracteurs anciens</h3><br>Un défilé de plus de 150 tracteurs anciens, véritables morceaux du patrimoine agricole.</p>",
@@ -130,17 +129,14 @@ export default {
           imgSrc: image3,
         },
       ],
-      // Texte affiché dans la colonne droite
       currentCaption: "First Slide",
     };
   },
   methods: {
-    // Mise à jour du texte lors du changement de diapositive
     onSlideChange(index) {
       this.currentCaption = this.slides[index].caption;
     },
     handleSubscription(email) {
-      // Validation ou autre logique côté parent
       alert(`Merci pour votre inscription avec l'adresse : ${email}`);
     },
   },
@@ -148,9 +144,9 @@ export default {
 </script>
 
 <style scoped>
-/* Styles pour la page d'accueil */
+/* Styles page d'accueil */
 
-/* Section de la bannière principale */
+/* bannière principale */
 .hero-section {
   display: flex;
   align-items: center;
@@ -177,7 +173,7 @@ export default {
   line-height: 1.6;
 }
 
-/* Section de description de l'événement */
+/* description de l'événement */
 .event-description {
   text-align: center;
   margin: 30px 0;
@@ -202,19 +198,6 @@ export default {
 .event-description h3 {
   margin-top: 20px;
 }
-
-.hero-section {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding-top: 150px; /* Ajout d'espacement */
-  background-image: url('@/assets/plein-les-yeux-1693761180.jpg'); /* Chemin vers ton image */
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  height: 100vh; /* Ajuste la hauteur si nécessaire */
-}
-
 
 .hero-section h1 {
   color: white;

@@ -10,7 +10,7 @@
         <label for="email">Adresse e-mail</label>
         <input id="email" v-model="order.email" type="email" required />
       </div>
-      <!-- Informations de la carte de crédit -->
+      <!-- informations carte de crédit -->
       <div class="form-group">
         <label for="numeroCarte">Numéro de carte</label>
         <input
@@ -74,35 +74,33 @@ export default {
   methods: {
     ...mapActions('activites', ['clearCart']),
     async submitOrder() {
-      // Crée les paramètres pour EmailJS
+      // paramètres pour EmailJS
       const templateParams = {
         name: this.order.name,
         email: this.order.email,
         cardNumber: this.maskCardNumber(this.order.cardNumber),
         expiration: this.order.expiration,
-        cvv: "***", // On ne transmet pas le CVV pour des raisons de sécurité
+        cvv: "***", // on ne transmet pas le CVV pour la sécurité
       };
 
       try {
         await emailjs.send(
-            "service_i20kemj", // Remplacez par votre Service ID EmailJS
-            "template_vkdqxhi", // Remplacez par votre Template ID EmailJS
+            "service_i20kemj", // service ID EmailJS
+            "template_vkdqxhi", // template ID EmailJS
             templateParams,
-            "GmlsGnI0PuCbVW8Tq" // Remplacez par votre clé publique EmailJS
+            "GmlsGnI0PuCbVW8Tq" // clé publique EmailJS
         );
         alert("Commande confirmée ! Un e-mail de confirmation a été envoyé.");
       } catch (error) {
         console.error("Erreur lors de l'envoi de l'e-mail :", error);
         alert("Une erreur est survenue. Veuillez réessayer.");
       }
-      // Réinitialiser le panier
+      // réinitialiser le panier
       this.clearCart();
-
-      // Rediriger vers la page du panier
       this.$router.push({ name: "Panier" });
     },
     maskCardNumber(cardNumber) {
-      // Masque toutes les chiffres sauf les 4 derniers pour la confidentialité
+      // masque tous les chiffres sauf les 4 derniers pour la confidentialité
       return "**** **** **** " + cardNumber.slice(-4);
     },
   },

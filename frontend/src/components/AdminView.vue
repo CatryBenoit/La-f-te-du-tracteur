@@ -16,7 +16,7 @@ export default {
   name: "AdminView",
   data() {
     return {
-      activeTab: 'users', // Onglet actif par défaut
+      activeTab: 'users',
     };
   },
   methods: {
