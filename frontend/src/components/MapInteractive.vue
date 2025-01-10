@@ -18,7 +18,7 @@
             <h3 >{{marker.nomActivite}}</h3>
             <img :src="require(`@/assets/${marker.imagePopup}`)" alt="icon" class="popupimg">
               <p class="popupdecription">{{ marker.description}}</p>
-            <button class="popupbuton">S'incrire</button>
+            <button class="popupbuton" @click="redirectToprestataireOrShop(marker.provider, marker.type_activite_id)">S'incrire</button>
           </l-popup>
 
           <l-icon ref="icon">
@@ -105,6 +105,7 @@ export default {
                 description: activite.description,
                 imagePopup: activite.imagePopup,
                 type_activite_id: activite.type_activite_id,
+                provider : activite.prestataire_id,
               };
             }
           })
@@ -120,7 +121,18 @@ export default {
       }
     },
 
+    redirectToprestataireOrShop(providerId, type){
+      console.log(type)
+      console.log(providerId)
+      if(type === 3){
+        console.log("boutique");
+        this.$router.push('/Boutique');
+      }else{
+        console.log("provider");
+        this.$router.push('/provider/' + providerId)
+      }
 
+    }
 
 
   },
@@ -208,7 +220,7 @@ export default {
 
 .filter label {
   font-weight: bold;
-  margin-right: 5px;
+  margin-top: 100px;
 }
 
 .filter select {
