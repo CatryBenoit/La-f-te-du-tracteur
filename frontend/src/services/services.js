@@ -171,6 +171,16 @@ export async function addActivityToPlanning(activity, user_id) {
     return response
 }
 
+export async function getAdminData() {
+    let response = null;
+    try {
+        response = await LocalSource.getAdminData();
+    } catch (error) {
+        response = {error: 1, status: 404}
+    }
+    return response
+}
+
 export default {
     login,
     getAllUsers,

@@ -249,6 +249,18 @@ export function addActivityToPlanning(activity, id) {
     return { error: 0, status: 200, data: planning };
 }
 
+export function getAdminData() {
+    return {
+        users,
+        activites,
+        emplacements,
+        types_activite,
+        planning,
+        event_schedules,
+        event
+    }
+}
+
 
 export default {
     login,
@@ -267,5 +279,6 @@ export default {
     deletePlanningEvent,
     getAllRepas,
     getPublicProviderDetails,
-    addActivityToPlanning
+    addActivityToPlanning,
+    getAdminData
 }
