@@ -37,9 +37,11 @@ export default new Vuex.Store({
         SET_USER_PLANNING(state, planning) {
             state.user.planning = planning;
         },
-        UPDATE_COUNTER(state, { providerId }) {
-            state.counter.providerId = providerId;
-            state.counter.providerId++;
+        INCREMENT_COUNTER(state, providerId) {
+            if (!state.counter[providerId]) {
+                state.counter[providerId] = 0;
+            }
+            state.counter[providerId]++;
         }
     },
     actions: {
@@ -125,6 +127,22 @@ export default new Vuex.Store({
                 }
             } catch (error) {
                 console.error(`Erreur lors de l'ajout de l'horaire : ${error.message}`);
+            }
+        },
+        incrementCounter({ commit }, providerId) {
+            commit("INCREMENT_COUNTER", providerId);
+        },
+        async addActivityToPlanning({ commit }, { activity, id }) {
+            try {
+                const response = await Services.addActivityToPlanning(activity, id);
+                if (response.error === 0) {
+                    console.log("Activité ajoutée avec succès.");
+                    commit("SET_USER_PLANNING", response.data);
+                } else {
+                    console.error("Erreur : Impossible d'ajouter l'activité.");
+                }
+            } catch (error) {
+                console.error(`Erreur lors de l'ajout de l'activité : ${error.message}`);
             }
         }
     },

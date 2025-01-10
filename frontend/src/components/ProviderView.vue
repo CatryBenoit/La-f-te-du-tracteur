@@ -1,5 +1,9 @@
 <template>
   <div class="container">
+    <br>
+    <br>
+    <p>Votre page a été visitée {{this.counter[this.user.id]}} fois</p>
+
     <b-nav tabs justified>
       <b-nav-item :active="activeTab === 'active'" @click="setActiveTab('active')">Vos évènements</b-nav-item>
       <b-nav-item :active="activeTab === 'link'" @click="setActiveTab('link')">Vos informations</b-nav-item>
@@ -140,7 +144,7 @@ export default {
     };
   },
   computed: {
-    ...mapState(["user"]),
+    ...mapState(["user", "counter"]),
   },
   methods: {
     ...mapActions([

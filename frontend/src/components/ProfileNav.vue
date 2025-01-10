@@ -14,8 +14,8 @@
       <table class="table table-bordered">
         <thead>
         <tr>
-          <th scope="col">Horaire</th>
           <th scope="col">Activité</th>
+          <th scope="col">Horaire</th>
         </tr>
         </thead>
         <tbody>
@@ -86,7 +86,7 @@
 </template>
 
 <script>
-import {getAllUsers, addPlanningEvent} from '@/datasource/dataController'
+import {getAllUsers} from '@/datasource/dataController'
 import {mapActions, mapState} from "vuex";
 
 export default {
@@ -114,13 +114,6 @@ export default {
         this.users = await getAllUsers();
       } catch (error) {
         console.error('Error fetching users:', error);
-      }
-    },
-    async addActivity(login, hour, event) {
-      try {
-        await addPlanningEvent(login, hour, event);
-      } catch (error) {
-        console.error('Error adding planning event:', error);
       }
     },
     async loadPlanning() {

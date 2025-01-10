@@ -11,22 +11,28 @@ function login(data) {
     if ((!data.username) || (!data.password)) {
         return {error: 1, status: 404, data: 'no login/password provided'}
     }
+
     let user = users.find(e => e.login === data.username)
     if (!user) {
         return {error: 1, status: 404, data: 'incorrect login'}
     }
+
     /*const isPasswordValid = bcrypt.compareSync(data.password, user.password);
     if (!isPasswordValid) {
         return {error: 1, status: 404, data: 'incorrect password'};
     }*/
+
     if (!user.session) {
         user.session = uuid()
     }
+
     if (typeof window !== 'undefined') {
         /*sessionStorage.setItem('user', JSON.stringify({
         id: user.id, name: user.name, firstName: user.firstName, mail: user.mail, session: user.session
     }));*/
+
         let u;
+
         if (user.user_type === '1') {
             u = {
                 id: user.id,
@@ -48,8 +54,10 @@ function login(data) {
                 user_type: user.user_type
             }
         }
+
         return {error: 0, status: 200, data: u}
     }
+
 }
 
 export function getPlanning(id) {
@@ -98,9 +106,11 @@ export function getAlltypesactivite() {
 }
 
 function getEventsWithSchedulesByProvider(provider_id) {
+    // Filtrer les événements par provider_id
     console.log('controller', provider_id)
     const filteredEvents = event.filter(e => e.provider_id === provider_id);
     console.log(filteredEvents)
+    // Associer les horaires aux événements filtrés
     const eventsWithSchedules = filteredEvents.map(ev => {
         const schedules = event_schedules.filter(schedule => schedule.event_id === ev.id);
         return {
@@ -116,15 +126,23 @@ function deleteProviderEvent(eventId) {
         if (eventIndex === -1) {
             throw new Error("Événement introuvable.");
         }
+
         const providerId = event[eventIndex].provider_id;
+
+        // Supprimer les horaires liés à l'événement
         for (let i = event_schedules.length - 1; i >= 0; i--) {
             if (event_schedules[i].event_id === eventId) {
                 event_schedules.splice(i, 1);
             }
         }
+
+        // Supprimer l'événement
         event.splice(eventIndex, 1);
+
         console.log(event);
         console.log(event_schedules);
+
+        // Retourner les événements restants pour ce fournisseur
         return {error: 0, status: 200, data: getEventsWithSchedulesByProvider(providerId).data};
     } catch (error) {
         console.error(`Erreur lors de la suppression de l'événement : ${error.message}`);
@@ -152,7 +170,9 @@ function addProviderEvent(newEvent, providerId) {
     }
     console.log(newEventData);
     event.push(newEventData);
+
     console.log('retour', getEventsWithSchedulesByProvider(providerId).data);
+
     return {error: 0, status: 200, data: getEventsWithSchedulesByProvider(providerId).data};
 }
 
@@ -166,8 +186,10 @@ function addEventSchedule(newSchedule, eventId) {
     }
     console.log(newScheduleData);
     event_schedules.push(newScheduleData);
+
     let providerId = event.find(e => e.id === eventId).provider_id;
     console.log('retour', getEventsWithSchedulesByProvider(providerId).data);
+
     return {error: 0, status: 200, data: getEventsWithSchedulesByProvider(providerId).data};
 }
 
@@ -179,6 +201,7 @@ function deletePlanningEvent(event) {
     planning.splice(index, 1);
     console.log(planning);
     let userPlanning = planning.filter(e => e.user_id === event.user_id);
+
     console.log(userPlanning);
     return {error: 0, status: 200, data: userPlanning}
 }
@@ -209,6 +232,36 @@ export function getPublicProviderDetails(provider_id) {
     return { error: 0, status: 200, data: response };
 }
 
+export function addActivityToPlanning(activity, id) {
+    console.log('controller', activity, id);
+    const newActivity = {
+        id: planning.length + 1,
+        user_id: id,
+        title: activity.title,
+        description: activity.description,
+        activity_id: activity.id,
+        start_time: activity.start_time,
+        end_time: activity.end_time,
+    };
+    console.log(newActivity);
+    planning.push(newActivity);
+    console.log('controller', planning);
+    return { error: 0, status: 200, data: planning };
+}
+
+export function getAdminData() {
+    return {
+        users,
+        activites,
+        emplacements,
+        types_activite,
+        planning,
+        event_schedules,
+        event
+    }
+}
+
+
 export default {
     login,
     getUserByLogin,
@@ -226,4 +279,6 @@ export default {
     deletePlanningEvent,
     getAllRepas,
     getPublicProviderDetails,
+    addActivityToPlanning,
+    getAdminData
 }
