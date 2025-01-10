@@ -151,6 +151,16 @@ async function getAllRepas() {
     return response
 }
 
+export async function getPublicProviderDetails(id) {
+    let response = null;
+    try {
+        response = await LocalSource.getPublicProviderDetails(id);
+    } catch (error) {
+        response = {error: 1, status: 404}
+    }
+    return response
+}
+
 export default {
     login,
     getAllUsers,
@@ -166,5 +176,6 @@ export default {
     getAllEmplacement,
     getAlltypesactivite,
     changeActiviteEmplacement,
-    getAllRepas
+    getAllRepas,
+    getPublicProviderDetails
 }

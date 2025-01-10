@@ -16,7 +16,6 @@
           <b-nav-item href="/Boutique">Boutique</b-nav-item>
           <b-nav-item v-if="isLoggedIn" href="/Panier">Panier</b-nav-item>
           <b-nav-item href="/FAQ">FAQ</b-nav-item>
-          <b-nav-item href="/account/login">compte</b-nav-item>
         </b-navbar-nav>
 
         <!-- Right aligned nav items -->

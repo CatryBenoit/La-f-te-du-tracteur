@@ -60,7 +60,11 @@ const routes = [{
     path: "/commande", name: "OrderForm", component: () => import('@/views/OrderForm.vue')
 },{
     path: "/adminMap", name: "AdminMap", component: () => import('../views/MapAdminGestion.vue')
-}
+},{
+    path: '/provider/:id',
+    name: 'PublicProviderView',
+    component: () => import('@/views/PublicProviderView.vue'),
+},
 ]
 
 const router = new VueRouter({

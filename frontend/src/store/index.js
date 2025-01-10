@@ -17,6 +17,9 @@ export default new Vuex.Store({
     state: {
         user: null,
         userType: null,
+        counter: {
+
+        }
     },
     getters: {
         getUserType: state => state.userType,
@@ -34,6 +37,10 @@ export default new Vuex.Store({
         SET_USER_PLANNING(state, planning) {
             state.user.planning = planning;
         },
+        UPDATE_COUNTER(state, { providerId }) {
+            state.counter.providerId = providerId;
+            state.counter.providerId++;
+        }
     },
     actions: {
         async login({commit}, data) {

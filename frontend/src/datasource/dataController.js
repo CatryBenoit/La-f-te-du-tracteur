@@ -211,6 +211,28 @@ export function getAllRepas() {
     return repas;
 }
 
+export function getPublicProviderDetails(provider_id) {
+    console.log('controller', provider_id);
+    const provider = users.find(u => u.id === provider_id);
+    if (!provider) {
+        console.error(`Provider with id ${provider_id} not found.`);
+        return { error: 1, status: 404, data: 'Provider not found' };
+    }
+    const activities = getEventsWithSchedulesByProvider(provider_id).data;
+    if (!activities || activities.length === 0) {
+        console.warn(`No activities found for provider with id ${provider_id}.`);
+    }
+    const response = {
+        provider: {
+            ...provider,
+            activities, // Renommage pour correspondre à la vue
+        }
+    };
+    console.log(response);
+    return { error: 0, status: 200, data: response };
+}
+
+
 
 export default {
     login,
@@ -227,5 +249,6 @@ export default {
     deleteProviderEvent,
     deleteSchedule,
     deletePlanningEvent,
-    getAllRepas
+    getAllRepas,
+    getPublicProviderDetails,
 }
