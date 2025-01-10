@@ -63,11 +63,11 @@ export default {
   data() {
     return {
       order: {
-        name: "",
-        email: "",
-        cardNumber: "",
-        expiration: "",
-        cvv: "",
+        name: "Alain Garcia",
+        email: "alain@gmail.com",
+        cardNumber: "1234 5678 9012 3456",
+        expiration: "12/28",
+        cvv: "123",
       },
     };
   },
