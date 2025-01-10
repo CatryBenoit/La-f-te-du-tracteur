@@ -106,11 +106,9 @@ export function getAlltypesactivite() {
 }
 
 function getEventsWithSchedulesByProvider(provider_id) {
-    // Filtrer les événements par provider_id
     console.log('controller', provider_id)
     const filteredEvents = event.filter(e => e.provider_id === provider_id);
     console.log(filteredEvents)
-    // Associer les horaires aux événements filtrés
     const eventsWithSchedules = filteredEvents.map(ev => {
         const schedules = event_schedules.filter(schedule => schedule.event_id === ev.id);
         return {
@@ -128,15 +126,11 @@ function deleteProviderEvent(eventId) {
         }
 
         const providerId = event[eventIndex].provider_id;
-
-        // Supprimer les horaires liés à l'événement
         for (let i = event_schedules.length - 1; i >= 0; i--) {
             if (event_schedules[i].event_id === eventId) {
                 event_schedules.splice(i, 1);
             }
         }
-
-        // Supprimer l'événement
         event.splice(eventIndex, 1);
 
         console.log(event);
@@ -225,7 +219,7 @@ export function getPublicProviderDetails(provider_id) {
     const response = {
         provider: {
             ...provider,
-            activities, // Renommage pour correspondre à la vue
+            activities,
         }
     };
     console.log(response);

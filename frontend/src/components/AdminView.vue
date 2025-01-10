@@ -44,16 +44,15 @@ export default {
   },
   data() {
     return {
-      activeTab: "users", // Onglet actif par défaut
-      users: [], // Tableau pour les utilisateurs
-      events: [], // Tableau pour les événements
+      activeTab: "users",
+      users: [],
+      events: [],
     };
   },
   methods: {
     async loadAdminData() {
       try {
         const adminData = await getAdminData();
-// Charger les données dans les tableaux
         this.users = adminData.users || [];
         this.events = adminData.event || [];
       } catch (error) {
@@ -63,11 +62,11 @@ export default {
     },
   },
   created() {
-    this.loadAdminData(); // Charger les données lorsque le composant est créé
+    this.loadAdminData();
   },
 };
 </script>
 
 <style scoped>
-/* Ajoutez des styles personnalisés si nécessaire */
+/* à ajouter plus tard */
 </style>
