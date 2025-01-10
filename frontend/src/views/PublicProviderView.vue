@@ -26,7 +26,7 @@
             </ul>
           </td>
           <td>
-            <button class="btn btn-outline-primary" @click="registerForActivity(activity.id)">
+            <button class="btn btn-outline-primary" @click="registerForActivity(activity)">
               S'inscrire
             </button>
           </td>
@@ -37,11 +37,38 @@
     <div v-else>
       <p>Aucune activité disponible pour le moment.</p>
     </div>
+
+    <button class="btn btn-outline-secondary my-4" @click="showContactForm = !showContactForm">
+      Contact
+    </button>
+
+    <div v-if="showContactForm" class="mt-4">
+      <h2>Contactez-nous</h2>
+      <form @submit.prevent="submitContactForm">
+        <div class="mb-3">
+          <label for="name" class="form-label">Nom</label>
+          <input type="text" id="name" v-model="contactForm.name" class="form-control" required />
+        </div>
+        <div class="mb-3">
+          <label for="email" class="form-label">Email</label>
+          <input type="email" id="email" v-model="contactForm.email" class="form-control" required />
+        </div>
+        <div class="mb-3">
+          <label for="subject" class="form-label">Objet</label>
+          <input type="text" id="subject" v-model="contactForm.subject" class="form-control" required />
+        </div>
+        <div class="mb-3">
+          <label for="message" class="form-label">Message</label>
+          <textarea id="message" v-model="contactForm.message" class="form-control" rows="4" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Envoyer</button>
+      </form>
+    </div>
   </div>
 </template>
 
 <script>
-import { mapActions } from "vuex";
+import { mapActions, mapState } from "vuex";
 import { getPublicProviderDetails } from "@/services/services";
 
 export default {
@@ -53,10 +80,20 @@ export default {
         description: "",
         activities: [],
       },
+      showContactForm: false,
+      contactForm: {
+        name: "",
+        email: "",
+        subject: "",
+        message: "",
+      },
     };
   },
+  computed: {
+    ...mapState(["counteruser", "user"]),
+  },
   methods: {
-    ...mapActions(["fetchProviderDetails", "registerForActivityAction"]),
+    ...mapActions(["fetchProviderDetails", "addActivityToPlanning", "incrementCounter"]),
     async loadProviderData() {
       try {
         const providerId = parseInt(this.$route.params.id);
@@ -82,18 +119,30 @@ export default {
       };
       return new Date(dateString).toLocaleString("fr-FR", options);
     },
-    async registerForActivity(activityId) {
+    async registerForActivity(activity) {
       try {
-        await this.registerForActivityAction(activityId);
+        let id = this.user.id;
+        if (!id) {
+          alert("Vous devez vous connecter pour vous inscrire à une activité.");
+          return;
+        }
+        await this.addActivityToPlanning({activity, id});
         alert("Inscription réussie !");
       } catch (error) {
         console.error("Erreur lors de l'inscription :", error);
         alert("Une erreur est survenue lors de l'inscription.");
       }
     },
+    submitContactForm() {
+      const {name, email, subject, message} = this.contactForm;
+      alert(`Message envoyé par ${name} (${email}) :\n\nSujet : ${subject}\n\nMessage : ${message}`);
+      this.showContactForm = false;
+      this.contactForm = {name: "", email: "", subject: "", message: ""}; // Réinitialise le formulaire
+    },
   },
   created() {
     this.loadProviderData();
+    this.incrementCounter(Number(this.$route.params.id));
   },
 };
 </script>

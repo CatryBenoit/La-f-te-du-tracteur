@@ -232,6 +232,22 @@ export function getPublicProviderDetails(provider_id) {
     return { error: 0, status: 200, data: response };
 }
 
+export function addActivityToPlanning(activity, id) {
+    console.log('controller', activity, id);
+    const newActivity = {
+        id: planning.length + 1,
+        user_id: id,
+        title: activity.title,
+        description: activity.description,
+        activity_id: activity.id,
+        start_time: activity.start_time,
+        end_time: activity.end_time,
+    };
+    console.log(newActivity);
+    planning.push(newActivity);
+    console.log('controller', planning);
+    return { error: 0, status: 200, data: planning };
+}
 
 
 export default {
@@ -251,4 +267,5 @@ export default {
     deletePlanningEvent,
     getAllRepas,
     getPublicProviderDetails,
+    addActivityToPlanning
 }

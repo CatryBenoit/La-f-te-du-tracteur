@@ -161,6 +161,16 @@ export async function getPublicProviderDetails(id) {
     return response
 }
 
+export async function addActivityToPlanning(activity, user_id) {
+    let response = null;
+    try {
+        response = await LocalSource.addActivityToPlanning(activity, user_id);
+    } catch (error) {
+        response = {error: 1, status: 404}
+    }
+    return response
+}
+
 export default {
     login,
     getAllUsers,
@@ -177,5 +187,6 @@ export default {
     getAlltypesactivite,
     changeActiviteEmplacement,
     getAllRepas,
-    getPublicProviderDetails
+    getPublicProviderDetails,
+    addActivityToPlanning
 }
