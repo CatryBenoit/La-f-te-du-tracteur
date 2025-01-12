@@ -15,8 +15,8 @@ let users = [{
     "email": "user@2.com",
     "session": "",
     "user_type": "1",
-    "title": "provider",
-    "description": "provider description",
+    "title": "Course de tracteur à pédales",
+    "description": "Des courses de tracteur de pédales pour vos enfants tout les ans depuis 20 ans !",
 }, {
     "id": 3,
     "name": "3",
@@ -30,16 +30,16 @@ let users = [{
 let planning = [
     {
         "id": 1,
-        "title": "event 1",
-        "description": "description 1",
+        "title": "course de tracteur à pédales",
+        "description": "Une course de tracteurs pour les plus petits!",
         "start": "2021-10-01T08:00:00",
         "end": "2021-10-01T09:00:00",
         "user_id": 1
     },
     {
         "id": 2,
-        "title": "event 2",
-        "description": "description 2",
+        "title": "Remise des médailles pour les vainqueurs",
+        "description": "Venez assister au couronnement des jeunes champions",
         "start": "2021-10-01T08:00:00",
         "end": "2021-10-01T09:00:00",
         "user_id": 1
@@ -49,14 +49,14 @@ let planning = [
 let event = [
     {
         "id": 1,
-        "title": "event 1",
-        "description": "description 1",
+        "title": "course de tracteur à pédales",
+        "description": "Une course de tracteurs pour les plus petits!",
         "provider_id": 2,
     },
     {
         "id": 2,
-        "title": "event 2",
-        "description": "description 2",
+        "title": "Remise des médailles pour les vainqueurs",
+        "description": "Venez assister au couronnement des jeunes champions",
         "provider_id": 2,
     }
 ]
