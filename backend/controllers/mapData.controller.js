@@ -2,11 +2,11 @@ const mapDataService = require('../services/mapdata.service');
 
 // Contrôleur pour récupérer les données de la carte pour un utilisateur standard
 const getDataMap = async (req, res) => {
-    console.log("ici")
     try {
         const data = await mapDataService.getDataMap();
         res.status(200).json(data);
     } catch (error) {
+        console.log(error)
         res.status(500).json({ message: 'Erreur serveur interne' });
     }
 };
@@ -17,6 +17,7 @@ const getDataMapAdmin = async (req, res) => {
         const data = await mapDataService.getDataMapAdmin();
         res.status(200).json(data);
     } catch (error) {
+        console.log(error)
         res.status(500).json({ message: 'Erreur serveur interne' });
     }
 };

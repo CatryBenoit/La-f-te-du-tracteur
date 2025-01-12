@@ -6,7 +6,7 @@ const router = express.Router();
 router.get('/', mapController.getDataMap);
 /**
  * @swagger
- * /api/map/getdata:
+ * /map/getdata:
  *   get:
  *     description: Récupère les données de la carte pour un utilisateur standard.
  *     tags:
@@ -58,7 +58,7 @@ router.get('/', mapController.getDataMapAdmin);
 
 /**
  * @swagger
- * /api/map/getdata/admin:
+ * /map/getdata/admin:
  *   get:
  *     description: Récupère les données de la carte pour un administrateur.
  *     tags:
@@ -75,7 +75,7 @@ router.post('/', mapController.setActivitySurEmplacement);
 
 /**
  * @swagger
- * /api/map/setActivity:
+ * /map/setActivity:
  *   post:
  *     description: Définit l'activité d'un emplacement.
  *     tags:
