@@ -7,7 +7,7 @@
         <li v-for="activite in activitesSansEmplacement" :key="activite.id">
           {{ activite.nomActivite }}
           <span class="type-activite">
-            ({{ getTypeActiviteName(activite.type_activite_id) }})
+            ({{ (activite.type_activite_id) }})
           </span>
         </li>
       </ul>

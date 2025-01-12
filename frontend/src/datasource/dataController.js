@@ -255,6 +255,26 @@ export function getAdminData() {
     }
 }
 
+export function changeActiviteEmplacement(idEmplacement, idActivite){
+    const emplacement = emplacements.find(empl => empl.id === idEmplacement);
+
+    // Check if the emplacement exists
+    if (!emplacement) {
+        return { error: 1, status: 404, data: 'Emplacement not found' };
+    }
+
+    // Find the activity by its ID
+    const activity = activites.find(act => act.id === idActivite);
+
+    if (!activity) {
+        return { error: 1, status: 404, data: 'Activity not found' };
+    }
+
+    emplacement.activite_id = idActivite;
+
+    return { error: 0, status: 200, data: emplacement };
+}
+
 
 export default {
     login,

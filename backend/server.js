@@ -6,6 +6,7 @@ const swaggerSpecs = require("./config/swagger.js");
 
 const paradeRouter = require('./routes/parade.router');
 const userRouter = require("./routes/user.router");
+const mapDataRouter = require("./routes/mapData.route")
 const logMiddleware = require("./middlewares/logMiddleware");
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -19,5 +20,11 @@ app.use(cors());
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpecs));
 app.use('/api/users', userRouter);
 app.use('/api/parade', paradeRouter);
+
+//route pour map
+app.use('/api/map/getdata',mapDataRouter);
+app.use('/api/map/getdata/admin', mapDataRouter);
+app.use('/api/map/setActivity', mapDataRouter);
+
 
 app.listen (PORT);
