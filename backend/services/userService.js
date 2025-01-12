@@ -24,3 +24,9 @@ exports.deleteUser = async (userId) => {
     await db.query(query, [userId]);
     return true;
 };
+
+exports.getUserById = async (id) => {
+    const query = 'SELECT * FROM user_account WHERE id = $1';
+    const result = await db.query(query, [id]);
+    return result.rows[0];
+};

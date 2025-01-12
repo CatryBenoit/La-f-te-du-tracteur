@@ -10,7 +10,7 @@ exports.addUser = async (req, res) => {
 
     try {
         const result = await userService.addUser(req.body);
-        res.status(201).json(result);
+        res.status(200).json(result);
     } catch (error) {
         res.status(500).json({ error: error.message });
     }
@@ -49,7 +49,21 @@ exports.deleteUser = async (req, res) => {
         if (!deleted) {
             return res.status(404).json({ error: `User with id ${id} not found.` });
         }
-        res.status(204).send();
+        res.status(200).send();
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
+
+exports.getUserById = async (req, res) => {
+    const userId = req.params.id;
+
+    try {
+        const user = await userService.getUserById(userId);
+        if (!user) {
+            return res.status(404).json({ error: 'User not found' });
+        }
+        res.status(200).json(user);
     } catch (error) {
         res.status(500).json({ error: error.message });
     }
