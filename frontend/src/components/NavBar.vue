@@ -32,6 +32,7 @@
             <template v-else>
               <b-dropdown-item href="/account/login">Se connecter</b-dropdown-item>
               <b-dropdown-item href="/register">S'inscrire</b-dropdown-item>
+              <b-dropdown-item href="/InscriptionPrestataire">Inscrire Prestataire</b-dropdown-item> <!-- affichage temporaire -->
             </template>
           </b-nav-item-dropdown>
         </b-navbar-nav>

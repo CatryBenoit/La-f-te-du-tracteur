@@ -6,6 +6,7 @@ import Accueil from "@/views/Accueil.vue";
 import LoginView from "@/views/AuthView.vue";
 import AccountHome from "@/views/AccountHome.vue";
 import UserProfile from "@/views/UserProfile.vue";
+import inscriptionPresta from "@/views/inscriptionPrestataire.vue"
 
 Vue.use(VueRouter)
 
@@ -64,6 +65,9 @@ const routes = [{
     path: '/provider/:id',
     name: 'PublicProviderView',
     component: () => import('@/views/PublicProviderView.vue'),
+},{path: '/InscriptionPrestataire',
+    name: 'InscriptionPrestataire',
+    component : inscriptionPresta
 },
 ]
 
