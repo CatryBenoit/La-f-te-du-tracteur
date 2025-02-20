@@ -8,10 +8,14 @@
         <a class="nav-link" :class="{ active: activeTab === 'data' }" @click="activeTab = 'data'">Données</a>
       </li>
       <li class="nav-item">
+        <a class="nav-link" :class="{ active: activeTab === 'parade' }" @click="activeTab = 'parade'">Inscriptions Défilé</a>
+      </li>
+      <li class="nav-item">
         <a class="nav-link" :class="{ active: activeTab === 'map' }" @click="activeTab = 'map'">Map</a>
       </li>
     </ul>
 
+    <!-- Onglet Liste des Utilisateurs et Événements -->
     <div v-if="activeTab === 'users'" class="mt-4">
       <h2>Liste des utilisateurs</h2>
       <ul>
@@ -28,6 +32,20 @@
       </ul>
     </div>
 
+    <!-- Onglet Demandes d'Inscriptions au Défilé -->
+    <div v-if="activeTab === 'parade'" class="mt-4">
+      <h2>Demandes d'inscription au défilé</h2>
+      <ul v-if="paradeRegistrations.length">
+        <li v-for="(registration, index) in paradeRegistrations" :key="index">
+          <strong>{{ registration.firstName }} {{ registration.lastName }}</strong> -
+          {{ registration.email }} -
+          Tracteur : {{ registration.tractorModel }}
+        </li>
+      </ul>
+      <p v-else>Aucune demande d'inscription au défilé pour l'instant.</p>
+    </div>
+
+    <!-- Onglet Carte -->
     <div v-if="activeTab === 'map'">
       <MapAdmin />
     </div>
@@ -47,6 +65,7 @@ export default {
       activeTab: "users",
       users: [],
       events: [],
+      paradeRegistrations: [], // Liste des demandes d'inscription au défilé
     };
   },
   methods: {
