@@ -3,7 +3,7 @@
     <h1>Menu de la fête du tracteur</h1>
     <div class="row">
       <div
-          v-for="meal in repas"
+          v-for="meal in meals"
           :key="meal.id"
           class="col-md-4 mb-4"
       >
@@ -20,7 +20,7 @@
         </b-card>
       </div>
     </div>
-    <!-- détails de la commande -->
+    <!-- Modale pour afficher les détails de la commande -->
     <b-modal
         id="order-modal"
         v-model="isOrderModalVisible"
@@ -35,48 +35,53 @@
         <p><strong>Prix :</strong> {{ selectedMeal.price ? selectedMeal.price.toFixed(2) : '' }} €</p>
       </div>
     </b-modal>
+    <div>
+      <h2>Panier</h2>
+      <ul>
+        <li v-for="(meal, index) in cart" :key="index">
+          {{ meal.name }} - {{ meal.price }} €
+        </li>
+      </ul>
+      <p v-if="cart.length === 0">Votre panier est vide</p>
+    </div>
   </div>
 </template>
 
 <script>
+import mealsData from '../assets/RepasData.json';
 import {mapActions,mapState} from 'vuex';
-import services from '../services/services.js';
 
 export default {
-  created() {
-    this.setData();
-  },
   data() {
     return {
-      repas: [],
-      isOrderModalVisible: false,
-      selectedMeal: {}
+      meals: mealsData,
+      isOrderModalVisible: false, // Contrôle la visibilité de la modale
+      selectedMeal: {} // Stocke les informations du plat sélectionné
     };
   },
   computed: {
-    ...mapState({isLoggedIn: state => state.user},"activites", ["cart"])
+    ...mapState("activites", ["cart"]) // Liaison directe avec l'état Vuex
   },
   methods: {
     ...mapActions('activites', ['addMealToCart']),
 
-    async setData() {
-      this.repas = await services.getAllRepas();
-    },
     placeOrder(meal) {
-      this.selectedMeal = meal;
-      this.isOrderModalVisible = true;
+      this.selectedMeal = meal; // Stocke le plat sélectionné pour la confirmation
+      this.isOrderModalVisible = true; // Affiche la modale
       console.log("Plat sélectionné:", meal);
     },
     confirmOrder() {
-      if (this.isLoggedIn){
+      console.log("Plat sélectionné avant ajout au panier :", this.selectedMeal);
+
       this.addMealToCart(this.selectedMeal)
+          .then(() => {
+            console.log("Plat ajouté au panier via Vuex :", this.selectedMeal);
+            console.log("État du panier après ajout :", this.$store.state.activites.cart);
+          })
           .catch((error) => {
             console.error("Erreur lors de l'ajout au panier :", error);
           });
-      } else {
-        alert("Vueillez vous connectez");
-        this.$router.push({name: "Login"});
-      }
+
       this.isOrderModalVisible = false;
     },
     getImagePath(image) {

@@ -8,44 +8,33 @@ export default({
     state: {
         cart: []
     },
-    getters: {
-    cart: (state) => state.cart,
-    },
     mutations: {
-        addToCart(state, item) {
-            const existingItem = state.cart.find((cartItem) => cartItem.id === item.id && cartItem.type === item.type);
-            if (existingItem) {
-                existingItem.quantity += 1;
-            } else {
-                state.cart.push({ ...item, quantity: 1 });
-            }
+        addToCart(state, meal) {
+            console.log("Mutation appelée : addToCart", meal);
+            state.cart.push(meal);
+            console.log("État du panier après ajout :", state.cart);
         },
-        removeFromCart(state, itemId) {
-            const existingItem = state.cart.find((item) => item.id === itemId);
-            if (existingItem) {
-                if (existingItem.quantity > 1) {
-                    existingItem.quantity -= 1; // Réduit la quantité
-                } else {
-                    state.cart = state.cart.filter((item) => item.id !== itemId);
-                }
-            }
+        removeFromCart(state, mealId) {
+            console.log("Mutation appelée : removeFromCart", mealId);
+            state.cart = state.cart.filter((meal) => meal.id !== mealId);
+            console.log("État du panier après suppression :", state.cart);
         },
         clearCart(state) {
+            console.log("Mutation appelée : clearCart");
             state.cart = [];
+            console.log("Panier vidé :", state.cart);
         }
     },
     actions: {
         addMealToCart({ commit }, meal) {
-            commit("addToCart", { ...meal, type: "meal" });
+            console.log("Action appelée : addMealToCart", meal);
+            commit("addToCart", meal);
         },
-        addGoodieToCart({ commit }, goodie) {
-            commit("addToCart", { ...goodie, type: "goodie" });
+        async removeMealFromCart({commit}, mealId) {
+            commit('removeFromCart', mealId);  // Action pour retirer un plat du panier
         },
-        removeFromCart({ commit }, itemId) {
-            commit("removeFromCart", itemId);
-        },
-        clearCart({ commit }) {
-            commit("clearCart");
-        },
+        async clearCart({commit}) {
+            commit('clearCart');  // Action pour vider le panier
+        }
     }
 })
