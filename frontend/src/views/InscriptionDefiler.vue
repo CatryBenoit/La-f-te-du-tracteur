@@ -72,6 +72,9 @@
 </template>
 
 <script>
+
+import dataController from "@/datasource/dataController";
+
 export default {
   data() {
     return {
@@ -138,18 +141,31 @@ export default {
       }
     },
 
-    handleSubmit() {
+    async handleSubmit() {
       this.validateField('firstName');
       this.validateField('lastName');
       this.validateField('email');
       this.validateField('tractorModel');
 
       if (!this.errors.firstName && !this.errors.lastName && !this.errors.email && !this.errors.tractorModel) {
-        this.registeredUsers.push({...this.form});
-        alert('Inscription réussie!');
-        this.resetForm();
+        const formData = {
+          firstName: this.form.firstName,
+          lastName: this.form.lastName,
+          email: this.form.email,
+          tractorModel: this.form.tractorModel,
+          tractorImage: this.form.tractorImage ? URL.createObjectURL(this.form.tractorImage) : null
+        };
+
+        const response = await dataController.addInscriptionDefiler(formData);
+        if (response.error === 0) {
+          alert("Inscription réussie !");
+          this.resetForm();
+          this.$emit('inscriptionAdded');
+        } else {
+          alert("Erreur lors de l'inscription.");
+        }
       } else {
-        alert('Veuillez corriger les erreurs avant de soumettre.');
+        alert("Veuillez corriger les erreurs avant de soumettre.");
       }
     },
 

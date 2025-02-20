@@ -35,8 +35,8 @@
     <!-- Onglet Demandes d'Inscriptions au Défilé -->
     <div v-if="activeTab === 'parade'" class="mt-4">
       <h2>Demandes d'inscription au défilé</h2>
-      <ul v-if="paradeRegistrations.length">
-        <li v-for="(registration, index) in paradeRegistrations" :key="index">
+      <ul v-if="inscriptionsDefiler.length">
+        <li v-for="(registration, index) in inscriptionsDefiler" :key="index">
           <strong>{{ registration.firstName }} {{ registration.lastName }}</strong> -
           {{ registration.email }} -
           Tracteur : {{ registration.tractorModel }}
@@ -54,6 +54,7 @@
 <script>
 import { getAdminData } from "@/services/services";
 import MapAdmin from "@/components/MapAdmin.vue";
+import dataController from "@/datasource/dataController";
 
 export default {
   name: "AdminView",
@@ -65,10 +66,18 @@ export default {
       activeTab: "users",
       users: [],
       events: [],
-      paradeRegistrations: [], // Liste des demandes d'inscription au défilé
+      inscriptionsDefiler: [], // Liste des demandes d'inscription au défilé
     };
   },
   methods: {
+    async fetchInscriptions() {
+      const response = await dataController.getAllInscriptionsDefiler();
+      if (response.error === 0) {
+        this.inscriptionsDefiler = response.data;
+      } else {
+        alert("Erreur lors du chargement des inscriptions.");
+      }
+    },
     async loadAdminData() {
       try {
         const adminData = await getAdminData();
@@ -83,6 +92,9 @@ export default {
   created() {
     this.loadAdminData();
   },
+  mounted() {
+    this.fetchInscriptions();
+  }
 };
 </script>
 

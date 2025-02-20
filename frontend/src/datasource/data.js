@@ -269,8 +269,19 @@ const repas = [
     }
 ];
 
+let inscriptionsDefiler = [
+    {
+        id:1,
+        firstName: 'Gerare',
+        lastName: 'Lefermier',
+        email: 'GerareBagarre@gmail.com',
+        tractorModel: 'Casio',
+        tractorImage: null,
+    }
+];
+
 export {
-    users,types_activite, activites, emplacements, event_schedules, event, planning,repas
+    users,types_activite, activites, emplacements, event_schedules, event, planning,repas,inscriptionsDefiler
 }
 
 
