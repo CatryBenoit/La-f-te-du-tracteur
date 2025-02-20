@@ -155,3 +155,37 @@ VALUES (1, 1), -- Inscription au "Défilé de tracteurs" (horaire unique)
 INSERT INTO public.emplacement (id_activite)
 VALUES (1), -- Emplacement pour le "Défilé de tracteurs"
        (2); -- Emplacement pour la "Course de tracteurs à pédales"
+
+
+
+--table produit
+
+CREATE TABLE products (
+                          id SERIAL PRIMARY KEY,
+                          name VARCHAR(150) NOT NULL,
+                          description TEXT,
+                          price DECIMAL(10,2) NOT NULL CHECK (price > 0),
+                          stock INT DEFAULT 0 CHECK (stock >= 0),
+                          type INT CHECK (type IN (1, 2, 3, 4)), -- Ex: 1 = goodies, 2 = repas etc.
+                          provider_id INT REFERENCES user_account(id) ON DELETE CASCADE, -- Lien vers le prestataire
+                          created_at TIMESTAMP DEFAULT NOW()
+);
+
+INSERT INTO products (name, description, price, stock, type, provider_id) VALUES
+    ('Assiette végétarienne', 'Un plat équilibré avec des légumes rôtis, du riz basmati et une sauce aux herbes.', 10.50, 10, 1, 2);
+
+CREATE TABLE orders (
+                        id SERIAL PRIMARY KEY,
+                        user_id INT REFERENCES user_account(id) ON DELETE CASCADE,
+                        total_amount DECIMAL(10,2) NOT NULL CHECK (total_amount >= 0),
+                        order_date TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE order_items (
+                             id SERIAL PRIMARY KEY,
+                             order_id INT REFERENCES orders(id) ON DELETE CASCADE,
+                             product_id INT REFERENCES products(id) ON DELETE CASCADE,
+                             quantity INT CHECK (quantity > 0),
+                             price DECIMAL(10,2) NOT NULL CHECK (price >= 0),
+                             subtotal DECIMAL(10,2) GENERATED ALWAYS AS (quantity * price) STORED
+);
