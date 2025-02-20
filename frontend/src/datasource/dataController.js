@@ -4,6 +4,7 @@ import {activites} from "@/datasource/data";
 import {emplacements} from "@/datasource/data";
 import {types_activite, planning, event_schedules, event} from "@/datasource/data";
 import {repas} from "@/datasource/data";
+import { inscriptionsDefiler } from "@/datasource/data";
 
 import {v4 as uuid} from 'uuid';
 
@@ -275,6 +276,17 @@ export function changeActiviteEmplacement(idEmplacement, idActivite){
     return { error: 0, status: 200, data: emplacement };
 }
 
+export function addInscriptionDefiler(inscription) {
+    // Générer un ID unique
+    const newInscription = { id: inscriptionsDefiler.length + 1, ...inscription };
+    inscriptionsDefiler.push(newInscription);
+    return { error: 0, status: 200, data: newInscription };
+}
+
+export function getAllInscriptionsDefiler() {
+    return { error: 0, status: 200, data: inscriptionsDefiler };
+}
+
 
 export default {
     login,
@@ -294,5 +306,7 @@ export default {
     getAllRepas,
     getPublicProviderDetails,
     addActivityToPlanning,
-    getAdminData
+    getAdminData,
+    addInscriptionDefiler,
+    getAllInscriptionsDefiler
 }
