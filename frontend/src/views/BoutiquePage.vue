@@ -1,5 +1,6 @@
 <template>
   <div class="container">
+
     <div class="grid-container">
       <div v-for="(goodie, index) in goodies" :key="index" class="goodie-card">
         <img :src="goodie.image" alt="Image du goodie" class="goodie-image" />
@@ -15,13 +16,16 @@
         :product="selectedProduct"
         @close="selectedProduct = null"
     />
+    <button @click="goToPage" v-if="getUserType.id===1">
+      ajouter un article
+    </button>
   </div>
 </template>
 
 <script>
 import goodiesData from '@/assets/Goodiesdata.json';
 import ProductDetails from './Goodies.vue';
-import { mapActions, mapState } from 'vuex';
+import { mapActions, mapState,mapGetters } from 'vuex';
 
 export default {
   components: { ProductDetails },
@@ -29,6 +33,7 @@ export default {
     ...mapState({
       isLoggedIn: state => state.user,
     }),
+    ...mapGetters(["getUserType"])
   },
   data() {
     return {
@@ -50,6 +55,9 @@ export default {
     selectProduct(product) {
       this.selectedProduct = product;
     },
+    goToPage() {
+      this.$router.push('/goodies');
+    }
   },
 };
 </script>
