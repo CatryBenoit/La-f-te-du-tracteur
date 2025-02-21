@@ -277,6 +277,14 @@ let inscriptionsDefiler = [
         email: 'GerareBagarre@gmail.com',
         tractorModel: 'Casio',
         tractorImage: null,
+    },
+    {
+        id:1,
+        firstName: 'Edouard',
+        lastName: 'Lerenard',
+        email: 'MalinxLeLinx@gmail.com',
+        tractorModel: 'BMW',
+        tractorImage: null,
     }
 ];
 
