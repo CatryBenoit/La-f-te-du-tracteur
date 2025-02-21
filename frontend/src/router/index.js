@@ -7,6 +7,7 @@ import LoginView from "@/views/AuthView.vue";
 import AccountHome from "@/views/AccountHome.vue";
 import UserProfile from "@/views/UserProfile.vue";
 import inscriptionPresta from "@/views/inscriptionPrestataire.vue"
+import AddGoodies from "@/views/GoodiesForm.vue";
 
 Vue.use(VueRouter)
 
@@ -68,7 +69,10 @@ const routes = [{
 },{path: '/InscriptionPrestataire',
     name: 'InscriptionPrestataire',
     component : inscriptionPresta
-},
+}, {
+    path:'/goodies',
+    component: AddGoodies
+}
 ]
 
 const router = new VueRouter({

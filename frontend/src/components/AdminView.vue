@@ -13,6 +13,9 @@
       <li class="nav-item">
         <a class="nav-link" :class="{ active: activeTab === 'map' }" @click="activeTab = 'map'">Map</a>
       </li>
+      <li class="nav-item">
+        <a class="nav-link" :class="{ active: activeTab === 'presta' }" @click="activeTab = 'presta'">Prestataire</a>
+      </li>
     </ul>
 
     <!-- Onglet Liste des Utilisateurs et Événements -->
@@ -49,17 +52,22 @@
     <div v-if="activeTab === 'map'">
       <MapAdmin />
     </div>
+    <div v-if="activeTab === 'presta'">
+      <PrestataireAdmin />
+    </div>
   </div>
 </template>
 <script>
 import { getAdminData } from "@/services/services";
 import MapAdmin from "@/components/MapAdmin.vue";
+import PrestataireAdmin from "@/components/AdminPrestataireInscription.vue";
 import dataController from "@/datasource/dataController";
 
 export default {
   name: "AdminView",
   components: {
     MapAdmin,
+    PrestataireAdmin
   },
   data() {
     return {

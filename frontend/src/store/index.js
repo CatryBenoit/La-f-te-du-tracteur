@@ -4,6 +4,7 @@ import VuexPersist from 'vuex-persist';
 
 import Services from "@/services/services"
 import activites from "@/store/activites";
+import {postProductFromAPI} from "@/services/product.service"
 
 Vue.use(Vuex)
 
@@ -144,7 +145,22 @@ export default new Vuex.Store({
             } catch (error) {
                 console.error(`Erreur lors de l'ajout de l'activité : ${error.message}`);
             }
-        }
+        },
+        async postProduct({commit,getters}, data) {
+            let result = null
+            try {
+                result = await postProductFromAPI(data.name, data.description, data.price, data.stock, data.type,getters.getUserType.id)
+                if (result.error === 0) {
+                    commit(result.data)
+                }
+                else {
+                    console.log(result.data)
+                }
+            }
+            catch(err) {
+                console.log("Cas anormal dans postProduct()")
+            }
+        },
     },
     modules:{
         activites
