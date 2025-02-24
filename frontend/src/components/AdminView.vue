@@ -37,55 +37,41 @@
 
     <!-- Onglet Demandes d'Inscriptions au Défilé -->
     <div v-if="activeTab === 'parade'" class="mt-4">
-      <h2>Demandes d'inscription au défilé</h2>
-      <ul v-if="inscriptionsDefiler.length">
-        <li v-for="(registration, index) in inscriptionsDefiler" :key="index">
-          <strong>{{ registration.firstName }} {{ registration.lastName }}</strong> -
-          {{ registration.email }} -
-          Tracteur : {{ registration.tractorModel }}
-        </li>
-      </ul>
-      <p v-else>Aucune demande d'inscription au défilé pour l'instant.</p>
+      <AdminDefilerInscription />
     </div>
 
     <!-- Onglet Carte -->
     <div v-if="activeTab === 'map'">
       <MapAdmin />
     </div>
+
     <div v-if="activeTab === 'presta'">
       <PrestataireAdmin />
     </div>
   </div>
 </template>
+
 <script>
 import { getAdminData } from "@/services/services";
 import MapAdmin from "@/components/MapAdmin.vue";
 import PrestataireAdmin from "@/components/AdminPrestataireInscription.vue";
-import dataController from "@/datasource/dataController";
+import AdminDefilerInscription from "@/components/AdminDefilerInscription.vue";
 
 export default {
   name: "AdminView",
   components: {
     MapAdmin,
-    PrestataireAdmin
+    PrestataireAdmin,
+    AdminDefilerInscription
   },
   data() {
     return {
       activeTab: "users",
       users: [],
       events: [],
-      inscriptionsDefiler: [], // Liste des demandes d'inscription au défilé
     };
   },
   methods: {
-    async fetchInscriptions() {
-      const response = await dataController.getAllInscriptionsDefiler();
-      if (response.error === 0) {
-        this.inscriptionsDefiler = response.data;
-      } else {
-        alert("Erreur lors du chargement des inscriptions.");
-      }
-    },
     async loadAdminData() {
       try {
         const adminData = await getAdminData();
@@ -99,9 +85,6 @@ export default {
   },
   created() {
     this.loadAdminData();
-  },
-  mounted() {
-    this.fetchInscriptions();
   }
 };
 </script>
