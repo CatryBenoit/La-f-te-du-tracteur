@@ -1,9 +1,9 @@
 <template>
   <div class="modal">
     <div class="modal-content">
-      <h2>{{ product.LabelGoodies }}</h2>
+      <h2>{{ product.name }}</h2>
       <p>{{ product.description }}</p>
-      <p>Prix : {{ product.prix }} €</p>
+      <p>Prix : {{ product.price }} €</p>
       <button @click="$emit('close')">Fermer</button>
     </div>
   </div>

@@ -19,11 +19,14 @@ db.sequelize.sync({alter: true})
 const mapDataRouter = require("./routes/mapData.route")
 const userRouter = require("./routes/user.router");
 const eventRouter = require("./routes/eventRouter");
-// const productRouter = require("./routes/productRouter")
+const productRouter=require("./routes/productRouter")
 
 const logMiddleware = require("./middlewares/logMiddleware");
 const app = express();
 const PORT = process.env.PORT || 3000;
+
+
+
 
 // Middlewares
 app.use(express.json());
@@ -50,7 +53,11 @@ app.use('/api/map/getdata/admin', mapDataRouter);
 app.use('/api/map/setActivity', mapDataRouter);
 
 //route pour les produits
-/*app.use('/api/products', productRouter);*/
+app.use('/uploads', express.static('uploads'));
+app.use('/api/products', productRouter);
+app.use('/api/products/type', productRouter);
+
 app.listen(PORT, () => {
-    console.log(`🚀 Server running on http://localhost:${PORT}`);
+    console.log(`Server running on http://localhost:${PORT}`);
 });
+

@@ -19,6 +19,10 @@ DROP TABLE IF EXISTS public.registration;
 DROP TABLE IF EXISTS public.user_account;
 DROP TABLE IF EXISTS public.user_type;
 DROP TABLE IF EXISTS public.emplacement;
+DROP TABLE IF EXISTS products CASCADE;
+DROP TABLE IF EXISTS order_items;
+DROP TABLE IF EXISTS orders;
+
 
 -- Création de la table event
 CREATE TABLE IF NOT EXISTS public.event
@@ -168,11 +172,14 @@ CREATE TABLE products (
                           stock INT DEFAULT 0 CHECK (stock >= 0),
                           type INT CHECK (type IN (1, 2, 3, 4)), -- Ex: 1 = goodies, 2 = repas etc.
                           provider_id INT REFERENCES user_account(id) ON DELETE CASCADE, -- Lien vers le prestataire
+                          image_path VARCHAR(255),
                           created_at TIMESTAMP DEFAULT NOW()
 );
 
-INSERT INTO products (name, description, price, stock, type, provider_id) VALUES
-    ('Assiette végétarienne', 'Un plat équilibré avec des légumes rôtis, du riz basmati et une sauce aux herbes.', 10.50, 10, 1, 2);
+INSERT INTO products (name, description, price, stock, type, provider_id,image_path) VALUES
+    ('Mug Tractoriste du dimanche', 'Ce mug robuste arbore un dessin humoristique d’un tracteur dans un champ. Idéal pour commencer la journée avec un bon café avant de grimper sur le tracteur !', 12, 50, 1, 2,'https://res.cloudinary.com/dh1jymwrh/image/upload/v1741350152/mug_tractoriste_d1x03r.jpg'),
+    ('Casquette Champion des Labours', 'Une casquette réglable brodée avec un petit tracteur et le texte Champion des Labours. Parfaite pour protéger du soleil en plein champ ou pour se la jouer stylé à la fête.', 17, 10, 1, 2,'https://res.cloudinary.com/dh1jymwrh/image/upload/v1741350152/casquette_drnyby.jpg'),
+    ('Miniature de tracteur en métal', ' Une réplique miniature 1/32 du JOHN DEERE 6250R W7836 WIKING. Un incontournable pour les collectionneurs ou les amateurs de belles mécaniques agricoles.',65, 10, 1, 2,'https://res.cloudinary.com/dh1jymwrh/image/upload/v1741350152/tracteur_miniature_t2cpqc.jpg');
 
 CREATE TABLE orders (
                         id SERIAL PRIMARY KEY,

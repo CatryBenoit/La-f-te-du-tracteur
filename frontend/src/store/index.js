@@ -4,7 +4,7 @@ import VuexPersist from 'vuex-persist';
 
 import Services from "@/services/services"
 import activites from "@/store/activites";
-import {postProductFromAPI} from "@/services/product.service"
+import {getProductByTypeService, postProductFromAPI} from "@/services/product.service"
 
 Vue.use(Vuex)
 
@@ -16,6 +16,7 @@ const vuexPersist = new VuexPersist({
 export default new Vuex.Store({
     plugins: [vuexPersist.plugin],
     state: {
+        products:[],
         user: null,
         userType: null,
         counter: {
@@ -43,7 +44,14 @@ export default new Vuex.Store({
                 state.counter[providerId] = 0;
             }
             state.counter[providerId]++;
-        }
+        },
+        setProducts(state, products) {
+            if (!Array.isArray(products)) {
+                console.error("Erreur: setProducts attend un tableau !");
+                return;
+            }
+            state.products = [...products];
+        },
     },
     actions: {
         async login({commit}, data) {
@@ -146,10 +154,11 @@ export default new Vuex.Store({
                 console.error(`Erreur lors de l'ajout de l'activité : ${error.message}`);
             }
         },
-        async postProduct({commit,getters}, data) {
+        async postProduct({commit,getters}, formData) {
             let result = null
+            formData.append("provider_id",getters.getUserType.id)
             try {
-                result = await postProductFromAPI(data.name, data.description, data.price, data.stock, data.type,getters.getUserType.id)
+                result = await postProductFromAPI(formData)
                 if (result.error === 0) {
                     commit(result.data)
                 }
@@ -159,6 +168,23 @@ export default new Vuex.Store({
             }
             catch(err) {
                 console.log("Cas anormal dans postProduct()")
+            }
+        },
+        async getProductByType({commit}, type) {
+            let result = null
+            try {
+                result = await getProductByTypeService(type)
+                console.log("Réponse brute de l'API :", result.data);
+                if (result.error === 0) {
+                    commit("setProducts", result.data)
+                }
+                else {
+                    commit("setProducts", result.data)
+                    console.log(result.data)
+                }
+            }
+            catch(err) {
+                console.log("Cas anormal dans getProductByType()")
             }
         },
     },

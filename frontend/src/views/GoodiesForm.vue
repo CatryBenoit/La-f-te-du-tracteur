@@ -48,13 +48,7 @@
 
       <!-- Champ pour téléverser une image -->
       <b-form-group label="Image du Goodies :" label-for="image">
-        <b-form-file
-            id="image"
-            v-model="form.image"
-            accept="image/*"
-            placeholder="Choisissez une image"
-            required
-        ></b-form-file>
+        <input type="file" @change="handleFileUpload" required />
       </b-form-group>
 
       <!-- Bouton de soumission -->
@@ -81,11 +75,30 @@ export default {
   methods: {
     ...mapActions(["postProduct"]),
     submitForm() {
-      this.postProduct(this.form)
-      // Ici, tu peux traiter les données du formulaire
-      console.log('Formulaire soumis :', this.form);
-      alert('Goodies ajouté avec succès !');
-      this.$router.push('/Boutique')
+      // Création d'un FormData pour gérer l'upload d'images
+      const formData = new FormData();
+      formData.append("name", this.form.name);
+      formData.append("price", this.form.price);
+      formData.append("description", this.form.description);
+      formData.append("stock", this.form.stock);
+      formData.append("type", this.form.type);
+      if (this.form.image) {
+        formData.append("image", this.form.image);
+      }
+
+      // Envoi des données via Vuex
+      this.postProduct(formData)
+          .then(() => {
+            alert('Goodies ajouté avec succès !');
+            this.$router.push('/Boutique');
+          })
+          .catch((error) => {
+            console.error("Erreur lors de l'ajout du produit :", error);
+            alert("Erreur lors de l'ajout du goodies.");
+          });
+    },
+    handleFileUpload(event) {
+      this.form.image = event.target.files[0];
     },
   },
 };
