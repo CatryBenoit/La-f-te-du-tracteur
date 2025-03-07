@@ -1,4 +1,4 @@
-const userService = require('../services/userService');
+const userService = require('../services/user.service');
 
 exports.addUser = async (req, res) => {
     const { name, login, password, email, typeId } = req.body;

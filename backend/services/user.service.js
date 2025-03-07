@@ -1,11 +1,14 @@
-const db = require('../config/database');
+const db = require('../config/db.config');
+const User = db.user;
 
-exports.addUser = async (userData) => {
-    const { name, login, password, email, typeId } = userData;
-    const query = 'INSERT INTO user_account (name, login, password, email, type_id) VALUES ($1, $2, $3, $4, $5) RETURNING *';
-    const values = [name, login, password, email, typeId];
-    const result = await db.query(query, values);
-    return result.rows[0];
+exports.addUser = async (data) => {
+    return await User.create({
+        firstName: data.firstName,
+        lastName: data.lastName,
+        emailId: data.emailId,
+        password: data.password,
+        userTypeId: data.userTypeId
+    });
 };
 
 exports.updateUser = async (userId, userData) => {

@@ -1,4 +1,4 @@
-const db = require("../config/database");
+const db = require("../config/db.config");
 
 // Fonction pour récupérer les données de la carte pour un utilisateur standard
 const getDataMap = async () => {

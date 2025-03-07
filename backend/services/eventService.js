@@ -1,4 +1,4 @@
-const db = require('../config/database');
+const db = require('../config/db.config');
 
 exports.createEvent = async (eventData) => {
     const { title, description, providerId } = eventData;
