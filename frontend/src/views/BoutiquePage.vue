@@ -2,11 +2,11 @@
   <div class="container">
 
     <div class="grid-container">
-      <div v-for="(goodie, index) in goodies" :key="index" class="goodie-card">
-        <img :src="goodie.image" alt="Image du goodie" class="goodie-image" />
+      <div v-for="(goodie, index) in products" :key="index" class="goodie-card">
+        <img :src="goodie.image_path" alt="Image du goodie" class="goodie-image" />
         <div class="goodie-info">
-          <h2 @click="selectProduct(goodie)">{{ goodie.LabelGoodies }}</h2>
-          <p><strong>Prix:</strong> {{ goodie.prix }} €</p>
+          <h2 @click="selectProduct(goodie)">{{ goodie.name }}</h2>
+          <p><strong>Prix:</strong> {{ goodie.price }} €</p>
           <button @click="acheter(goodie)" class="buy-button">Acheter</button>
         </div>
       </div>
@@ -23,7 +23,6 @@
 </template>
 
 <script>
-import goodiesData from '@/assets/Goodiesdata.json';
 import ProductDetails from './Goodies.vue';
 import { mapActions, mapState,mapGetters } from 'vuex';
 
@@ -33,20 +32,28 @@ export default {
     ...mapState({
       isLoggedIn: state => state.user,
     }),
+    ...mapState(['products']),
     ...mapGetters(["getUserType"])
   },
-  data() {
+  name: 'ProductList',
+  data: () => {
     return {
-      goodies: goodiesData,
-      selectedProduct: null,
-    };
+      name:'',
+      description:'',
+      price:'',
+      stock:'',
+      type:'',
+      selectedProduct:''
+    }
   },
   methods: {
     ...mapActions("activites", ["addGoodieToCart"]),
+    ...mapActions(["getProductByType"]),
+
     acheter(goodie) {
       if (this.isLoggedIn) {
         this.addGoodieToCart(goodie);
-        alert(`Vous avez ajouté "${goodie.LabelGoodies}" au panier.`);
+        alert(`Vous avez ajouté "${goodie.name}" au panier.`);
       } else {
         this.$router.push({ name: 'Login' });
         alert(`Veuillez vous connecter pour acheter ce produit`);
@@ -57,8 +64,11 @@ export default {
     },
     goToPage() {
       this.$router.push('/goodies');
-    }
+    },
   },
+  mounted() {
+    this.getProductByType(1);
+  }
 };
 </script>
 

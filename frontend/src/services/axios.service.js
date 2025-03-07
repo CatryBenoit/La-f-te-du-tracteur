@@ -49,6 +49,13 @@ function handleError(serviceName, err) {
 async function postRequest(uri, data, name, config = {}) {
     let response = null
     try {
+
+        if (data instanceof FormData) {
+            config.headers = {
+                ...config.headers,
+                "Content-Type": "multipart/form-data",
+            };
+        }
         response = await axiosAgent.post(uri, data, config)
     } catch (err) {
         // le catch se fait si le serveur répond avec une erreur type 4XX, 5XX, ou bien si le serveur est off
@@ -58,7 +65,20 @@ async function postRequest(uri, data, name, config = {}) {
     // on retourne les données dans response, qu'il y ait eu une erreur ou pas.
     return response.data;
 }
+async function getRequest(uri, name, config = {}) {
+    let response = null
+    try {
+        response = await axiosAgent.get(uri, config)
+    } catch (err) {
+        // le catch se fait si le serveur répond avec une erreur type 4XX, 5XX, ou bien si le serveur est off
+        // dans ce cas, on appelle la méthode pour traiter ces types d'erreurs et on met le résutlat dans response.
+        response = handleError(name, err);
+    }
+    // on retourne les données dans response, qu'il y ait eu une erreur ou pas.
+    return response.data;
+}
 
 export {
     postRequest,
+    getRequest,
 }

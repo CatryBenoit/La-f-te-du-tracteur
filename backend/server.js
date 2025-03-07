@@ -13,6 +13,9 @@ const logMiddleware = require("./middlewares/logMiddleware");
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+
+
+
 // Middlewares
 app.use(express.json());
 //app.use(logMiddleware);
@@ -33,8 +36,11 @@ app.use('/api/map/getdata/admin', mapDataRouter);
 app.use('/api/map/setActivity', mapDataRouter);
 
 //route pour les produits
+app.use('/uploads', express.static('uploads'));
 app.use('/api/products', productRouter);
+app.use('/api/products/type', productRouter);
+
 app.listen(PORT, () => {
-    console.log(`🚀 Server running on http://localhost:${PORT}`);
+    console.log(`Server running on http://localhost:${PORT}`);
 });
 
