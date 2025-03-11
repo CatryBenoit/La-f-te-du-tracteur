@@ -1,0 +1,37 @@
+{
+  "auth": {
+    "signup": {
+      "success": "Inscription réussie",
+      "error": "Erreur d'inscription",
+      "errors": {
+        "missing_email": "Email manquant",
+        "missing_password": "Mot de passe manquant",
+        "missing_firstname": "Prénom manquant",
+        "missing_lastname": "Nom manquant",
+        "missing_user_type": "Type d'utilisateur manquant",
+        "email_already_exists": "Email déjà utilisé"
+      }
+    },
+    "signin": {
+      "success": "Connexion réussie",
+      "error": "Erreur de connexion",
+      "errors": {
+        "missing_email": "Email manquant",
+        "missing_password": "Mot de passe manquant",
+        "email_not_found": "Email inexistant",
+        "incorrect_password": "Mot de passe incorrect"
+      }
+    },
+    "signout": {
+      "success": "Déconnexion réussie",
+      "error": "Erreur de déconnexion",
+      "errors": {
+        "missing_refresh_token": "Jeton de rafraichissement manquant",
+        "invalid_refresh_token": "Jeton de rafraichissement invalide"
+      }
+    },
+    "errors": {
+      "server": "Erreur serveur"
+    }
+  }
+}

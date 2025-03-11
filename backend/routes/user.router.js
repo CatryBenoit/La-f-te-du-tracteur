@@ -5,42 +5,6 @@ const router = express.Router();
 
 /**
  * @swagger
- * components:
- *   schemas:
- *     User:
- *       type: object
- *       required:
- *         - name
- *         - login
- *         - password
- *         - email
- *         - typeId
- *       properties:
- *         name:
- *           type: string
- *           description: Full name of the user
- *         login:
- *           type: string
- *           description: Unique login identifier
- *         password:
- *           type: string
- *           description: User's password
- *         email:
- *           type: string
- *           description: User's email address
- *         typeId:
- *           type: integer
- *           description: "The type of the user (1: client, 2: provider, 3: admin)"
- *       example:
- *         name: John Doe
- *         login: johndoe
- *         password: securepassword123
- *         email: john.doe@example.com
- *         typeId: 1
- */
-
-/**
- * @swagger
  * /users:
  *   post:
  *     summary: Create a new user

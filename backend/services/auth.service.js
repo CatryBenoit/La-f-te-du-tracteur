@@ -24,6 +24,10 @@ exports.signIn = async ({email, password}) => {
                 return reject({success: false, message: info.message || 'Erreur de connexion'});
             }
 
+            console.log("User ID:", user.id);
+            console.log("User Type ID:", user.userTypeId);
+
+
             let token = jwt.sign({id: user.id, userTypeId: user.userTypeId}, secretKey, {expiresIn: "24h"});
             let refreshToken = await RefreshToken.createToken(user);
             console.log("here", refreshToken);

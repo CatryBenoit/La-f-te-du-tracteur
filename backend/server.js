@@ -4,8 +4,15 @@ const passport = require("passport");
 const swaggerUi = require("swagger-ui-express");
 const swaggerSpecs = require("./config/swagger.js");
 const cors = require('cors');
-
+const cookieParser = require('cookie-parser');
+const i18nMiddleware = require('./middlewares/i18n.middleware');
+const app = express();
+app.use(cookieParser()); // Nécessaire pour lire les cookies
+app.use(i18nMiddleware); // Middleware de traduction
 require('./config/passport')(passport); // Charge la config de Passport
+app.use(passport.initialize());
+
+
 
 const db = require("./models");
 db.sequelize.sync({alter: true})
@@ -19,10 +26,10 @@ db.sequelize.sync({alter: true})
 const mapDataRouter = require("./routes/mapData.route")
 const userRouter = require("./routes/user.router");
 const eventRouter = require("./routes/eventRouter");
-const productRouter=require("./routes/productRouter")
+//const productRouter=require("./routes/productRouter")
 
 const logMiddleware = require("./middlewares/logMiddleware");
-const app = express();
+
 const PORT = process.env.PORT || 3000;
 
 
@@ -36,7 +43,6 @@ app.use(cors({
     methods: ['GET', 'POST', 'PUT', 'DELETE'],  // Méthodes autorisées
     allowedHeaders: ['Content-Type', 'Authorization'],  // En-têtes autorisés
 }));
-app.use(passport.initialize());
 
 // Routes d'authentification
 const authRoutes = require('./routes/auth.router');
@@ -54,8 +60,8 @@ app.use('/api/map/setActivity', mapDataRouter);
 
 //route pour les produits
 app.use('/uploads', express.static('uploads'));
-app.use('/api/products', productRouter);
-app.use('/api/products/type', productRouter);
+//app.use('/api/products', productRouter);
+//app.use('/api/products/type', productRouter);
 
 app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);

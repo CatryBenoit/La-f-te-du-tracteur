@@ -1,0 +1,37 @@
+{
+  "auth": {
+    "signup": {
+      "success": "Registration successful",
+      "error": "Registration error",
+      "errors": {
+        "missing_email": "Missing email",
+        "missing_password": "Missing password",
+        "missing_firstname": "Missing first name",
+        "missing_lastname": "Missing last name",
+        "missing_user_type": "Missing user type",
+        "email_already_exists": "Email already exists"
+      }
+    },
+    "signin": {
+      "success": "Login successful",
+      "error": "Login error",
+      "errors": {
+        "missing_email": "Missing email",
+        "missing_password": "Missing password",
+        "email_not_found": "Email not found",
+        "incorrect_password": "Incorrect password"
+      }
+    },
+    "signout": {
+      "success": "Signout successful",
+      "error": "Signout error",
+      "errors": {
+        "missing_refresh_token": "Missing refresh token",
+        "invalid_refresh_token": "Invalid refresh token"
+      }
+    }
+  },
+  "errors": {
+    "server": "Server error"
+  }
+}

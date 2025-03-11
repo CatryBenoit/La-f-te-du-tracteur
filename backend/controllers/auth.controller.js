@@ -5,15 +5,27 @@ exports.signUp = async (req, res) => {
     try {
         const {email, password, firstname, lastname, userTypeId} = req.body;
 
+        if (!email) {
+            return res.status(400).send({message: req.t("auth.signup.errors.missing_email")});
+        } else if (!password) {
+            return res.status(400).send({message: req.t("auth.signup.errors.missing_password")});
+        } else if (!firstname) {
+            return res.status(400).send({message: req.t("auth.signup.errors.missing_firstname")});
+        } else if (!lastname) {
+            return res.status(400).send({message: req.t("auth.signup.errors.missing_lastname")});
+        } else if (!userTypeId) {
+            return res.status(400).send({message: req.t("auth.signup.errors.missing_user_type")});
+        }
+
         const result = await authService.signUp({email, password, firstname, lastname, userTypeId});
 
         if (!result.success) {
             return res.status(400).json({message: result.message});
         }
 
-        res.status(201).json({message: 'Utilisateur créé avec succès', token: result.token});
+        res.status(201).json({message: req.t("auth.signup.success"), token: result.token});
     } catch (error) {
-        res.status(500).json({message: error.message});
+        res.status(500).json({message: req.t("errors.server")});
     }
 };
 
@@ -21,15 +33,23 @@ exports.signIn = async (req, res) => {
     try {
         const {email, password} = req.body;
 
+        if (!email) {
+            return res.status(400).send({message: req.t("auth.signin.errors.missing_email")});
+        } else if (!password) {
+            return res.status(400).send({message: req.t("auth.signin.errors.missing_password")});
+        }
+
         const result = await authService.signIn({email, password});
 
         if (!result.success) {
             return res.status(400).json({message: result.message});
         }
 
-        res.status(200).json({message: 'Connexion réussie', token: result.token, refreshToken: result.refreshToken});
+        res.status(200).json({
+            message: req.t("auth.signin.success"), token: result.token, refreshToken: result.refreshToken
+        });
     } catch (error) {
-        res.status(500).json({message: "Erreur serveur"});
+        res.status(500).json({message: req.t("errors.server")});
     }
 };
 
@@ -38,19 +58,19 @@ exports.signOut = async (req, res) => {
         const {refreshToken} = req.body;
 
         if (!refreshToken) {
-            return res.status(400).json({message: "Refresh Token est requis"});
+            return res.status(400).json({message: req.t("auth.signout.errors.missing_refresh_token")});
         }
 
         const tokenExists = await RefreshToken.findOne({where: {token: refreshToken}});
 
         if (!tokenExists) {
-            return res.status(403).json({message: "Refresh Token invalide"});
+            return res.status(403).json({message: req.t("auth.signout.errors.invalid_refresh_token")});
         }
 
         await RefreshToken.destroy({where: {token: refreshToken}});
 
-        res.status(200).json({message: "Déconnexion réussie"});
+        res.status(200).json({message: req.t("auth.signout.success")});
     } catch (error) {
-        res.status(500).json({message: "Erreur serveur"});
+        res.status(500).json({message: req.t("errors.server")});
     }
 };
