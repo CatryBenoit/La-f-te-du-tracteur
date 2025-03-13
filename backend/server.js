@@ -50,7 +50,7 @@ app.use('/auth', authRoutes);
 
 // Routes
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpecs));
-app.use('/api/users', userRouter);
+app.use('/user', userRouter);
 app.use('/api/events', eventRouter);
 
 //route pour map

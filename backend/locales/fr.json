@@ -1,4 +1,17 @@
 {
+  "middlewares": {
+    "check_role": {
+      "errors": {
+        "authorization_error": "Non autorisé",
+        "forbidding error": "Interdit"
+      }
+    },
+    "check_user_ownership": {
+      "errors": {
+        "ownership_error": "Accès interdit"
+      }
+    }
+  },
   "auth": {
     "signup": {
       "success": "Inscription réussie",

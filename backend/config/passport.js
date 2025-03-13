@@ -59,10 +59,22 @@ module.exports = function (passport) {
     passport.use(new JwtStrategy(opts, async (jwtPayload, done) => {
         try {
             const user = await User.findByPk(jwtPayload.id);
+
             if (!user) {
                 await console.log("pas d'utilisateur trouvé");
                 return done(null, false);
             }
+
+            /*let xsrfTokenFromRequest = jwtPayload.xsrfToken;
+            const xsrfTokenFromHeader = req.headers['x-xsrf-token'];
+            console.log(xsrfTokenFromRequest);
+            console.log(xsrfTokenFromHeader);
+
+            if (xsrfTokenFromRequest !== xsrfTokenFromHeader) {
+                console.log("XSRF token mismatch");
+                return done(null, false);
+            }*/
+
             return done(null, user);
         } catch (err) {
             return done(err, false);

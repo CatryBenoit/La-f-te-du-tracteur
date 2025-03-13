@@ -113,6 +113,49 @@ router.post('/signin', authController.signIn);
 
 /**
  * @swagger
+ * /refresh-token:
+ *   post:
+ *     summary: Refresh access token
+ *     tags:
+ *       - Authentication
+ *     description: Refresh the access token using a valid refresh token.
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - refreshToken
+ *             properties:
+ *               refreshToken:
+ *                 type: string
+ *                 description: The refresh token.
+ *     responses:
+ *       200:
+ *         description: Successfully refreshed access token.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 accessToken:
+ *                   type: string
+ *                   description: The new access token.
+ *                 refreshToken:
+ *                   type: string
+ *                   description: The new refresh token.
+ *       400:
+ *         description: Bad request, refresh token missing.
+ *       403:
+ *         description: Invalid or expired refresh token.
+ *       500:
+ *         description: Internal server error.
+ */
+router.post('/refresh-token', authController.refreshToken);
+
+/**
+ * @swagger
  * /auth/logout:
  *   post:
  *     summary: User logout
@@ -192,7 +235,7 @@ router.post('/logout', authController.signOut)
  *               message: "Accès refusé : rôle non autorisé"
  */
 router.get('/test', passport.authenticate('jwt', { session: false }),
-    checkRole([2]),
+    checkRole([1]),
     (req, res) => {
         res.status(200).json({ message: 'Accès autorisé', user: req.user });
     });

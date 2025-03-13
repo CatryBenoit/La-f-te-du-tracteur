@@ -1,69 +1,77 @@
 const userService = require('../services/user.service');
 
-exports.addUser = async (req, res) => {
-    const { name, login, password, email, typeId } = req.body;
-    if (!name || !login || !password || !email || !typeId) {
-        return res.status(400).json({
-            error: 'Missing required fields: name, login, password, email, or typeId.',
-        });
-    }
+exports.getUser = async (req, res) => {
+    const id = req.user.id;
 
     try {
-        const result = await userService.addUser(req.body);
-        res.status(200).json(result);
+        const user = await userService.getUserById(id);
+        if (!user) {
+            return res.status(404).json({ error: 'User not found' });
+        }
+
+        const { password, userTypeId, createdAt, updatedAt, ...userInfo } = user.dataValues;
+
+        res.status(200).json(userInfo);
     } catch (error) {
         res.status(500).json({ error: error.message });
     }
 };
 
 exports.updateUser = async (req, res) => {
-    const { id } = req.params;
-    const { name, login, password, email, typeId } = req.body;
+    const id = req.user.id;
 
-    if (!id || !name || !login || !password || !email || !typeId) {
+    const { firstName, lastName, emailId } = req.body;
+
+    if (!firstName || !lastName || !emailId ) {
         return res.status(400).json({
             error: 'Missing required fields: id, name, login, password, email, or typeId.',
         });
     }
 
     try {
-        const result = await userService.updateUser(id, req.body);
-        if (!result) {
+        const updatedUser = await userService.updateUser(id, req.body);
+
+        if (!updatedUser) {
             return res.status(404).json({ error: `User with id ${id} not found.` });
         }
-        res.status(200).json(result);
+
+        res.status(200).json(updatedUser);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
+
+exports.changePassword = async (req, res) => {
+    try {
+        const id = req.user.id;
+        const { currentPassword, newPassword } = req.body;
+
+        if (!currentPassword || !newPassword) {
+            return res.status(400).json({ error: 'Current password and new password are required.' });
+        }
+
+        const isUpdated = await userService.changeUserPassword(id, currentPassword, newPassword);
+
+        if (!isUpdated) {
+            return res.status(400).json({ error: 'Incorrect current password or update failed.' });
+        }
+
+        res.status(200).json({ message: 'Password updated successfully.' });
+
     } catch (error) {
         res.status(500).json({ error: error.message });
     }
 };
 
 exports.deleteUser = async (req, res) => {
-    const { id } = req.params;
-
-    if (!id) {
-        return res.status(400).json({ error: 'Missing required field: id.' });
-    }
+    const id = req.user.id;
 
     try {
         const deleted = await userService.deleteUser(id);
         if (!deleted) {
             return res.status(404).json({ error: `User with id ${id} not found.` });
         }
-        res.status(200).send();
-    } catch (error) {
-        res.status(500).json({ error: error.message });
-    }
-};
-
-exports.getUserById = async (req, res) => {
-    const userId = req.params.id;
-
-    try {
-        const user = await userService.getUserById(userId);
-        if (!user) {
-            return res.status(404).json({ error: 'User not found' });
-        }
-        res.status(200).json(user);
+        res.status(204).send();
     } catch (error) {
         res.status(500).json({ error: error.message });
     }

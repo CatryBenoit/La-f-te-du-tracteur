@@ -1,121 +1,21 @@
 const express = require('express');
 const userController = require('../controllers/user.controller');
+const passport = require('passport');
 
 const router = express.Router();
 
 /**
  * @swagger
- * /users:
- *   post:
- *     summary: Create a new user
- *     description: Add a new user to the system
- *     tags:
- *      - user
- *     operationId: addUser
- *     requestBody:
- *       required: true
- *       content:
- *         application/json:
- *           schema:
- *             $ref: '#/components/schemas/User'
- *     responses:
- *       200:
- *         description: User created successfully
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/User'
- *       400:
- *         description: Invalid input or missing required fields
- *       500:
- *         description: Server error
- */
-
-router.post('/', userController.addUser);
-
-/**
- * @swagger
- * /users/{id}:
- *   put:
- *     summary: Update user details
- *     description: Update the information of an existing user
- *     tags:
- *      - user
- *     operationId: updateUser
- *     parameters:
- *       - in: path
- *         name: id
- *         required: true
- *         description: User ID to update
- *         schema:
- *           type: integer
- *     requestBody:
- *       required: true
- *       content:
- *         application/json:
- *           schema:
- *             $ref: '#/components/schemas/User'
- *     responses:
- *       200:
- *         description: User updated successfully
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/User'
- *       400:
- *         description: Invalid input or missing required fields
- *       404:
- *         description: User not found
- *       500:
- *         description: Server error
- */
-
-router.put('/:id', userController.updateUser);
-
-/**
- * @swagger
- * /users/{id}:
- *   delete:
- *     summary: Delete a user
- *     description: Delete a user from the system
- *     tags:
- *      - user
- *     operationId: deleteUser
- *     parameters:
- *       - in: path
- *         name: id
- *         required: true
- *         description: User ID to delete
- *         schema:
- *           type: integer
- *     responses:
- *       200:
- *         description: User deleted successfully
- *       404:
- *         description: User not found
- *       500:
- *         description: Server error
- */
-
-router.delete('/:id', userController.deleteUser);
-
-/**
- * @swagger
- * /users/{id}:
+ * /user:
  *   get:
- *     summary: Get a user by ID
- *     tags:
- *       - user
- *     parameters:
- *       - in: path
- *         name: id
- *         schema:
- *           type: integer
- *         required: true
- *         description: ID of the user to retrieve
+ *     summary: Get the authenticated user's details
+ *     description: Fetches details of the authenticated user using the JWT from the authorization header.
+ *     tags: [User]
+ *     security:
+ *       - Bearer: []
  *     responses:
  *       200:
- *         description: User retrieved successfully
+ *         description: Successfully retrieved user details
  *         content:
  *           application/json:
  *             schema:
@@ -123,15 +23,156 @@ router.delete('/:id', userController.deleteUser);
  *               properties:
  *                 id:
  *                   type: integer
- *                 name:
+ *                   description: The user's ID
+ *                   example: 1
+ *                 firstName:
  *                   type: string
+ *                   description: The user's first name
+ *                   example: John
+ *                 lastName:
+ *                   type: string
+ *                   description: The user's last name
+ *                   example: Doe
  *                 email:
  *                   type: string
+ *                   description: The user's email address
+ *                   example: john.doe@example.com
+ *       401:
+ *         description: Unauthorized. Invalid or missing JWT token.
  *       404:
- *         description: User not found
+ *         description: User not found.
  *       500:
- *         description: Internal server error
+ *         description: Server error.
+ *
+ * components:
+ *   securitySchemes:
+ *     Bearer:
+ *       type: http
+ *       scheme: bearer
+ *       bearerFormat: JWT
  */
-router.get('/:id', userController.getUserById);
+router.get('/', passport.authenticate('jwt', {session: false}), userController.getUser);
+
+/**
+ * @swagger
+ * /user:
+ *   put:
+ *     summary: Update the authenticated user's information
+ *     description: Updates the authenticated user's first name, last name, and email. Requires a valid JWT token.
+ *     security:
+ *       - BearerAuth: []
+ *     tags:
+ *       - User
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               firstName:
+ *                 type: string
+ *                 description: The updated first name of the user.
+ *                 example: John
+ *               lastName:
+ *                 type: string
+ *                 description: The updated last name of the user.
+ *                 example: Doe
+ *               emailId:
+ *                 type: string
+ *                 format: email
+ *                 description: The updated email of the user.
+ *                 example: john.doe@example.com
+ *     responses:
+ *       200:
+ *         description: User successfully updated.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 firstName:
+ *                   type: string
+ *                   example: John
+ *                 lastName:
+ *                   type: string
+ *                   example: Doe
+ *                 emailId:
+ *                   type: string
+ *                   example: john.doe@example.com
+ *       400:
+ *         description: Bad request. Missing required fields.
+ *       401:
+ *         description: Unauthorized. No valid JWT token provided.
+ *       404:
+ *         description: User not found.
+ *       500:
+ *         description: Internal server error.
+ */
+router.put('/', passport.authenticate('jwt', {session: false}), userController.updateUser);
+
+/**
+ * @swagger
+ * /user/change-password:
+ *   put:
+ *     summary: Change authenticated user's password
+ *     description: Allows an authenticated user to change their password.
+ *     tags:
+ *       - User
+ *     security:
+ *       - bearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - currentPassword
+ *               - newPassword
+ *             properties:
+ *               currentPassword:
+ *                 type: string
+ *                 description: The user's current password.
+ *               newPassword:
+ *                 type: string
+ *                 description: The new password to be set.
+ *     responses:
+ *       200:
+ *         description: Password updated successfully.
+ *       400:
+ *         description: Bad request (e.g., incorrect current password).
+ *       401:
+ *         description: Unauthorized - Token is missing or invalid.
+ *       500:
+ *         description: Internal server error.
+ */
+router.put('/change-password', passport.authenticate('jwt', {session: false}), userController.changePassword);
+
+/**
+ * @swagger
+ * /user:
+ *   delete:
+ *     summary: Delete the authenticated user
+ *     description: Deletes the user based on the ID provided in the JWT token.
+ *     tags:
+ *       - User
+ *     security:
+ *       - bearerAuth: []
+ *     responses:
+ *       200:
+ *         description: User deleted successfully.
+ *         content:
+ *           application/json:
+ *             example:
+ *               message: "User with id 1 deleted successfully."
+ *       401:
+ *         description: Unauthorized - Token is missing or invalid.
+ *       404:
+ *         description: User not found.
+ *       500:
+ *         description: Internal server error.
+ */
+router.delete('/', passport.authenticate('jwt', {session: false}), userController.deleteUser);
 
 module.exports = router;

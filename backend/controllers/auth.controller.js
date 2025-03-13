@@ -45,11 +45,38 @@ exports.signIn = async (req, res) => {
             return res.status(400).json({message: result.message});
         }
 
+        /*res.cookie('jwt', result.jwtToken, {
+            httpOnly: true, sameSite: "none", maxAge: 60 * 60 * 24 * 1000
+        })
+
+        res.cookie("refreshToken", result.refreshToken, {
+            httpOnly: true, sameSite: "none", maxAge: 60 * 60 * 24 * 7 * 1000
+        });*/
+
         res.status(200).json({
-            message: req.t("auth.signin.success"), token: result.token, refreshToken: result.refreshToken
+            message: req.t("auth.signin.success"), xsrfToken: result.xsrfToken, jwtToken: result.jwtToken, refreshToken: result.refreshToken,
         });
+
     } catch (error) {
         res.status(500).json({message: req.t("errors.server")});
+    }
+};
+
+exports.refreshToken = async (req, res) => {
+    try {
+        const { refreshToken } = req.body;
+        if (!refreshToken) {
+            return res.status(400).json({ error: "Refresh token is required." });
+        }
+
+        const tokens = await authService.generateTokens(refreshToken);
+        if (!tokens) {
+            return res.status(401).json({ error: "Invalid or expired refresh token." });
+        }
+
+        res.status(200).json(tokens);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
     }
 };
 
