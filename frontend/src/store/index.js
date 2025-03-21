@@ -5,6 +5,7 @@ import VuexPersist from 'vuex-persist';
 import Services from "@/services/services"
 import activites from "@/store/activites";
 import {getProductByTypeService, postProductFromAPI} from "@/services/product.service"
+import {fetchUserData} from "@/services/auth.service";
 
 Vue.use(Vuex)
 
@@ -52,8 +53,20 @@ export default new Vuex.Store({
             }
             state.products = [...products];
         },
+        setUser(state, user) {
+            state.user = user;
+        },
     },
     actions: {
+        async fetchUser({ commit }) {
+            try {
+                const user = await fetchUserData();
+                console.log(user);
+                if (user) commit("setUser", user);
+            } catch (err) {
+                // commit("logout"); // Supprime l'accès si l'appel échoue (ex: token expiré)
+            }
+        },
         async login({commit}, data) {
             console.log('login');
             console.log(data);

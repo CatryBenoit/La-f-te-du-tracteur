@@ -1,10 +1,14 @@
 import axios from "axios";
 
 const axiosAgent = axios.create({
-    baseURL: 'http://localhost:3000/api/'
+    baseURL: 'http://localhost:3000/',
+    headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+        'Authorization': `Bearer ${localStorage.getItem('accessToken')}`,  // Ajouter le token dans l'en-tête
+    },
+    withCredentials: true,
 })
-
-
 
 function handleError(serviceName, err) {
     if (err.response) {
@@ -65,6 +69,7 @@ async function postRequest(uri, data, name, config = {}) {
     // on retourne les données dans response, qu'il y ait eu une erreur ou pas.
     return response.data;
 }
+
 async function getRequest(uri, name, config = {}) {
     let response = null
     try {

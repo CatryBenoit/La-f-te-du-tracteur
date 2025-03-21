@@ -1,13 +1,13 @@
 <template>
   <div>
-    <p>Vous êtes connectés en tant que {{ this.user.user_type }}</p>
-    <div v-if="this.user.user_type == 0">
+    <p>Vous êtes connectés en tant que {{ user.user_type }}</p>
+    <div v-if="user?.userTypeId === 1">
       <ProfileSideBar/>
     </div>
-    <div v-else-if="this.user.user_type == 1">
+    <div v-else-if="user?.userTypeId === 2">
       <ProviderView/>
     </div>
-    <div v-else-if="this.user.user_type == 2">
+    <div v-else-if="user?.userTypeId === 3">
       <AdminView/>
     </div>
   </div>
@@ -23,6 +23,9 @@ export default {
   components: {AdminView, ProfileSideBar, ProviderView},
   computed: {
     ...mapState(['user']),
+  },
+  created() {
+    console.log(this.user);
   }
 }
 </script>

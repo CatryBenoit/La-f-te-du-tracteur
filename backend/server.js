@@ -28,7 +28,8 @@ const userRouter = require("./routes/user.router");
 const eventRouter = require("./routes/eventRouter");
 //const productRouter=require("./routes/productRouter")
 
-const logMiddleware = require("./middlewares/logMiddleware");
+const logMiddleware = require("./middlewares/log.middleware");
+app.use(logMiddleware);
 
 const PORT = process.env.PORT || 3000;
 
@@ -41,7 +42,8 @@ app.use(express.json());
 app.use(cors({
     origin: 'http://localhost:8080',  // Permet les requêtes uniquement depuis ce domaine
     methods: ['GET', 'POST', 'PUT', 'DELETE'],  // Méthodes autorisées
-    allowedHeaders: ['Content-Type', 'Authorization'],  // En-têtes autorisés
+    credentials: true,  // Active l'envoi de cookies
+    allowedHeaders: ['x-xsrf-token, Origin, Content-Type, Accept, Authorization'],  // En-têtes autorisés
 }));
 
 // Routes d'authentification

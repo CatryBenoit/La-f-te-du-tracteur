@@ -54,7 +54,7 @@ exports.signIn = async (req, res) => {
         });*/
 
         res.status(200).json({
-            message: req.t("auth.signin.success"), xsrfToken: result.xsrfToken, jwtToken: result.jwtToken, refreshToken: result.refreshToken,
+            message: req.t("auth.signin.success"), data: {xsrfToken: result.xsrfToken, accessToken: result.jwtToken, refreshToken: result.refreshToken}
         });
 
     } catch (error) {

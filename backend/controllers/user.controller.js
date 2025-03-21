@@ -9,7 +9,7 @@ exports.getUser = async (req, res) => {
             return res.status(404).json({ error: 'User not found' });
         }
 
-        const { password, userTypeId, createdAt, updatedAt, ...userInfo } = user.dataValues;
+        const { password, createdAt, updatedAt, ...userInfo } = user.dataValues;
 
         res.status(200).json(userInfo);
     } catch (error) {

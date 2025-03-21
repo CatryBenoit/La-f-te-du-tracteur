@@ -4,13 +4,13 @@
       <h1>Connexion</h1>
       <form @submit.prevent="handleLogin">
         <div class="form-group">
-          <label for="login">Login :</label>
+          <label for="email">Email :</label>
           <input
-              id="login"
+              id="email"
               type="text"
-              v-model="form.login"
+              v-model="form.email"
               class="form-control"
-              placeholder="Entrez votre login"
+              placeholder="Entrez votre email"
               required
           />
         </div>
@@ -26,6 +26,7 @@
           />
         </div>
         <button type="submit" class="btn btn-primary">Se connecter</button>
+        <p v-if="errorMessage" class="error-message">{{ errorMessage }}</p>
       </form>
     </div>
   </div>
@@ -33,23 +34,33 @@
 
 <script>
 import {mapActions} from "vuex"
+import { loginFromAPI } from "@/services/auth.service";
 
 export default {
   name: "LoginForm",
   data() {
     return {
       form: {
-        login: '',
+        email: '',
         password: '',
-      }
+      },
+      errorMessage: ""
     }
   },
   methods: {
-    ...mapActions(['login']),
+    ...mapActions(['fetchUser']),
     async handleLogin() {
-      const success = await this.login({username: this.form.login, password: this.form.password});
-      if (success) {
+      this.errorMessage = "";
+
+      const response = await loginFromAPI(this.form.email, this.form.password);
+
+      if (response && response.accessToken) {
+        localStorage.setItem("accessToken", response.accessToken);
+        localStorage.setItem("refreshToken", response.refreshToken);
+        await this.fetchUser();
         await this.$router.push('/account/profile');
+      } else {
+        this.errorMessage = "Échec de la connexion. Vérifiez vos identifiants.";
       }
     },
   }
