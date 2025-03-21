@@ -32,11 +32,12 @@
             </template>
             <!-- Afficher les éléments selon l'état de connexion -->
             <template v-if="isLoggedIn">
+
               <b-dropdown-item href="/Profile">Profil</b-dropdown-item>
               <b-dropdown-item @click="logout">Se déconnecter</b-dropdown-item>
             </template>
             <template v-else>
-              <b-dropdown-item href="/Login">Se connecter</b-dropdown-item>
+              <b-dropdown-item href="/account/login">Se connecter</b-dropdown-item>
               <b-dropdown-item href="/register">S'inscrire</b-dropdown-item>
             </template>
           </b-nav-item-dropdown>

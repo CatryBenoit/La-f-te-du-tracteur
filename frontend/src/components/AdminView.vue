@@ -47,6 +47,8 @@
 
     <div v-if="activeTab === 'presta'">
       <PrestataireAdmin />
+      <GestionPresta/>
+
     </div>
   </div>
 </template>
@@ -56,13 +58,15 @@ import { getAdminData } from "@/services/services";
 import MapAdmin from "@/components/MapAdmin.vue";
 import PrestataireAdmin from "@/components/AdminPrestataireInscription.vue";
 import AdminDefilerInscription from "@/components/AdminDefilerInscription.vue";
+import GestionPresta from "@/components/AdminPrestaGestion.vue"
 
 export default {
   name: "AdminView",
   components: {
     MapAdmin,
     PrestataireAdmin,
-    AdminDefilerInscription
+    AdminDefilerInscription,
+    GestionPresta
   },
   data() {
     return {
