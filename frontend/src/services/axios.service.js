@@ -77,8 +77,18 @@ async function getRequest(uri, name, config = {}) {
     // on retourne les données dans response, qu'il y ait eu une erreur ou pas.
     return response.data;
 }
+async function deleteRequest(uri, name, config = {}) {
+    let response = null;
+    try {
+        response = await axiosAgent.delete(uri, config);
+    } catch (err) {
+        response = handleError(name, err);
+    }
+    return response.data;
+}
 
 export {
     postRequest,
     getRequest,
+    deleteRequest
 }
