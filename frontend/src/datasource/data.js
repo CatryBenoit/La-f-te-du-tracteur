@@ -26,7 +26,30 @@ let users = [{
     "email": "user@3.com",
     "session": "",
     "user_type": "2",
-}]
+},{
+    "id": 4,
+    "login": "user4",
+    "name": "2",
+    "firstName": "jean",
+    "password": "$2a$10$WkJFz5ZbSBUSwt5hK0fGYeAPqdGKTp2V3Hse/nAYe493bBfgNyfNy",
+    "email": "user@2.com",
+    "session": "",
+    "user_type": "1",
+    "title": "Course de tracteur à pédales",
+    "description": "Des courses de tracteur de pédales pour vos enfants tout les ans depuis 20 ans !",
+},
+    {
+        "id": 5,
+        "login": "user5",
+        "name": "2",
+        "firstName": "patrik",
+        "password": "$2a$10$WkJFz5ZbSBUSwt5hK0fGYeAPqdGKTp2V3Hse/nAYe493bBfgNyfNy",
+        "email": "user@2.com",
+        "session": "",
+        "user_type": "1",
+        "title": "Course de tracteur à pédales",
+        "description": "Des courses de tracteur de pédales pour vos enfants tout les ans depuis 20 ans !",
+    }]
 let planning = [
     {
         "id": 1,

@@ -4,6 +4,7 @@ import VuexPersist from 'vuex-persist';
 
 import Services from "@/services/services"
 import activites from "@/store/activites";
+import language from "./language";
 import {getProductByTypeService, postProductFromAPI} from "@/services/product.service"
 import {fetchUserData} from "@/services/auth.service";
 
@@ -202,6 +203,7 @@ export default new Vuex.Store({
         },
     },
     modules:{
-        activites
+        activites,
+        language
     }
 });
