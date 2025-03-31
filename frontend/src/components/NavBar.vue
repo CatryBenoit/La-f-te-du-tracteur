@@ -34,7 +34,7 @@
             <template v-if="isLoggedIn">
 
               <b-dropdown-item href="/Profile">Profil</b-dropdown-item>
-              <b-dropdown-item @click="logout">Se déconnecter</b-dropdown-item>
+              <b-dropdown-item href="/Accueil" @click="logout">Se déconnecter</b-dropdown-item>
             </template>
             <template v-else>
               <b-dropdown-item href="/account/login">Se connecter</b-dropdown-item>

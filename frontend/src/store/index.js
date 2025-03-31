@@ -5,8 +5,8 @@ import VuexPersist from 'vuex-persist';
 import Services from "@/services/services"
 import activites from "@/store/activites";
 import language from "./language";
-import {getProductByTypeService, postProductFromAPI} from "@/services/product.service"
 import {fetchUserData, logout} from "@/services/auth.service";
+import {getProductByTypeService, postProduct, deleteProductById, getProductByProviderId} from "@/services/product.service"
 
 Vue.use(Vuex)
 
@@ -175,7 +175,7 @@ export default new Vuex.Store({
             let result = null
             formData.append("provider_id",getters.getUserType.id)
             try {
-                result = await postProductFromAPI(formData)
+                result = await postProduct(formData)
                 if (result.error === 0) {
                     commit(result.data)
                 }
@@ -204,6 +204,39 @@ export default new Vuex.Store({
                 console.log("Cas anormal dans getProductByType()")
             }
         },
+        async deleteProductById({commit}, id) {
+            let result = null
+            try {
+                result = await deleteProductById(id)
+                console.log("Réponse brute de l'API :", result.data);
+                if (result.error === 0) {
+                    commit("setProducts", result.data)
+                }
+                else {
+                    commit("setProducts", result.data)
+                    console.log(result.data)
+                }
+            }
+            catch(err) {
+                console.log("Cas anormal dans deleteProductById()")
+            }
+        },
+        async getProductByProviderId({commit},id){
+            let result = null
+            try {
+                result = await getProductByProviderId(id)
+                if (result.error === 0){
+                    commit("setProducts",result.data)
+                }
+                else {
+                    console.log('erreur : '+result.data)
+                }
+            }
+            catch (err){
+                console.log("Cas anormal dans getProductdyProviderId")
+            }
+        }
+
     },
     modules:{
         activites,

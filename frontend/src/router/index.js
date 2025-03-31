@@ -18,8 +18,6 @@ const routes = [{
 }, {
     path: '/FAQ', name: 'FAQ', component: FAQ
 }, {
-    path: '/Boutique', name: 'BoutiquePage', component: BoutiquePage
-}, {
     path: '/Accueil', name: 'Accueil', component: Accueil
 }, {
     path: '/Provider', name: 'Provider', component: () => import ('@/views/ProviderView.vue')
@@ -72,6 +70,8 @@ const routes = [{
 }, {
     path:'/goodies',
     component: AddGoodies
+}, {
+    path: '/Boutique', name: 'BoutiquePage', component: BoutiquePage,
 }
 ]
 

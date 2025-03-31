@@ -1,7 +1,9 @@
 <template>
   <div class="container">
 
-    <div class="grid-container">
+    <list-produit v-if="getUserType.id===1"></list-produit>
+
+    <div class="grid-container" v-else>
       <div v-for="(goodie, index) in products" :key="index" class="goodie-card">
         <img :src="goodie.image_path" alt="Image du goodie" class="goodie-image" />
         <div class="goodie-info">
@@ -25,9 +27,10 @@
 <script>
 import ProductDetails from './Goodies.vue';
 import { mapActions, mapState,mapGetters } from 'vuex';
+import ListProduit from "@/components/ListProduit.vue";
 
 export default {
-  components: { ProductDetails },
+  components: {ListProduit, ProductDetails },
   computed: {
     ...mapState({
       isLoggedIn: state => state.user,
@@ -48,7 +51,7 @@ export default {
   },
   methods: {
     ...mapActions("activites", ["addGoodieToCart"]),
-    ...mapActions(["getProductByType"]),
+    ...mapActions(["getProductByType","deleteProductById","getProductByProviderId"]),
 
     acheter(goodie) {
       if (this.isLoggedIn) {
@@ -67,7 +70,14 @@ export default {
     },
   },
   mounted() {
-    this.getProductByType(1);
+    console.log("useridtype "+this.getUserType.id)
+    if (this.getUserType.id !== 1) {
+      this.getProductByType(1);
+      console.log("test")
+    } else {
+      this.getProductByProviderId(1)
+    }
+    console.log("produit : "+this.products)
   }
 };
 </script>

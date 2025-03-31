@@ -26,7 +26,8 @@ db.sequelize.sync({alter: true})
 const mapDataRouter = require("./routes/mapData.route")
 const userRouter = require("./routes/user.router");
 const eventRouter = require("./routes/eventRouter");
-//const productRouter=require("./routes/productRouter")
+const productRouter = require("./routes/product.router")
+
 
 const logMiddleware = require("./middlewares/log.middleware");
 app.use(logMiddleware);
@@ -40,8 +41,8 @@ const PORT = process.env.PORT || 3000;
 app.use(express.json());
 //app.use(logMiddleware);
 app.use(cors({
-    origin: 'http://localhost:8080',  // Permet les requêtes uniquement depuis ce domaine
-    methods: ['GET', 'POST', 'PUT', 'DELETE'],  // Méthodes autorisées
+    origin: '*', // Autoriser toutes les origines (à adapter en production)
+    methods: ['GET', 'POST', 'PUT', 'DELETE'], // Autoriser les méthodes nécessaires
     credentials: true,  // Active l'envoi de cookies
     allowedHeaders: ['x-xsrf-token, Origin, Content-Type, Accept, Authorization'],  // En-têtes autorisés
 }));
@@ -62,8 +63,8 @@ app.use('/api/map/setActivity', mapDataRouter);
 
 //route pour les produits
 app.use('/uploads', express.static('uploads'));
-//app.use('/api/products', productRouter);
-//app.use('/api/products/type', productRouter);
+app.use('/api/products', productRouter);
+app.use('/api/products/type', productRouter);
 
 app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);

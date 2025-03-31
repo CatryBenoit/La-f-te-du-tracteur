@@ -1,4 +1,4 @@
-import {postRequest,getRequest} from "@/services/axios.service"
+import {postRequest,getRequest,deleteRequest} from "@/services/axios.service"
 
 async function postProductFromAPI(formData){
 
@@ -15,8 +15,31 @@ async function getProductByTypeService(id) {
     console.log('ans :'+answer)
     return answer
 }
+async function postProduct(id) {
+    let answer = await postProductFromAPI(id)
+    return answer
+}
+async function deleteProductById(id) {
+    let answer = await deleteProductFromAPI(id)
+    return answer
+}
+async function getProductByProviderId(id){
+    let answer = await getProductByProviderIdFromAPI(id)
+    console.log("ans "+answer.data)
+    return answer
+}
+async function deleteProductFromAPI(id){
+    console.log('/products/'+id)
+    return deleteRequest('/products/'+id, 'DELETEPRODUCTBYID')
+}
+async function getProductByProviderIdFromAPI(id){
+    console.log('/products/provider/'+id)
+    return getRequest('/products/provider/'+id,'GETPRODUCTBYPROVIDERID')
+}
 
 export {
-    postProductFromAPI,
+    postProduct,
     getProductByTypeService,
+    deleteProductById,
+    getProductByProviderId
 }
