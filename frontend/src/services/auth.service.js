@@ -36,4 +36,14 @@ async function fetchUserData() {
     }
 }
 
-export {loginFromAPI, fetchUserData};
+async function logout() {
+    try {
+        let refreshToken = localStorage.getItem("refreshToken");
+        const response = await postRequest("auth/logout", {refreshToken}, {headers: {"Content-Type": "application/json"}});
+        console.log(response);
+    } catch (error) {
+        console.error("Error logging out", error);
+    }
+}
+
+export {loginFromAPI, fetchUserData, logout};

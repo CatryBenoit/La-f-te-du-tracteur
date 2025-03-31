@@ -40,16 +40,16 @@
       <table class="table table-bordered">
         <tbody>
         <tr>
-          <th scope="row">Nom</th>
-          <td>{{ user.login }}</td>
+          <th scope="row">Prénom</th>
+          <td>{{ user.firstName }}</td>
         </tr>
         <tr>
-          <th scope="row">Name</th>
-          <td>{{ user.name }}</td>
+          <th scope="row">Nom</th>
+          <td>{{ user.lastName }}</td>
         </tr>
         <tr>
           <th scope="row">E-mail</th>
-          <td>{{ user.email || user.mail }}</td>
+          <td>{{ user.emailId }}</td>
         </tr>
         </tbody>
       </table>

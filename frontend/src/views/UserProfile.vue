@@ -1,6 +1,10 @@
 <template>
   <div>
-    <p>Vous êtes connectés en tant que {{ user.user_type }}</p>
+    <p v-if="user.userTypeId === 1">Vous êtes connectés en tant que visiteur</p>
+    <p v-else-if="user.userTypeId === 2">Vous êtes connectés en tant que prestataire</p>
+    <p v-else-if="user.userTypeId === 3">Vous êtes connectés en tant qu'administrateur</p>
+    <p v-else>erreur</p>
+
     <div v-if="user?.userTypeId === 1">
       <ProfileSideBar/>
     </div>

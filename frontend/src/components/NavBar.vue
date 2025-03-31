@@ -58,7 +58,12 @@ export default {
     })
   },
   methods: {
-    ...mapActions(['login', 'logout'])
+    ...mapActions(['login', 'logout']),
+    logout() {
+      this.$store.user = null;
+      this.$store.dispatch('logout');
+      this.$router.push('/Accueil');
+    }
   }
 }
 </script>

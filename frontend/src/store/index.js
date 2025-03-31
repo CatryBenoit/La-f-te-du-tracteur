@@ -6,7 +6,7 @@ import Services from "@/services/services"
 import activites from "@/store/activites";
 import language from "./language";
 import {getProductByTypeService, postProductFromAPI} from "@/services/product.service"
-import {fetchUserData} from "@/services/auth.service";
+import {fetchUserData, logout} from "@/services/auth.service";
 
 Vue.use(Vuex)
 
@@ -90,6 +90,9 @@ export default new Vuex.Store({
             console.log('logout');
             commit('updateUser', null);
             commit('updatUeserType', null);
+            let response = await logout();
+
+            console.log(response);
         },
         async getPlanning({commit}, id) {
             let response = await Services.getPlanning(id);
