@@ -70,14 +70,11 @@ export default {
     },
   },
   mounted() {
-    console.log("useridtype "+this.getUserType.id)
     if (this.getUserType.id !== 1) {
       this.getProductByType(1);
-      console.log("test")
     } else {
       this.getProductByProviderId(1)
     }
-    console.log("produit : "+this.products)
   }
 };
 </script>

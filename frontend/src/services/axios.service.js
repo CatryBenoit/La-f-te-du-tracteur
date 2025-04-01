@@ -72,6 +72,7 @@ async function postRequest(uri, data, name, config = {}) {
 
 async function getRequest(uri, name, config = {}) {
     let response = null
+    console.log(config.baseURL+uri)
     try {
         response = await axiosAgent.get(uri, config)
     } catch (err) {
