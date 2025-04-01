@@ -101,3 +101,53 @@ exports.getProductsByProviderId = async (req, res) => {
     }
 };
 
+exports.updateProduct = async (req, res) => {
+    const productId = req.params.id; // ID du produit à modifier
+    let image_path = undefined; // Undefined par défaut (pas de modification si absent)
+
+    // 1. Gestion de l'image (si une nouvelle image est envoyée)
+    if (req.file) {
+        try {
+            const result = await new Promise((resolve, reject) => {
+                cloudinary.uploader.upload_stream(
+                    { folder: "products" },
+                    (error, result) => {
+                        if (error) reject(error);
+                        else resolve(result);
+                    }
+                ).end(req.file.buffer);
+            });
+            image_path = result.secure_url;
+            console.log("New image path:", image_path);
+        } catch (uploadError) {
+            return res.status(500).json({ error: "Failed to upload image" });
+        }
+    }
+
+    // 2. Récupération des données du corps de la requête
+    const { name, description, price, stock, type, provider_id } = req.body;
+    const updateData = {
+        name,
+        description,
+        price,
+        stock,
+        type,
+        provider_id,
+        ...(image_path && { image_path }) // Ajoute image_path seulement si défini
+    };
+
+    // 3. Validation minimale (optionnelle, adaptez selon vos besoins)
+    if (!productId) {
+        return res.status(400).json({ error: "Product ID is required" });
+    }
+
+    // 4. Appel du service
+    try {
+        const updatedProduct = await productService.updateProduct(productId, updateData);
+        res.status(200).json(updatedProduct);
+    } catch (error) {
+        console.error("Update error:", error);
+        res.status(500).json({ error: error.message || "Failed to update product" });
+    }
+};
+

@@ -1,13 +1,12 @@
 import Vue from 'vue'
 import VueRouter from 'vue-router'
 import FAQ from "@/views/FAQ.vue";
-import BoutiquePage from "@/views/BoutiquePage.vue";
+import BoutiquePage from "@/views/Boutique/BoutiquePage.vue";
 import Accueil from "@/views/Accueil.vue";
 import LoginView from "@/views/AuthView.vue";
 import AccountHome from "@/views/AccountHome.vue";
 import UserProfile from "@/views/UserProfile.vue";
 import inscriptionPresta from "@/views/inscriptionPrestataire.vue"
-import AddGoodies from "@/views/GoodiesForm.vue";
 
 Vue.use(VueRouter)
 
@@ -64,12 +63,12 @@ const routes = [{
     path: '/provider/:id',
     name: 'PublicProviderView',
     component: () => import('@/views/PublicProviderView.vue'),
-},{path: '/InscriptionPrestataire',
-    name: 'InscriptionPrestataire',
-    component : inscriptionPresta
+},{
+    path: '/InscriptionPrestataire', name: 'InscriptionPrestataire', component : inscriptionPresta
 }, {
-    path:'/goodies',
-    component: AddGoodies
+    path: '/goodie/edit/:id', name: 'EditGoodie', component:()=>import('@/views/Boutique/GoodiesForm.vue')
+}, {
+    path: '/goodie/add', name: 'AddGoodie', component:()=>import('@/views/Boutique/GoodiesForm.vue')
 }, {
     path: '/Boutique', name: 'BoutiquePage', component: BoutiquePage,
 }, {

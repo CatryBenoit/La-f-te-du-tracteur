@@ -46,18 +46,20 @@
 </template>
 
 <script>
-import {mapActions, mapState} from 'vuex';
+import {mapActions, mapMutations, mapState} from 'vuex';
+import router from "@/router";
 
 export default {
   computed: {
-    ...mapState(['user']),
-    ...mapState(['products']),
-
+    ...mapState(['user',"products"])
   },
   methods: {
+    ...mapMutations(['setCurrentProduct']),
     ...mapActions(["getProductByProviderId", "deleteProductById"]),
     editProduct(product){
-      console.log("edit "+product)
+      console.log(product)
+      this.setCurrentProduct(product)
+      router.push(`/goodie/edit/${product.id}`)
     },
     deleteProduct(product) {
       this.deleteProductById(product.id);

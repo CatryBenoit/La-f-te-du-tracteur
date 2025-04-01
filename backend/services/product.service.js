@@ -79,3 +79,33 @@ exports.getProductsByProviderId = async (providerId) => {
         throw new Error('Erreur lors de la récupération des produits');
     }
 }
+
+exports.updateProduct = async (productId, productData) => {
+    const { name, description, price, stock, type, provider_id, image_path } = productData;
+
+    try {
+        // 1. Vérifier si le produit existe
+        const product = await Product.findByPk(productId);
+        if (!product) {
+            throw new Error('Product not found');
+        }
+
+        // 2. Mettre à jour les champs
+        const updatedFields = {};
+        if (name !== undefined) updatedFields.name = name;
+        if (description !== undefined) updatedFields.description = description;
+        if (price !== undefined) updatedFields.price = price;
+        if (stock !== undefined) updatedFields.stock = stock;
+        if (type !== undefined) updatedFields.type = type;
+        if (provider_id !== undefined) updatedFields.provider_id = provider_id;
+        if (image_path !== undefined) updatedFields.image_path = image_path;
+
+        // 3. Appliquer la mise à jour
+        await product.update(updatedFields);
+
+        return product;
+    } catch (err) {
+        console.error('Error updating product:', err);
+        throw new Error(err.message || 'Failed to update product');
+    }
+};

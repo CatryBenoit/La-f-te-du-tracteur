@@ -59,8 +59,8 @@ app.use('/api/map/setActivity', mapDataRouter);
 
 // Produits
 app.use('/uploads', express.static('uploads'));
-app.use('/api/products', productRouter);
-app.use('/api/products/type', productRouter);
+app.use('/products', productRouter);
+app.use('/products/type', productRouter);
 
 // Newsletter
 app.use('/api/newsletter', newsletterRouter);
