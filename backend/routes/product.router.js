@@ -53,7 +53,7 @@ router.post("/", upload.single("image"), productController.addProduct);
 
 /**
  * @swagger
- * /api/products:
+ * /products:
  *   post:
  *     summary: Create a new product
  *     description: Add a new product to the system
@@ -81,7 +81,7 @@ router.post("/", upload.single("image"), productController.addProduct);
 router.post('/', upload.single('image'), productController.addProduct);
 /**
  * @swagger
- * /api/products/type/{type}:
+ * /products/type/{type}:
  *   get:
  *     summary: Get all products by type
  *     description: Retrieve all products of a specific type
@@ -115,7 +115,7 @@ router.get('/type/:type', productController.getProductsByType);
 
 /**
  * @swagger
- * /api/products/{id}:
+ * /products/{id}:
  *   delete:
  *     summary: Supprime un produit par son ID
  *     description: Supprime un produit spécifique de la base de données.
@@ -166,7 +166,7 @@ router.delete('/:id', productController.deleteProduct);
 
 /**
  * @swagger
- * /api/products/provider/{id}:
+ * /products/provider/{id}:
  *   get:
  *     summary: Get all products by provider Id
  *     description: Retrieve all products of a specific provider

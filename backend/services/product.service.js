@@ -16,6 +16,7 @@ exports.addProduct = async (productData) => {
             provider_id: provider_id,
             image_path: image_path
         });
+        console.log(newProduct)
         return newProduct;
     } catch (err) {
         console.error('Error adding product:', err);
