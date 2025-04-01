@@ -4,35 +4,24 @@
       <h1>Inscription</h1>
       <form @submit.prevent="handleRegister">
         <div class="form-group">
-          <label for="name">Nom :</label>
+          <label for="lastName">Nom :</label>
           <input
-              id="name"
+              id="lastName"
               type="text"
-              v-model="form.name"
+              v-model="form.lastName"
               class="form-control"
               placeholder="Entrez votre nom"
               required
           />
         </div>
         <div class="form-group">
-          <label for="login">Login :</label>
+          <label for="firstName">Prénom :</label>
           <input
-              id="login"
+              id="firstName"
               type="text"
-              v-model="form.login"
+              v-model="form.firstName"
               class="form-control"
               placeholder="Entrez votre login"
-              required
-          />
-        </div>
-        <div class="form-group">
-          <label for="password">Mot de passe :</label>
-          <input
-              id="password"
-              type="password"
-              v-model="form.password"
-              class="form-control"
-              placeholder="Entrez votre mot de passe"
               required
           />
         </div>
@@ -47,13 +36,24 @@
               required
           />
         </div>
+        <div class="form-group">
+          <label for="password">Mot de passe :</label>
+          <input
+              id="password"
+              type="password"
+              v-model="form.password"
+              class="form-control"
+              placeholder="Entrez votre mot de passe"
+              required
+          />
+        </div>
         <button type="submit" class="btn btn-primary">Se connecter</button>
       </form>
     </div>
   </div>
 </template>
 <script>
-import {register} from "@/services/services";
+import {signUpFromAPI} from "@/services/auth.service";
 
 export default {
   name: 'RegisterForm',
@@ -66,18 +66,19 @@ export default {
   data() {
     return {
       form: {
-        name:'',
-        login: '',
-        email: '',
+        lastName: "",
+        firstName: "",
         password: '',
+        email: '',
       }
     }
   },
   methods: {
     async handleRegister() {
       console.log('register');
-      await register(this.form);
-      this.onRegisterSuccess('login');
+      console.log(this.form);
+      await signUpFromAPI(this.form)
+      //this.onRegisterSuccess('login');
     },
   },
 }

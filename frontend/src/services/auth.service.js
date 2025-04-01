@@ -25,9 +25,39 @@ async function loginFromAPI(email, password) {
     }
 }
 
-async function fetchUserData() {
+async function signUpFromAPI(data) {
     try {
-        const response = await getRequest("/user", "FetchUserData", {headers: {"Content-Type": "application/json"}});
+        console.log("service", data);
+        let response = await postRequest("auth/signup", {
+            email: data.email,
+            password: data.password,
+            firstname: data.firstName,
+            lastname: data.lastName,
+            userTypeId: 1
+        }, 'SignUp', {headers: {"Content-Type": "application/json"}, mode: 'cors'});
+
+        if (response.error) {
+            console.error(response.data);
+            return false;
+        }
+
+        return true;
+    } catch (err) {
+        console.error(err)
+        return null;
+    }
+
+}
+
+async function fetchUserData() {
+    const token = localStorage.getItem("accessToken");
+    if (!token) throw new Error("Aucun token disponible");
+
+    try {
+        const response = await getRequest("/user", "FetchUserData", {headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+            }});
         console.log(response);
         return response;
     } catch (err) {
@@ -43,7 +73,12 @@ async function logout() {
         console.log(response);
     } catch (error) {
         console.error("Error logging out", error);
+    } finally {
+        // Nettoyage des tokens et redirection
+        localStorage.removeItem("accessToken");
+        localStorage.removeItem("refreshToken");
+        window.location.reload();
     }
 }
 
-export {loginFromAPI, fetchUserData, logout};
+export {loginFromAPI, signUpFromAPI, fetchUserData, logout};

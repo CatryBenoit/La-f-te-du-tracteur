@@ -35,6 +35,7 @@
 <script>
 import {mapActions} from "vuex"
 import { loginFromAPI } from "@/services/auth.service";
+import axios from "axios";
 
 export default {
   name: "LoginForm",
@@ -51,12 +52,16 @@ export default {
     ...mapActions(['fetchUser']),
     async handleLogin() {
       this.errorMessage = "";
-
+      console.log("form", this.form)
       const response = await loginFromAPI(this.form.email, this.form.password);
 
       if (response && response.accessToken) {
         localStorage.setItem("accessToken", response.accessToken);
         localStorage.setItem("refreshToken", response.refreshToken);
+
+        axios.defaults.headers.common["Authorization"] = `Bearer ${response.accessToken}`;
+
+
         await this.fetchUser();
         await this.$router.push('/account/profile');
       } else {

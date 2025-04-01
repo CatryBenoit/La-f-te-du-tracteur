@@ -30,3 +30,41 @@ db.sequelize = sequelize;
 db.Sequelize = Sequelize;
 
 module.exports = db;
+
+const {User, UserType} = require('../models');
+
+async function insertInitialData() {
+    try {
+        await UserType.findOrCreate({where: {id: 1, type: 'public'}});
+        await UserType.findOrCreate({where: {id: 2, type: 'provider'}});
+        await UserType.findOrCreate({where: {id: 3, type: 'organizer'}});
+
+        await User.findOrCreate({
+            where: {emailId: 'public@public.com'}, defaults: {
+                firstName: 'public', lastName: 'public', emailId: 'public@public.com', password: 'public', userTypeId: 1
+            }
+        });
+
+        await User.findOrCreate({
+            where: {emailId: 'provider@provider.com'}, defaults: {
+                firstName: 'provider',
+                lastName: 'provider',
+                emailId: 'provider@provider.com',
+                password: 'provider',
+                userTypeId: 2
+            }
+        });
+
+        await User.findOrCreate({
+            where: {emailId: 'organizer@organizer.com'}, defaults: {
+                firstName: 'organizer', lastName: 'organizer', emailId: 'organizer@organizer.com', password: 'organizer', userTypeId: 3
+            }
+        });
+
+        console.log('Initial users and user types have been inserted or already exist!');
+    } catch (error) {
+        console.error('Error inserting initial data:', error);
+    }
+}
+
+insertInitialData();
