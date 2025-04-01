@@ -64,7 +64,7 @@ export default {
     deleteProduct(product) {
       this.deleteProductById(product.id);
       alert(`Vous avez supprimé "${product.name}" de la boutique.`);
-      this.getProductByProviderId(product.id)
+      this.getProductByProviderId(this.user.id)
     }
   },
   mounted() {
