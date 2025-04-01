@@ -1,10 +1,24 @@
 <template>
-  <div class="admin-newsletter">
-    <h2>Envoyer une newsletter</h2>
-    <input v-model="subject" placeholder="Objet de la newsletter" class="input" />
-    <textarea v-model="htmlContent" placeholder="Contenu HTML de la newsletter" class="textarea"></textarea>
-    <button @click="send" class="button">Envoyer</button>
-    <p v-if="successMessage" class="message">{{ successMessage }}</p>
+  <div class="admin-newsletter container">
+    <div class="card">
+      <h2 class="text-center">✉️ Envoyer une newsletter</h2>
+
+      <div class="form-group">
+        <label>Objet de la newsletter</label>
+        <input v-model="subject" placeholder="Objet de la newsletter" class="form-control" />
+      </div>
+
+      <div class="form-group">
+        <label>Contenu HTML</label>
+        <textarea v-model="htmlContent" placeholder="Contenu HTML de la newsletter" class="form-control textarea"></textarea>
+      </div>
+
+      <div class="text-center mt-3">
+        <button @click="send" class="btn btn-success">Envoyer</button>
+      </div>
+
+      <p v-if="successMessage" class="alert alert-info mt-3 text-center">{{ successMessage }}</p>
+    </div>
   </div>
 </template>
 
@@ -30,44 +44,65 @@ export default {
         console.log("Résultat :", res);
 
         if (!res.error) {
-          this.successMessage = "Newsletter envoyée à tous les abonnés.";
+          this.successMessage = "✅ Newsletter envoyée à tous les abonnés.";
           this.subject = "";
           this.htmlContent = "";
         } else {
-          this.successMessage = "Erreur : " + (res.data?.message || "Échec inconnu.");
+          this.successMessage = "❌ Erreur : " + (res.data?.message || "Échec inconnu.");
         }
       } catch (err) {
         console.error(err);
-        this.successMessage = "Erreur inattendue lors de l’envoi.";
+        this.successMessage = "❌ Erreur inattendue lors de l’envoi.";
       }
     }
-
   },
 };
 </script>
 
 <style scoped>
-.input {
-  width: 100%;
-  margin-bottom: 1rem;
-  padding: 0.5rem;
+.container {
+  max-width: 700px;
+  margin: 3rem auto;
 }
+
+.card {
+  background: #fdfdfd;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+h2 {
+  margin-bottom: 2rem;
+  font-size: 1.8rem;
+  color: #28a745;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-control {
+  width: 100%;
+  padding: 0.75rem;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
 .textarea {
-  width: 100%;
-  height: 150px;
-  margin-bottom: 1rem;
-  padding: 0.5rem;
+  min-height: 150px;
+  resize: vertical;
 }
-.button {
-  background-color: #4CAF50;
-  color: white;
-  padding: 0.6rem 1.2rem;
-  border: none;
-  cursor: pointer;
+
+.btn {
+  padding: 0.6rem 1.5rem;
+  font-size: 1rem;
+  border-radius: 6px;
 }
-.message {
-  margin-top: 1rem;
-  font-weight: bold;
-  color: #333;
+
+.alert {
+  font-weight: 500;
 }
 </style>

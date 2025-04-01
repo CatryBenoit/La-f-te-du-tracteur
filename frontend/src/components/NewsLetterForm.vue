@@ -1,19 +1,26 @@
 <template>
-  <div>
-    <input v-model="email" placeholder="Entrez votre email" class="form-control" />
-    <button @click="subscribe" class="btn btn-primary mt-2">S'abonner</button>
-    <p v-if="message" class="mt-2">{{ message }}</p>
+  <div class="newsletter-form">
+    <div class="form-layout">
+      <input
+          v-model="email"
+          type="email"
+          placeholder="Entrez votre email"
+          class="form-control"
+      />
+      <button @click="subscribe" class="btn btn-success">S'abonner</button>
+    </div>
+    <p v-if="message" class="mt-3 text-info fw-semibold">{{ message }}</p>
   </div>
 </template>
 
 <script>
-import { postRequest } from '@/services/axios.service';
+import { postRequest } from "@/services/axios.service";
 
 export default {
   data() {
     return {
       email: "",
-      message: ""
+      message: "",
     };
   },
   methods: {
@@ -26,12 +33,31 @@ export default {
       const res = await postRequest("api/newsletter/subscribe", { email: this.email }, "Newsletter Subscription");
 
       if (!res.error) {
-        this.message = "Abonnement réussi ! Vérifiez votre boîte mail.";
+        this.message = "✅ Abonnement réussi ! Vérifiez votre boîte mail.";
         this.email = "";
       } else {
-        this.message = "Erreur : " + (res.data?.message || "Impossible de s'abonner.");
+        this.message = "❌ Erreur : " + (res.data?.message || "Impossible de s'abonner.");
       }
-    }
+    },
+  },
+};
+</script>
+
+<style scoped>
+.newsletter-form {
+  width: 100%;
+}
+
+.form-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+@media (min-width: 576px) {
+  .form-layout {
+    flex-direction: row;
+    justify-content: center;
   }
 }
-</script>
+</style>
