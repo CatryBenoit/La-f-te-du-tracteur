@@ -6,16 +6,17 @@ const swaggerSpecs = require("./config/swagger.js");
 const cors = require('cors');
 const cookieParser = require('cookie-parser');
 const i18nMiddleware = require('./middlewares/i18n.middleware');
+
 const app = express();
-app.use(cookieParser()); // Nécessaire pour lire les cookies
-app.use(i18nMiddleware); // Middleware de traduction
-require('./config/passport')(passport); // Charge la config de Passport
+const db = require("./models");
+
+app.use(cookieParser());
+app.use(i18nMiddleware);
+require('./config/passport')(passport);
 app.use(passport.initialize());
 
-
-
-const db = require("./models");
-db.sequelize.sync({alter: true})
+// Connexion à la base de données
+db.sequelize.sync({ alter: true })
     .then(() => {
         console.log("Database synchronized.");
     })
@@ -23,54 +24,49 @@ db.sequelize.sync({alter: true})
         console.log("Database sync error:", err);
     });
 
-const mapDataRouter = require("./routes/mapData.route")
-const userRouter = require("./routes/user.router");
-const eventRouter = require("./routes/eventRouter");
-const productRouter = require("./routes/product.router")
-
-
+// Middleware de log
 const logMiddleware = require("./middlewares/log.middleware");
 app.use(logMiddleware);
 
-const PORT = process.env.PORT || 3000;
+// CORS - autoriser l'accès depuis le front en localhost:8080
+app.use(cors({
+    origin: 'http://localhost:8080',
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'DELETE'],
+    allowedHeaders: ['Origin', 'Content-Type', 'Accept', 'Authorization'],
+}));
 
-const corsOptions ={
-    origin:['http://localhost:3000', 'http://localhost:8080'],
-    credentials:true,            //access-control-allow-credentials:true
-    //optionSuccessStatus:200
-}
-app.use(cors(corsOptions));
-
-
-// Middlewares
+// Body parser
 app.use(express.json());
-//app.use(logMiddleware);
-/*app.use(cors({
-    origin: 'http://localhost:8080', // Autoriser toutes les origines (à adapter en production)
-    methods: ['GET', 'POST', 'PUT', 'DELETE'], // Autoriser les méthodes nécessaires
-    credentials: true,  // Active l'envoi de cookies
-    allowedHeaders: '*',  // En-têtes autorisés
-}));*/
-
-// Routes d'authentification
-const authRoutes = require('./routes/auth.router');
-app.use('/auth', authRoutes);
 
 // Routes
+const mapDataRouter = require("./routes/mapData.route");
+const userRouter = require("./routes/user.router");
+const eventRouter = require("./routes/eventRouter");
+const productRouter = require("./routes/product.router");
+const newsletterRouter = require("./routes/newsletter.router");
+const authRoutes = require('./routes/auth.router');
+
+app.use('/auth', authRoutes);
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpecs));
 app.use('/user', userRouter);
 app.use('/api/events', eventRouter);
 
-//route pour map
+// Routes pour la carte interactive
 app.use('/api/map/getdata', mapDataRouter);
 app.use('/api/map/getdata/admin', mapDataRouter);
 app.use('/api/map/setActivity', mapDataRouter);
 
-//route pour les produits
+// Produits
 app.use('/uploads', express.static('uploads'));
-app.use('/products', productRouter);
-app.use('/products/type', productRouter);
+app.use('/api/products', productRouter);
+app.use('/api/products/type', productRouter);
 
+// Newsletter
+app.use('/api/newsletter', newsletterRouter);
+
+// Lancement du serveur
+const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);
 });
