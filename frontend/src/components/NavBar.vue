@@ -38,7 +38,6 @@
             </template>
             <template v-else>
               <b-dropdown-item href="/account/login">Se connecter</b-dropdown-item>
-              <b-dropdown-item href="/register">S'inscrire</b-dropdown-item>
             </template>
           </b-nav-item-dropdown>
         </b-navbar-nav>
@@ -61,6 +60,7 @@ export default {
     ...mapActions(['login', 'logout']),
     logout() {
       this.$store.user = null;
+      this.$store.userType = null;
       this.$store.dispatch('logout');
       this.$router.push('/Accueil');
     }

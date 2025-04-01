@@ -13,7 +13,7 @@ module.exports = function (passport) {
         try {
             const existingUser = await User.findOne({where: {emailId: email}});
             if (existingUser) {
-                return done(null, false, {message: req.t("auth.signup.errors.email_already_exists")});
+                return done(null, false, {message: "auth.signup.errors.email_already_exists"});
             }
 
             const newUser = await User.create({
