@@ -4,7 +4,7 @@ async function loginFromAPI(email, password) {
     try {
         let response = await postRequest("auth/signin", {
             email, password
-        }, 'Login', {headers: {"Content-Type": "application/json"}});
+        }, 'Login', {headers: {"Content-Type": "application/json"}, mode: 'cors'});
 
         if (response.error) {
             console.error(response.data);
