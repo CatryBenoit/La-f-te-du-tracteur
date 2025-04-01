@@ -72,6 +72,11 @@ const routes = [{
     component: AddGoodies
 }, {
     path: '/Boutique', name: 'BoutiquePage', component: BoutiquePage,
+}, {
+    path: "/admin/newsletter",
+    name: "AdminNewsletter",
+    component: () => import("@/components/AdminNewsletter.vue"), // bien dans components/
+    meta: { requiresAuth: true, adminOnly: true },
 }
 ]
 

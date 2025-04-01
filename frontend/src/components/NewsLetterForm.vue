@@ -1,61 +1,37 @@
 <template>
-  <div class="newsletter-form">
-    <h3>Abonnez-vous à notre newsletter</h3>
-    <form @submit.prevent="submit">
-      <div class="form-group">
-        <input
-            v-model="email"
-            type="email"
-            class="form-control"
-            placeholder="Entrez votre e-mail"
-            required
-        />
-      </div>
-      <button type="submit" class="btn btn-primary">S'abonner</button>
-    </form>
-    <p v-if="message" :class="{'text-success': success, 'text-danger': !success}">
-      {{ message }}
-    </p>
+  <div>
+    <input v-model="email" placeholder="Entrez votre email" class="form-control" />
+    <button @click="subscribe" class="btn btn-primary mt-2">S'abonner</button>
+    <p v-if="message" class="mt-2">{{ message }}</p>
   </div>
 </template>
 
 <script>
+import { postRequest } from '@/services/axios.service';
+
 export default {
   data() {
     return {
-      email: "exemple@gmail.com",
-      message: "",
-      success: false,
+      email: "",
+      message: ""
     };
   },
   methods: {
-    submit() {
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(this.email)) {
-        this.message = "Adresse e-mail invalide. Veuillez réessayer.";
-        this.success = false;
-      } else {
-        this.message = "Merci pour votre inscription !";
-        this.success = true;
-        this.$emit("subscribe-newsletter", this.email);
-        this.email = "exemple@gmail.com";
+    async subscribe() {
+      if (!this.email) {
+        this.message = "Veuillez entrer une adresse email.";
+        return;
       }
-    },
-  },
-};
+
+      const res = await postRequest("api/newsletter/subscribe", { email: this.email }, "Newsletter Subscription");
+
+      if (!res.error) {
+        this.message = "Abonnement réussi ! Vérifiez votre boîte mail.";
+        this.email = "";
+      } else {
+        this.message = "Erreur : " + (res.data?.message || "Impossible de s'abonner.");
+      }
+    }
+  }
+}
 </script>
-
-<style scoped>
-.newsletter-form {
-  margin: 20px auto;
-  text-align: center;
-}
-
-.text-success {
-  color: green;
-}
-
-.text-danger {
-  color: red;
-}
-</style>

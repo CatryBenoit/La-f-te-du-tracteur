@@ -16,7 +16,7 @@ fs.readdirSync(__dirname)
         return (file.indexOf('.') !== 0) && (file !== "index.js");
     })
     .forEach(function (file) {
-        let model = require(path.join(__dirname, file))(sequelize);
+        let model = require(path.join(__dirname, file))(sequelize, Sequelize);
         db[model.name] = model;
     });
 
