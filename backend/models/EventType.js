@@ -2,7 +2,7 @@ const { DataTypes } = require("sequelize");
 
 module.exports = (sequelize) => {
     return sequelize.define(
-        "ActivityType",
+        "EventType",
         {
             id: {
                 type: DataTypes.INTEGER,
@@ -13,9 +13,13 @@ module.exports = (sequelize) => {
                 type: DataTypes.STRING(255),
                 allowNull: true,
             },
+            label: {
+                type: DataTypes.STRING(255),
+                allowNull: false,
+            }
         },
         {
-            tableName: "activity_type",
+            tableName: "event_types",
             timestamps: false,
         }
     );

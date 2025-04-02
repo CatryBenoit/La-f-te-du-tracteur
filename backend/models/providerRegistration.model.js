@@ -15,7 +15,7 @@ module.exports = function (sequelize) {
             type: DataTypes.INTEGER,
             allowNull: false,
             references: {
-                model: 'Users',
+                model: 'users',
                 key: 'id'
             }
         }

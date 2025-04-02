@@ -16,7 +16,7 @@ require('./config/passport')(passport);
 app.use(passport.initialize());
 
 // Connexion à la base de données
-db.sequelize.sync({ alter: true })
+db.sequelize.sync({ force: true  })
     .then(() => {
         console.log("Database synchronized.");
     })

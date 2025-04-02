@@ -12,7 +12,7 @@ module.exports = function (sequelize) {
             type: DataTypes.INTEGER,
             allowNull: false,
             references: {
-                model: 'Order',
+                model: 'orders',
                 key: 'id'
             },
             onDelete: 'CASCADE'
@@ -21,7 +21,7 @@ module.exports = function (sequelize) {
             type: DataTypes.INTEGER,
             allowNull: false,
             references: {
-                model: 'Product',
+                model: 'products',
                 key: 'id'
             },
             onDelete: 'CASCADE'

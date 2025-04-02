@@ -1,4 +1,4 @@
-const {DataTypes} = require('sequelize');
+const { DataTypes } = require('sequelize');
 
 module.exports = function (sequelize) {
     const Event = sequelize.define('Event', {
@@ -12,26 +12,49 @@ module.exports = function (sequelize) {
             type: DataTypes.INTEGER,
             allowNull: false,
             references: {
-                model: 'Users',
+                model: 'users',
                 key: 'id'
             },
-            onDelete: 'CASCADE'
+        },
+        event_type_id: {
+            type: DataTypes.INTEGER,
+            allowNull: false,
+            references: {
+                model: 'event_types',
+                key: 'id'
+            },
+        },
+        imageurl: {
+            type: DataTypes.STRING(255),
+            allowNull: true
+        },
+        id_emplacement: {
+            type: DataTypes.INTEGER,
+            references: {
+                model: 'emplacement',
+                key: 'id'
+            },
+            allowNull: true
+        },
+        title: {
+            type: DataTypes.STRING(255),
+            allowNull: false
+        },
+        description: {
+            type: DataTypes.TEXT,
+            allowNull: false
         }
     }, {
-        tableName: 'event',
+        tableName: 'events',
         timestamps: false
     });
 
-    // Définir les relations
+    // Définition des relations
     Event.associate = (models) => {
-        Event.belongsTo(models.User, {
-            foreignKey: 'provider_id',
-            as: 'provider'
-        });
-        Event.hasMany(models.EventTranslation, {
-            foreignKey: 'event_id',
-            as: 'eventTranslations'
-        });
+        Event.belongsTo(models.User, { foreignKey: 'provider_id' });
+        Event.belongsTo(models.EventType, { foreignKey: 'event_type_id' });
+        Event.belongsTo(models.Emplacement, { foreignKey: 'id_emplacement', as: 'emplacement' });
+        Event.hasMany(models.EventDate, { foreignKey: 'event_id' });
     };
 
     return Event;

@@ -12,7 +12,7 @@ module.exports = function (sequelize) {
             type: DataTypes.INTEGER,
             allowNull: false,
             references: {
-                model: 'FaqCategory',
+                model: 'faq_category',
                 key: 'id'
             }
         }

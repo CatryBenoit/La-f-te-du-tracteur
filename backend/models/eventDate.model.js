@@ -1,41 +1,34 @@
-const {DataTypes} = require('sequelize');
+const { DataTypes } = require('sequelize');
 
-module.exports = function (sequelize) {
+module.exports = (sequelize) => {
     const EventDate = sequelize.define('EventDate', {
         id: {
             type: DataTypes.INTEGER,
-            primaryKey: true,
             autoIncrement: true,
+            primaryKey: true,
             allowNull: false
         },
-        activity_id: {
+        event_id: {
             type: DataTypes.INTEGER,
             allowNull: false,
             references: {
-                model: 'Activity',
+                model: 'events',
                 key: 'id'
             },
             onDelete: 'CASCADE'
         },
-        start_time: {
-            type: DataTypes.STRING(255),
-            allowNull: true
-        },
-        end_time: {
-            type: DataTypes.STRING(255),
-            allowNull: true
+        event_date: {
+            type: DataTypes.DATEONLY,
+            allowNull: false
         }
     }, {
-        tableName: 'event_date',
-        timestamps: false
+        tableName: 'event_dates',
+        timestamps: true
     });
 
-    // Définir les relations
     EventDate.associate = (models) => {
-        EventDate.belongsTo(models.Activity, {
-            foreignKey: 'activity_id',
-            as: 'activity'
-        });
+        EventDate.belongsTo(models.Event, { foreignKey: 'event_id' });
+        EventDate.hasMany(models.Registration, { foreignKey: 'event_date_id', onDelete: 'CASCADE' });
     };
 
     return EventDate;

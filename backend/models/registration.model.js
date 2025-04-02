@@ -1,46 +1,33 @@
-const {DataTypes} = require('sequelize');
+const { DataTypes } = require('sequelize');
 
-module.exports = function (sequelize) {
+module.exports = (sequelize) => {
     const Registration = sequelize.define('Registration', {
         id: {
             type: DataTypes.INTEGER,
-            primaryKey: true,
             autoIncrement: true,
+            primaryKey: true,
             allowNull: false
         },
-        client_id: {
+        public_id: {
             type: DataTypes.INTEGER,
-            allowNull: false,
-            references: {
-                model: 'Users',
-                key: 'id'
-            },
-            onDelete: 'CASCADE'
+            allowNull: false
         },
         event_date_id: {
             type: DataTypes.INTEGER,
             allowNull: false,
             references: {
-                model: 'EventDate',
+                model: 'event_dates',
                 key: 'id'
             },
             onDelete: 'CASCADE'
         }
     }, {
-        tableName: 'registration',
-        timestamps: false
+        tableName: 'registrations',
+        timestamps: true
     });
 
-    // Définir les relations
     Registration.associate = (models) => {
-        Registration.belongsTo(models.User, {
-            foreignKey: 'client_id',
-            as: 'client'
-        });
-        Registration.belongsTo(models.EventDate, {
-            foreignKey: 'event_date_id',
-            as: 'eventDate'
-        });
+        Registration.belongsTo(models.EventDate, { foreignKey: 'event_date_id' });
     };
 
     return Registration;

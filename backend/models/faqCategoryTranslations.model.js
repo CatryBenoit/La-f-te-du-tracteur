@@ -12,7 +12,7 @@ module.exports = function (sequelize) {
             type: DataTypes.INTEGER,
             allowNull: false,
             references: {
-                model: 'FaqCategory',
+                model: 'faq_category',
                 key: 'id'
             }
         },
@@ -20,7 +20,7 @@ module.exports = function (sequelize) {
             type: DataTypes.STRING(10),
             allowNull: false,
             references: {
-                model: 'Languages',
+                model: 'languages',
                 key: 'code'
             }
         },
