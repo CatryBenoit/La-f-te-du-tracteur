@@ -1,6 +1,7 @@
 const express = require('express');
 const userController = require('../controllers/user.controller');
 const passport = require('passport');
+const upload = require("../middlewares/uploadMiddleware");
 
 const router = express.Router();
 
@@ -109,7 +110,7 @@ router.get('/', passport.authenticate('jwt', {session: false}), userController.g
  *       500:
  *         description: Internal server error.
  */
-router.put('/', passport.authenticate('jwt', {session: false}), userController.updateUser);
+router.put('/', passport.authenticate('jwt', {session: false}), upload.single('imageUrl'), userController.updateUser);
 
 /**
  * @swagger

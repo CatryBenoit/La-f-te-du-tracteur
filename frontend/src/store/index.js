@@ -7,7 +7,7 @@ import activites from "@/store/activites";
 import language from "./language";
 import {fetchUserData, logout} from "@/services/auth.service";
 import {getProductByTypeService, postProduct, deleteProductById, getProductByProviderId} from "@/services/product.service"
-import {getEventsByProviderFromAPI} from "@/services/event.service";
+import {addEventDatesFromAPI, deleteProviderEvent, getEventsByProviderFromAPI} from "@/services/event.service";
 
 Vue.use(Vuex)
 
@@ -115,15 +115,10 @@ export default new Vuex.Store({
             console.log(planning);
             await commit("SET_USER_PLANNING", planning);
         },
+        // eslint-disable-next-line no-unused-vars
         async deleteProviderEvent({ commit }, eventId) {
             try {
-                const response = await Services.deleteProviderEvent(eventId);
-                if (response.error === 0) {
-                    commit("SET_USER_PLANNING", response.data);
-                    console.log("Événement supprimé avec succès.");
-                } else {
-                    console.error("Erreur : Impossible de supprimer l'événement.");
-                }
+                await deleteProviderEvent(eventId)
             } catch (error) {
                 console.error(`Erreur lors de la suppression de l'événement : ${error.message}`);
             }
@@ -142,16 +137,13 @@ export default new Vuex.Store({
                 console.error(`Erreur lors de l'ajout de l'événement : ${error.message}`);
             }
         },
-        async addProviderSchedule({commit}, {newSchedule, eventId}) {
+        // eslint-disable-next-line no-unused-vars
+        async addProviderSchedule({commit}, data) {
+            await console.log('store', data);
             try {
-                console.log("store", newSchedule, eventId);
-                const response = await Services.addEventSchedule(newSchedule, eventId);
-                if (response.error === 0) {
-                    console.log("Horaire ajouté avec succès.");
-                    commit("SET_USER_PLANNING", response.data);
-                } else {
-                    console.error("Erreur : Impossible d'ajouter l'horaire.");
-                }
+                console.log("store", data.startTime, data.endTime, data.eventId);
+                await addEventDatesFromAPI(data);
+
             } catch (error) {
                 console.error(`Erreur lors de l'ajout de l'horaire : ${error.message}`);
             }

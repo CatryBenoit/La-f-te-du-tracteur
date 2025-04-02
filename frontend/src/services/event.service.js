@@ -1,11 +1,15 @@
-import {getRequest, postRequest} from "@/services/axios.service";
+import {deleteRequest, getRequest, postRequest} from "@/services/axios.service";
 
 async function createEventFromAPI(data) {
     try {
-        let response = await postRequest("events", {
-            title: data.title,
-            description: data.description
-        }, 'CreateEvent', {headers: {"Content-Type": "application/json"}, mode: 'cors'});
+        console.log("createEventFromApi", data);
+
+        let formData = new FormData();
+        formData.append("title", data.title);
+        formData.append("description", data.description);
+        formData.append("image", data.image);
+
+        let response = await postRequest("events", formData, 'CreateEvent', {mode: 'cors'});
 
         if (response.error) {
             console.error(response.data);
@@ -37,4 +41,57 @@ async function getEventsByProviderFromAPI(id){
     }
 }
 
-export {createEventFromAPI, getEventsByProviderFromAPI};
+async function addEventDatesFromAPI(data) {
+    try {
+        let response = await postRequest("events/dates", {
+            eventId: data.eventId,
+            startTime: data.startTime,
+            endTime: data.endTime
+        }, 'AddEventDates', {headers: {"Content-Type": "application/json"}, mode: 'cors'});
+
+        if (response.error) {
+            console.error(response.data);
+            return null;
+        }
+
+        return response.data;
+    } catch (err) {
+        console.error(err)
+        return null;
+    }
+}
+
+async function deleteProviderEvent(eventId) {
+    try {
+        let response = await deleteRequest(`events/${eventId}`, 'DeleteProviderEvent', {headers: {"Content-Type": "application/json"}, mode: 'cors'});
+
+        if (response.error) {
+            console.error(response.data);
+            return null;
+        }
+
+        return response.data;
+    } catch (err) {
+        console.error(err)
+        return null;
+    }
+}
+
+async function deleteEventDatesFromAPI(data) {
+    try {
+        console.log(data)
+        let response = await deleteRequest(`events/dates/${data.dateId}`, 'DeleteEventDates', {headers: {"Content-Type": "application/json"}, mode: 'cors'});
+
+        if (response.error) {
+            console.error(response.data);
+            return null;
+        }
+
+        return response.data;
+    } catch (err) {
+        console.error(err)
+        return null;
+    }
+}
+
+export {createEventFromAPI, getEventsByProviderFromAPI, addEventDatesFromAPI, deleteProviderEvent, deleteEventDatesFromAPI};

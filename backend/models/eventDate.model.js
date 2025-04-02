@@ -8,8 +8,10 @@ module.exports = (sequelize) => {
             type: DataTypes.INTEGER, allowNull: false, references: {
                 model: 'events', key: 'id'
             }, onDelete: 'CASCADE'
-        }, event_date: {
-            type: DataTypes.DATEONLY, allowNull: false
+        }, start_time: {
+            type: DataTypes.TIME, allowNull: false
+        }, end_time: {
+            type: DataTypes.TIME, allowNull: false
         }
     }, {
         tableName: 'event_dates', timestamps: true

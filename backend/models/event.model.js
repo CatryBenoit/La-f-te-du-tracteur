@@ -8,6 +8,8 @@ module.exports = (sequelize) => {
             type: DataTypes.STRING(255), allowNull: false
         }, description: {
             type: DataTypes.TEXT, allowNull: false
+        }, image_path: {
+            type: DataTypes.STRING, allowNull: true
         }, provider_id: {
             type: DataTypes.INTEGER, allowNull: false
         }
@@ -16,7 +18,7 @@ module.exports = (sequelize) => {
     });
 
     Event.associate = (models) => {
-        Event.hasMany(models.EventDate, {foreignKey: 'event_id', onDelete: 'CASCADE'});
+        Event.hasMany(models.EventDate, {foreignKey: 'event_id', onDelete: 'CASCADE', as: 'schedules'});
     };
 
     return Event;

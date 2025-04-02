@@ -55,7 +55,7 @@ async function fetchUserData() {
 
     try {
         const response = await getRequest("/user", "FetchUserData", {headers: {"Content-Type": "application/json", "Authorization": `Bearer ${token}`}});
-        console.log(response);
+        console.log("user data", response);
         return response;
     } catch (err) {
         console.error("Error fetching user data", err);

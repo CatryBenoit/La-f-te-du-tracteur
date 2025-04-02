@@ -2,6 +2,7 @@ const express = require('express');
 const eventController = require('../controllers/eventController');
 const passport = require("passport");
 const checkRole = require('../middlewares/checkRole.middleware');
+const upload = require('../middlewares/uploadMiddleware');
 
 const router = express.Router();
 
@@ -116,7 +117,7 @@ router.delete('/register/:id', eventController.cancelRegistration);
  *       500:
  *         description: Server error
  */
-router.post('/dates/:eventId', eventController.addEventDate);
+router.post('/dates', passport.authenticate('jwt', {session: false}), checkRole([2]), eventController.addEventDate);
 
 /**
  * @swagger
@@ -182,7 +183,7 @@ router.put('/dates/:dateId', eventController.updateEventDate);
  *       500:
  *         description: Server error
  */
-router.delete('/dates/:dateId', eventController.deleteEventDate);
+router.delete('/dates/:id', passport.authenticate('jwt', {session: false}), checkRole([2]), eventController.deleteEventDate);
 
 /**
  * @swagger
@@ -218,7 +219,7 @@ router.delete('/dates/:dateId', eventController.deleteEventDate);
  *       500:
  *         description: Server error
  */
-router.post('/', passport.authenticate('jwt', {session: false}), checkRole([2]), eventController.createEvent);
+router.post('/', passport.authenticate('jwt', {session: false}), checkRole([2]), upload.single('image'), eventController.createEvent);
 
 router.get('/:id', eventController.getProviderEvents);
 
@@ -289,6 +290,6 @@ router.put('/:id', eventController.updateEvent);
  *       500:
  *         description: Server error
  */
-router.delete('/:id', eventController.deleteEvent);
+router.delete('/:id', passport.authenticate('jwt', {session: false}), checkRole([2]), eventController.deleteEvent);
 
 module.exports = router;

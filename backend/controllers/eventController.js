@@ -1,8 +1,25 @@
 const eventService = require('../services/eventService');
+const cloudinary = require("../config/cloudinary");
 
 exports.createEvent = async (req, res) => {
     const { title, description } = req.body;
     const userId = req.user.id;
+
+    let image_path = null;
+    if (req.file) {
+        const result = await new Promise((resolve, reject) => {
+            cloudinary.uploader.upload_stream(
+                {folder: "events"},
+                (error, result) => {
+                    if (error) reject(error);
+                    else resolve(result);
+                }
+            ).end(req.file.buffer);
+        });
+
+        image_path = result.secure_url;
+        console.log("image path : "+image_path)
+    }
 
     if (!title || !description) {
         return res.status(400).json({
@@ -15,6 +32,7 @@ exports.createEvent = async (req, res) => {
             title,
             description,
             providerId: userId,
+            image_path: image_path
         });
 
         res.status(201).json(newEvent);
@@ -76,17 +94,18 @@ exports.deleteEvent = async (req, res) => {
 };
 
 exports.addEventDate = async (req, res) => {
-    const { eventId } = req.params;
-    const { eventDate } = req.body;
+    const { eventId } = req.body;
+    const { startTime } = req.body;
+    const { endTime } = req.body;
 
-    if (!eventId || !eventDate) {
+    if (!eventId || !startTime || !endTime) {
         return res.status(400).json({
-            error: 'Missing required fields: eventId or eventDate.',
+            error: 'Missing required fields: eventId or startTime or endTime.',
         });
     }
 
     try {
-        const result = await eventService.addEventDate(eventId, eventDate);
+        const result = await eventService.addEventDate(eventId, startTime, endTime);
         res.status(200).json(result);
     } catch (error) {
         res.status(500).json({ error: error.message });
@@ -115,7 +134,7 @@ exports.updateEventDate = async (req, res) => {
 };
 
 exports.deleteEventDate = async (req, res) => {
-    const { dateId } = req.params;
+    const dateId = req.params.id;
 
     if (!dateId) {
         return res.status(400).json({ error: 'Missing required field: dateId.' });
@@ -126,7 +145,7 @@ exports.deleteEventDate = async (req, res) => {
         if (!deleted) {
             return res.status(404).json({ error: `Event date with id ${dateId} not found.` });
         }
-        res.status(200).send();
+        res.status(204).send();
     } catch (error) {
         res.status(500).json({ error: error.message });
     }

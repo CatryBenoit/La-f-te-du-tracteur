@@ -51,6 +51,8 @@ async function insertInitialData() {
                 lastName: 'provider',
                 emailId: 'provider@provider.com',
                 password: 'provider',
+                title: 'Provider',
+                description: 'I am a provider',
                 userTypeId: 2
             }
         });
@@ -94,18 +96,18 @@ async function insertInitialData() {
 
         // Insérer des dates associées aux événements
         const eventDate1 = await EventDate.findOrCreate({
-            where: { event_id: event1[0].id, event_date: '2025-07-15' },
-            defaults: { event_id: event1[0].id, event_date: '2025-07-15' }
+            where: { event_id: event1[0].id, start_time: '13:00:00', end_time: '15:00:00' },
+            defaults: { event_id: event1[0].id, start_time: '13:00:00', end_time: '15:00:00' }
         });
 
         const eventDate2 = await EventDate.findOrCreate({
-            where: { event_id: event2[0].id, event_date: '2025-07-16' },
-            defaults: { event_id: event2[0].id, event_date: '2025-07-16' }
+            where: { event_id: event2[0].id, start_time: '13:00:00', end_time: '15:00:00' },
+            defaults: { event_id: event2[0].id, start_time: '13:00:00', end_time: '15:00:00' }
         });
 
         const eventDate3 = await EventDate.findOrCreate({
-            where: { event_id: event3[0].id, event_date: '2025-07-17' },
-            defaults: { event_id: event3[0].id, event_date: '2025-07-17' }
+            where: { event_id: event3[0].id, start_time: '13:00:00', end_time: '15:00:00' },
+            defaults: { event_id: event3[0].id, start_time: '13:00:00', end_time: '15:00:00' }
         });
 
         // Insérer des inscriptions avec public_id au lieu de client_id
