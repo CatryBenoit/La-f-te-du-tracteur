@@ -11,6 +11,8 @@
         <th>Nom</th>
         <th>Email</th>
         <th>Modèle de Tracteur</th>
+        <th>Marque de Tracteur</th>
+        <th>Chevaux</th>
         <th>Action</th>
       </tr>
       </thead>
@@ -20,6 +22,8 @@
         <td>{{ inscription.lastName }}</td>
         <td>{{ inscription.email }}</td>
         <td>{{ inscription.tractorModel }}</td>
+        <td>{{ inscription.tractorBrand }}</td> <!-- Marque du tracteur -->
+        <td>{{ inscription.tractorHorsepower }} CV</td> <!-- Chevaux du tracteur -->
         <td>
           <button class="confirm-btn" @click="confirmerInscription(inscription.id)">Confirmer</button>
           <button class="refuse-btn" @click="refuserInscription(inscription.id)">Refuser</button>
@@ -37,6 +41,8 @@
         <th>Nom</th>
         <th>Email</th>
         <th>Modèle de Tracteur</th>
+        <th>Marque de Tracteur</th>
+        <th>Chevaux</th>
       </tr>
       </thead>
       <tbody>
@@ -45,6 +51,8 @@
         <td>{{ inscription.lastName }}</td>
         <td>{{ inscription.email }}</td>
         <td>{{ inscription.tractorModel }}</td>
+        <td>{{ inscription.tractorBrand }}</td> <!-- Marque du tracteur -->
+        <td>{{ inscription.tractorHorsepower }} CV</td> <!-- Chevaux du tracteur -->
       </tr>
       </tbody>
     </table>

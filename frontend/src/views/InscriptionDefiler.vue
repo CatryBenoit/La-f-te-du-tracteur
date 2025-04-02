@@ -2,7 +2,7 @@
   <div class="signup-form">
     <h1>Formulaire d'inscription - Défilé de Tracteurs</h1>
     <form @submit.prevent="handleSubmit">
-      <!-- prénom -->
+      <!-- Prénom -->
       <div class="form-group">
         <label for="firstName">Prénom :</label>
         <input
@@ -15,7 +15,7 @@
         <span class="error" v-if="errors.firstName">{{ errors.firstName }}</span>
       </div>
 
-      <!-- nom -->
+      <!-- Nom -->
       <div class="form-group">
         <label for="lastName">Nom :</label>
         <input
@@ -28,7 +28,7 @@
         <span class="error" v-if="errors.lastName">{{ errors.lastName }}</span>
       </div>
 
-      <!-- email -->
+      <!-- Email -->
       <div class="form-group">
         <label for="email">Adresse Email :</label>
         <input
@@ -41,7 +41,20 @@
         <span class="error" v-if="errors.email">{{ errors.email }}</span>
       </div>
 
-      <!-- modèle tracteur -->
+      <!-- Marque du Tracteur -->
+      <div class="form-group">
+        <label for="tractorBrand">Marque de votre tracteur :</label>
+        <input
+            type="text"
+            id="tractorBrand"
+            v-model="form.tractorBrand"
+            @blur="validateField('tractorBrand')"
+            placeholder="Exemple : John Deere, Fendt..."
+        />
+        <span class="error" v-if="errors.tractorBrand">{{ errors.tractorBrand }}</span>
+      </div>
+
+      <!-- Modèle du Tracteur -->
       <div class="form-group">
         <label for="tractorModel">Modèle de votre tracteur :</label>
         <input
@@ -54,25 +67,33 @@
         <span class="error" v-if="errors.tractorModel">{{ errors.tractorModel }}</span>
       </div>
 
-      <!-- image tracteur optionnelle -->
+      <!-- Chevaux du Tracteur -->
       <div class="form-group">
-        <label for="tractorImage">Image de votre tracteur (optionnelle) :</label>
+        <label for="tractorHorsepower">Nombre de chevaux :</label>
         <input
-            type="file"
-            id="tractorImage"
-            @change="handleFileUpload"
-            accept="image/*"
+            type="number"
+            id="tractorHorsepower"
+            v-model="form.tractorHorsepower"
+            @blur="validateField('tractorHorsepower')"
+            placeholder="Entrez la puissance en chevaux"
+            min="1"
         />
+        <span class="error" v-if="errors.tractorHorsepower">{{ errors.tractorHorsepower }}</span>
       </div>
 
-      <!-- bouton submit -->
+      <!-- Image Tracteur (Optionnelle) -->
+      <div class="form-group">
+        <label for="tractorImage">Image de votre tracteur (optionnelle) :</label>
+        <input type="file" id="tractorImage" @change="handleFileUpload" accept="image/*" />
+      </div>
+
+      <!-- Bouton Soumettre -->
       <button type="submit">S'inscrire</button>
     </form>
   </div>
 </template>
 
 <script>
-
 import dataController from "@/datasource/dataController";
 
 export default {
@@ -81,15 +102,19 @@ export default {
       form: {
         firstName: 'Gege',
         lastName: 'Lefermier',
-        email: 'Gegedu90@gmail.com',
-        tractorModel: 'Valtra S 353 double wheel',
+        email: 'Gege@gmail.com',
+        tractorBrand: 'Valtra',
+        tractorModel: 'T213',
+        tractorHorsepower: '215',
         tractorImage: null,
       },
       errors: {
         firstName: '',
         lastName: '',
         email: '',
+        tractorBrand: '',
         tractorModel: '',
+        tractorHorsepower: '',
       },
       registeredUsers: [],
     };
@@ -118,10 +143,25 @@ export default {
         }
       }
 
+      if (field === 'tractorBrand' && !this.form.tractorBrand.trim()) {
+        this.errors.tractorBrand = 'La marque du tracteur est requise.';
+      } else {
+        this.errors.tractorBrand = '';
+      }
+
       if (field === 'tractorModel' && !this.form.tractorModel.trim()) {
         this.errors.tractorModel = 'Le modèle du tracteur est requis.';
       } else {
         this.errors.tractorModel = '';
+      }
+
+      if (field === 'tractorHorsepower') {
+        const hp = Number(this.form.tractorHorsepower);
+        if (!hp || hp <= 0) {
+          this.errors.tractorHorsepower = 'Veuillez entrer un nombre valide.';
+        } else {
+          this.errors.tractorHorsepower = '';
+        }
       }
     },
 
@@ -142,17 +182,16 @@ export default {
     },
 
     async handleSubmit() {
-      this.validateField('firstName');
-      this.validateField('lastName');
-      this.validateField('email');
-      this.validateField('tractorModel');
+      Object.keys(this.form).forEach((field) => this.validateField(field));
 
-      if (!this.errors.firstName && !this.errors.lastName && !this.errors.email && !this.errors.tractorModel) {
+      if (Object.values(this.errors).every((error) => error === '')) {
         const formData = {
           firstName: this.form.firstName,
           lastName: this.form.lastName,
           email: this.form.email,
+          tractorBrand: this.form.tractorBrand,
           tractorModel: this.form.tractorModel,
+          tractorHorsepower: this.form.tractorHorsepower,
           tractorImage: this.form.tractorImage ? URL.createObjectURL(this.form.tractorImage) : null
         };
 
@@ -174,14 +213,18 @@ export default {
         firstName: '',
         lastName: '',
         email: '',
+        tractorBrand: '',
         tractorModel: '',
+        tractorHorsepower: '',
         tractorImage: null,
       };
       this.errors = {
         firstName: '',
         lastName: '',
         email: '',
+        tractorBrand: '',
         tractorModel: '',
+        tractorHorsepower: '',
       };
     },
   },

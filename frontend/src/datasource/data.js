@@ -298,7 +298,9 @@ let inscriptionsDefiler = [
         firstName: 'Gerare',
         lastName: 'Lefermier',
         email: 'GerareBagarre@gmail.com',
-        tractorModel: 'Casio',
+        tractorBrand: 'Casio',
+        tractorModel: 'f123',
+        tractorHorsepower:'10',
         tractorImage: null,
     },
     {
@@ -306,7 +308,9 @@ let inscriptionsDefiler = [
         firstName: 'Edouard',
         lastName: 'Lerenard',
         email: 'MalinxLeLinx@gmail.com',
-        tractorModel: 'BMW',
+        tractorBrand: 'BMW',
+        tractorModel: 'f123',
+        tractorHorsepower:'800',
         tractorImage: null,
     }
 ];
