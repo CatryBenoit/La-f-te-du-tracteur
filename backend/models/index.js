@@ -31,21 +31,21 @@ db.sequelize = sequelize;
 
 module.exports = db;
 
-const {User, UserType, Language, Emplacement,EventType,Event,EventDate, Product, InscriptionsDefile} = require('../models');
+const {UserType, User , Language, Emplacement,EventType,Event,EventDate, Product, InscriptionsDefile} = require('../models');
 
 async function insertInitialData() {
     try {
-        await UserType.findOrCreate({where: {id: 1, type: 'public'}});
-        await UserType.findOrCreate({where: {id: 2, type: 'provider'}});
-        await UserType.findOrCreate({where: {id: 3, type: 'organizer'}});
+        await UserType.bulkCreate({where: {id: 1, type: 'public'}});
+        await UserType.bulkCreate({where: {id: 2, type: 'provider'}});
+        await UserType.bulkCreate({where: {id: 3, type: 'organizer'}});
 
-        await User.findOrCreate({
+        await User.bulkCreate({
             where: {emailId: 'public@public.com'}, defaults: {
                 firstName: 'public', lastName: 'public', emailId: 'public@public.com', password: 'public', userTypeId: 1
             }
         });
 
-        await User.findOrCreate({
+        await User.bulkCreate({
             where: {emailId: 'provider@provider.com'}, defaults: {
                 firstName: 'provider',
                 lastName: 'provider',
@@ -55,13 +55,13 @@ async function insertInitialData() {
             }
         });
 
-        await User.findOrCreate({
+        await User.bulkCreate({
             where: {emailId: 'organizer@organizer.com'}, defaults: {
                 firstName: 'organizer', lastName: 'organizer', emailId: 'organizer@organizer.com', password: 'organizer', userTypeId: 3
             }
         });
 
-        await User.findOrCreate({
+        await User.bulkCreate({
             where: {emailId: 'john.client@example.com' },
             defaults: {
                 firstName: 'John',
@@ -72,7 +72,7 @@ async function insertInitialData() {
             }
         });
 
-        await User.findOrCreate({
+        await User.bulkCreate({
             where: {emailId: 'alice.martin@example.com' },
             defaults: {
                 firstName: 'Alice',
@@ -83,7 +83,7 @@ async function insertInitialData() {
             }
         });
 
-        await User.findOrCreate({
+        await User.bulkCreate({
             where: {emailId: 'bob.dupont@example.com' },
             defaults: {
                 firstName: 'Bob',
@@ -94,7 +94,7 @@ async function insertInitialData() {
             }
         });
 
-        await User.findOrCreate({
+        await User.bulkCreate({
             where: {emailId: 'sophie.lambert@example.com' },
             defaults: {
                 firstName: 'Sophie',
@@ -106,7 +106,7 @@ async function insertInitialData() {
         });
 
         // Providers (type 2)
-        await User.findOrCreate({
+        await User.bulkCreate({
             where: {emailId: 'comite@example.com' },
             defaults: {
                 firstName: 'Comité',
@@ -117,7 +117,7 @@ async function insertInitialData() {
             }
         });
 
-        await User.findOrCreate({
+        await User.bulkCreate({
             where: {emailId: 'jean.marchand@example.com' },
             defaults: {
                 firstName: 'Jean',
@@ -128,7 +128,7 @@ async function insertInitialData() {
             }
         });
 
-        await User.findOrCreate({
+        await User.bulkCreate({
             where: {emailId: 'emma.dubois@example.com' },
             defaults: {
                 firstName: 'Emma',
@@ -139,7 +139,7 @@ async function insertInitialData() {
             }
         });
 
-        await User.findOrCreate({
+        await User.bulkCreate({
             where: {emailId: 'lucien.berger@example.com' },
             defaults: {
                 firstName: 'Lucien',
@@ -150,7 +150,7 @@ async function insertInitialData() {
             }
         });
 
-        await User.findOrCreate({
+        await User.bulkCreate({
             where: {emailId: 'claire.moreau@example.com' },
             defaults: {
                 firstName: 'Claire',
@@ -161,7 +161,7 @@ async function insertInitialData() {
             }
         });
 
-        await User.findOrCreate({
+        await User.bulkCreate({
             where: {emailId: 'marc.lefebvre@example.com' },
             defaults: {
                 firstName: 'Marc',
@@ -172,7 +172,7 @@ async function insertInitialData() {
             }
         });
 
-        await User.findOrCreate({
+        await User.bulkCreate({
             where: {emailId: 'nathalie.simon@example.com' },
             defaults: {
                 firstName: 'Nathalie',
@@ -183,7 +183,7 @@ async function insertInitialData() {
             }
         });
 
-        await User.findOrCreate({
+        await User.bulkCreate({
             where: {emailId: 'hugo.fontaine@example.com' },
             defaults: {
                 firstName: 'Hugo',
@@ -195,12 +195,12 @@ async function insertInitialData() {
         });
 
         //language
-        await Language.findOrCreate({
+        await Language.bulkCreate({
             where: { code: 'fr' },
             defaults: { name: 'français' }
         });
 
-        await Language.findOrCreate({
+        await Language.bulkCreate({
             where: { code: 'en' },
             defaults: { name: 'anglais' }
         });
@@ -219,7 +219,7 @@ async function insertInitialData() {
         ];
 
         for (const emp of emplacements) {
-            await Emplacement.findOrCreate({
+            await Emplacement.bulkCreate({
                 where: { id: emp.id },
                 defaults: emp
             });
@@ -233,7 +233,7 @@ async function insertInitialData() {
             { id: 4, image_url: 'tracteur.jpg', label: 'Tour en Tracteur' }
         ];
         for (const type of eventTypes) {
-            await EventType.findOrCreate({
+            await EventType.bulkCreate({
                 where: { id: type.id },
                 defaults: type
             });
@@ -249,7 +249,7 @@ async function insertInitialData() {
         ];
 
         for (const event of events) {
-            await Event.findOrCreate({
+            await Event.bulkCreate({
                 where: { id: event.id },
                 defaults: event
             });
@@ -267,7 +267,7 @@ async function insertInitialData() {
 
 
         for (const date of eventDates) {
-            await EventDate.findOrCreate({
+            await EventDate.bulkCreate({
                 where: { id: date.id },
                 defaults: date
             });
@@ -285,7 +285,7 @@ async function insertInitialData() {
         ];
 
             for (const reg of registrations) {
-                await Registration.findOrCreate({
+                await Registration.bulkCreate({
                     where: { id: reg.id },
                     defaults: reg
                 });
@@ -311,7 +311,7 @@ async function insertInitialData() {
         ];
 
         for (const product of products) {
-            await Product.findOrCreate({
+            await Product.bulkCreate({
                 where: {
                     provider_id: product.provider_id,
                     image_path: product.image_path
@@ -353,7 +353,7 @@ async function insertInitialData() {
             }
         ];
         for (const inscription of inscriptions) {
-            await InscriptionsDefile.findOrCreate({
+            await InscriptionsDefile.bulkCreate({
                 where: { email: inscription.email }, // Vérifie l'unicité via l'email
                 defaults: inscription,
                 transaction
