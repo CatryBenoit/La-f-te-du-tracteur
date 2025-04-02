@@ -125,6 +125,7 @@
 <script>
 import {mapActions, mapState} from "vuex";
 import {deleteSchedule} from "@/services/services";
+import {createEventFromAPI} from "@/services/event.service";
 
 export default {
   name: "ProviderView",
@@ -188,9 +189,10 @@ export default {
     async submitAddEvent() {
       try {
         const newEvent = this.newEvent;
-        const providerId = this.user.id;
+        //const providerId = this.user.id;
 
-        await this.addProviderEvent({newEvent, providerId});
+        //await this.addProviderEvent({newEvent, providerId});
+        await createEventFromAPI({title: newEvent.title, description: newEvent.description});
 
         console.log(`Événement "${newEvent.title}" ajouté avec succès.`);
         this.showAddEventForm = false;

@@ -45,12 +45,12 @@ app.use(cors(corsOptions));
 // Middlewares
 app.use(express.json());
 //app.use(logMiddleware);
-/*app.use(cors({
-    origin: 'http://localhost:8080', // Autoriser toutes les origines (à adapter en production)
+app.use(cors({
+    origin: ['http://localhost:8080', 'http://localhost:3000'], // Autoriser toutes les origines (à adapter en production)
     methods: ['GET', 'POST', 'PUT', 'DELETE'], // Autoriser les méthodes nécessaires
     credentials: true,  // Active l'envoi de cookies
-    allowedHeaders: '*',  // En-têtes autorisés
-}));*/
+    allowedHeaders: ['Content-Type', 'Authorization'],  // En-têtes autorisés
+}));
 
 // Routes d'authentification
 const authRoutes = require('./routes/auth.router');
@@ -70,6 +70,8 @@ app.use('/api/map/setActivity', mapDataRouter);
 app.use('/uploads', express.static('uploads'));
 app.use('/products', productRouter);
 app.use('/products/type', productRouter);
+
+app.use('/events', eventRouter);
 
 app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);

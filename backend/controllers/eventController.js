@@ -1,21 +1,40 @@
 const eventService = require('../services/eventService');
 
 exports.createEvent = async (req, res) => {
-    const { title, description, providerId } = req.body;
+    const { title, description } = req.body;
+    const userId = req.user.id;
 
-    if (!title || !description || !providerId) {
+    if (!title || !description) {
         return res.status(400).json({
-            error: 'Missing required fields: title, description, or providerId.',
+            error: 'Missing required fields: title or description.',
         });
     }
 
     try {
-        const result = await eventService.createEvent(req.body);
-        res.status(200).json(result);
+        const newEvent = await eventService.createEvent({
+            title,
+            description,
+            providerId: userId,
+        });
+
+        res.status(201).json(newEvent);
     } catch (error) {
         res.status(500).json({ error: error.message });
     }
 };
+
+exports.getProviderEvents = async (req, res) => {
+    const userId = req.params.id;
+
+    try {
+        const data = await eventService.getProviderEvents(userId);
+        data.map(event => event.toJSON());
+
+        res.status(200).json({data});
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+}
 
 exports.updateEvent = async (req, res) => {
     const { id } = req.params;

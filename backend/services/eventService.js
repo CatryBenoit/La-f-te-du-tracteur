@@ -1,12 +1,21 @@
 const db = require('../config/db.config');
+const { Event } = require('../models');
 
-exports.createEvent = async (eventData) => {
-    const { title, description, providerId } = eventData;
-    const query = 'INSERT INTO event (title, description, provider_id) VALUES ($1, $2, $3) RETURNING *';
-    const values = [title, description, providerId];
-    const result = await db.query(query, values);
-    return result.rows[0];
+exports.createEvent = async ({ title, description, providerId }) => {
+    return await Event.create({
+        title: title,
+        description: description,
+        provider_id: providerId,
+    });
 };
+
+exports.getProviderEvents = async (providerId) => {
+    return await Event.findAll({
+        where: {
+            provider_id: providerId,
+        },
+    });
+}
 
 exports.updateEvent = async (eventId, eventData) => {
     const { title, description } = eventData;

@@ -41,6 +41,7 @@ exports.signIn = async ({email, password}) => {
                 cookie: [{
                     name: 'jwt',
                     value: jwtToken,
+                    secure: false,
                     options: {httpOnly: true, sameSite: 'none'}
                 }, {name: 'refreshToken', value: refreshToken, options: {httpOnly: true, sameSite: 'none'}}]
             });

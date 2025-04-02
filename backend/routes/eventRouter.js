@@ -1,5 +1,7 @@
 const express = require('express');
 const eventController = require('../controllers/eventController');
+const passport = require("passport");
+const checkRole = require('../middlewares/checkRole.middleware');
 
 const router = express.Router();
 
@@ -198,7 +200,6 @@ router.delete('/dates/:dateId', eventController.deleteEventDate);
  *             required:
  *               - title
  *               - description
- *               - providerId
  *             properties:
  *               title:
  *                 type: string
@@ -206,13 +207,9 @@ router.delete('/dates/:dateId', eventController.deleteEventDate);
  *               description:
  *                 type: string
  *                 description: The description of the event
- *               providerId:
- *                 type: integer
- *                 description: The id of the provider
  *             example:
  *               title: new event
  *               description: description
- *               providerId: 2
  *     responses:
  *       200:
  *         description: Event created successfully
@@ -221,7 +218,9 @@ router.delete('/dates/:dateId', eventController.deleteEventDate);
  *       500:
  *         description: Server error
  */
-router.post('/', eventController.createEvent);
+router.post('/', passport.authenticate('jwt', {session: false}), checkRole([2]), eventController.createEvent);
+
+router.get('/:id', eventController.getProviderEvents);
 
 /**
  * @swagger

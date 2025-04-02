@@ -7,6 +7,7 @@ import activites from "@/store/activites";
 import language from "./language";
 import {fetchUserData, logout} from "@/services/auth.service";
 import {getProductByTypeService, postProduct, deleteProductById, getProductByProviderId} from "@/services/product.service"
+import {getEventsByProviderFromAPI} from "@/services/event.service";
 
 Vue.use(Vuex)
 
@@ -110,9 +111,9 @@ export default new Vuex.Store({
         },
         async fetchUserPlanningByProvider({ commit }, providerId) {
             console.log('store', providerId);
-            const planning = await Services.getEventsWithSchedulesByProvider(providerId);
+            const planning = await getEventsByProviderFromAPI(providerId);
             console.log(planning);
-            commit("SET_USER_PLANNING", planning.data);
+            await commit("SET_USER_PLANNING", planning);
         },
         async deleteProviderEvent({ commit }, eventId) {
             try {
