@@ -16,7 +16,7 @@ require('./config/passport')(passport);
 app.use(passport.initialize());
 
 // Connexion à la base de données
-db.sequelize.sync({ alter: true  })
+db.sequelize.sync({ alter: true})
     .then(() => {
         console.log("Database synchronized.");
     })
@@ -58,6 +58,7 @@ const newsletterRouter = require("./routes/newsletter.router");
 const authRoutes = require('./routes/auth.router');
 const orderRoutes = require('./routes/order.router');
 const orderItemRoutes = require('./routes/orderItem.router')
+const productRoutes = require('./routes/product.router')
 
 app.use('/auth', authRoutes);
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpecs));
@@ -70,8 +71,8 @@ app.use('/map', mapDataRouter)
 
 // Produits
 app.use('/uploads', express.static('uploads'));
-app.use('/products', productRouter);
-app.use('/products/type', productRouter);
+app.use('/products', productRoutes);
+app.use('/products/type', productRoutes);
 
 // Newsletter
 app.use('/api/newsletter', newsletterRouter);

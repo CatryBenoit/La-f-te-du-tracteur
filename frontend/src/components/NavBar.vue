@@ -11,7 +11,7 @@
       <b-collapse id="nav-collapse" is-nav>
         <b-navbar-nav>
           <b-nav-item href="/Accueil">{{ $t('navbar.home') }}</b-nav-item>
-          <b-nav-item href="/Activites">{{ $t('navbar.activities') }}</b-nav-item>
+          <b-nav-item href="/activities">{{ $t('navbar.activities') }}</b-nav-item>
           <b-nav-item href="/Map">{{ $t('navbar.map') }}</b-nav-item>
           <b-nav-item href="/Boutique">{{ $t('navbar.shop') }}</b-nav-item>
           <b-nav-item href="/Panier">{{ $t('navbar.cart') }}</b-nav-item>
@@ -32,7 +32,7 @@
               <em>{{ $t('navbar.user') }}</em>
             </template>
             <template v-if="isLoggedIn">
-              <b-dropdown-item href="/Profile">{{ $t('navbar.profile') }}</b-dropdown-item>
+              <b-dropdown-item href="/account/profile">{{ $t('navbar.profile') }}</b-dropdown-item>
               <b-dropdown-item href="/Accueil" @click="logout">{{ $t('navbar.logout') }}</b-dropdown-item>
             </template>
             <template v-else>
