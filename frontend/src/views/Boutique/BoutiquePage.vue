@@ -50,12 +50,12 @@ export default {
     }
   },
   methods: {
-    ...mapActions("activites", ["addGoodieToCart"]),
+    ...mapActions("panier", ["addProductToCart"]),
     ...mapActions(["getProductByType","deleteProductById","getProductByProviderId"]),
 
     acheter(goodie) {
       if (this.isLoggedIn) {
-        this.addGoodieToCart(goodie);
+        this.addProductToCart(goodie);
         alert(`Vous avez ajouté "${goodie.name}" au panier.`);
       } else {
         this.$router.push({ name: 'Login' });

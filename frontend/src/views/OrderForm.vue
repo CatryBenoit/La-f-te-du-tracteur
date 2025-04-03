@@ -48,7 +48,7 @@
             required
         />
       </div>
-      <button type="submit" class="submit-button">Confirmer la commande</button>
+      <button type="submit" class="submit-button" @click="submitOrder">Confirmer la commande</button>
     </form>
   </div>
 </template>
@@ -56,6 +56,7 @@
 <script>
 import emailjs from "emailjs-com";
 import { mapGetters, mapActions } from "vuex";
+import router from "@/router";
 export default {
   computed: {
     ...mapGetters("activites", ["cart"]),
@@ -72,32 +73,44 @@ export default {
     };
   },
   methods: {
-    ...mapActions('activites', ['clearCart']),
+    ...mapActions('panier', ['clearCart','postValidateCommand']),
     async submitOrder() {
-      // paramètres pour EmailJS
       const templateParams = {
         name: this.order.name,
         email: this.order.email,
         cardNumber: this.maskCardNumber(this.order.cardNumber),
         expiration: this.order.expiration,
-        cvv: "***", // on ne transmet pas le CVV pour la sécurité
+        cvv: "***",
       };
 
       try {
+        await this.postValidateCommand()
+        // Envoi de l'email
         await emailjs.send(
             "service_i20kemj", // service ID EmailJS
             "template_vkdqxhi", // template ID EmailJS
             templateParams,
             "GmlsGnI0PuCbVW8Tq" // clé publique EmailJS
         );
+
+        // Réinitialisation du panier
+        this.clearCart();
+
+        // Navigation conditionnelle
+        if (this.$route.path !== '/Panier') {
+          await router.push('/Panier');
+        } else {
+          // Si déjà sur la page Panier, rechargez si nécessaire
+          window.location.reload();
+        }
+
         alert("Commande confirmée ! Un e-mail de confirmation a été envoyé.");
       } catch (error) {
-        console.error("Erreur lors de l'envoi de l'e-mail :", error);
-        alert("Une erreur est survenue. Veuillez réessayer.");
+        if (error.name !== 'NavigationDuplicated') {
+          console.error("Erreur lors de l'envoi de l'e-mail :", error);
+          alert("Une erreur est survenue. Veuillez réessayer.");
+        }
       }
-      // réinitialiser le panier
-      this.clearCart();
-      this.$router.push({ name: "Panier" });
     },
     maskCardNumber(cardNumber) {
       // masque tous les chiffres sauf les 4 derniers pour la confidentialité

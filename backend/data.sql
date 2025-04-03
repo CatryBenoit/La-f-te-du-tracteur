@@ -181,7 +181,7 @@ INSERT INTO products (name, description, price, stock, type, provider_id,image_p
     ('Casquette Champion des Labours', 'Une casquette réglable brodée avec un petit tracteur et le texte Champion des Labours. Parfaite pour protéger du soleil en plein champ ou pour se la jouer stylé à la fête.', 17, 10, 1, 2,'https://res.cloudinary.com/dh1jymwrh/image/upload/v1741350152/casquette_drnyby.jpg',NOW()),
     ('Miniature de tracteur en métal', ' Une réplique miniature 1/32 du JOHN DEERE 6250R W7836 WIKING. Un incontournable pour les collectionneurs ou les amateurs de belles mécaniques agricoles.',65, 10, 1, 2,'https://res.cloudinary.com/dh1jymwrh/image/upload/v1741350152/tracteur_miniature_t2cpqc.jpg',NOW()),
     ('Porte clé de tracteur','Un porte clé de tracteur Claas Xerion 5000 Trac TS UH5859 en métal.',8.9,20,1,2,'https://res.cloudinary.com/dh1jymwrh/image/upload/v1742561241/products/eqeixfka9vstxlrptzcb.jpg',NOW()),
-    ('Sac en toile écologique', 'Sac réutilisable en coton bio, parfait pour les courses.', 9.99, 120, 1, 1, 'https://res.cloudinary.com/dh1jymwrh/image/upload/v1742563380/sac_tracteur_yp6lrg.jpg');
+    ('Sac en toile écologique', 'Sac réutilisable en coton bio, parfait pour les courses.', 9.99, 120, 1, 1, 'https://res.cloudinary.com/dh1jymwrh/image/upload/v1742563380/sac_tracteur_yp6lrg.jpg',NOW());
 
 CREATE TABLE orders (
                         id SERIAL PRIMARY KEY,

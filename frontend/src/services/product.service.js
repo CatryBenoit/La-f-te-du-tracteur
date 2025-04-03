@@ -1,7 +1,6 @@
 import {postRequest,getRequest,deleteRequest,putRequest} from "@/services/axios.service"
 
 async function postProductFromAPI(formData){
-
     return postRequest('/products',formData,'POSTPRODUCT')
 }
 

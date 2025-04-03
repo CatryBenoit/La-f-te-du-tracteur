@@ -1,0 +1,49 @@
+{
+  "navbar": {
+    "title": " Tractor Festival",
+    "home": "Home",
+    "activities": "Activities",
+    "map": "Interactive Map",
+    "shop": "Shop",
+    "cart": "Cart",
+    "faq": "FAQ",
+    "user": "User",
+    "profile": "Profile",
+    "logout": "Logout",
+    "login": "Login"
+  },
+  "homePage": {
+    "heroTitle": "The Tractor Festival",
+    "heroDate": "Sunday, September 7",
+    "heroDescription": "Welcome to The Tractor Festival, a unique celebration dedicated to the agricultural world and village conviviality!",
+    "eventTitle": "About the Event",
+    "unforgettableDay": "An unforgettable day",
+    "eventHighlights": "Immerse yourself in the rural world through:",
+    "highlights": {
+      "parade": "A parade of vintage tractors, witnesses to a rich history.",
+      "race": "A pedal tractor race for the younger ones.",
+      "atmosphere": "A festive atmosphere, with entertainment, music and good humor."
+    },
+    "location": "This event will take place in <strong>La Sommette</strong>, a charming village of 245 inhabitants. With nearly <strong>3000 expected visitors</strong>, the main street transforms to host this significant event.",
+    "whyParticipate": "Why participate?",
+    "participationReasons": {
+      "originality": "Originality: An atypical festival that stands out.",
+      "sharing": "Sharing: Discover or rediscover the agricultural world with your family.",
+      "activities": "Activities for all: Shows, interactive workshops, and bar/restaurant area.",
+      "services": {
+        "title": "Exclusive services:",
+        "reserve": "Book your meals or register your children for the race.",
+        "participate": "Participate in the parade or exhibit your products as a merchant.",
+        "explore": "Explore our interactive map to not miss anything from the event."
+      }
+    },
+    "conclusion": "The Tractor Festival is a mix of tradition and modernity at the service of an authentic and warm experience. See you in La Sommette for a day that will leave unforgettable memories!",
+    "signupButton": "Sign up for the parade!",
+    "newsletterTitle": "📬 Stay informed of the latest news!",
+    "carouselCaptions": {
+      "parade": "<h3>A parade of vintage tractors</h3><br>A parade of more than 150 vintage tractors, real pieces of agricultural heritage.</p>",
+      "race": "<h3>A pedal tractor race for the younger ones</h3><br>A friendly pedal tractor race that will delight young future participants!",
+      "drinks": "<h3>Don't be afraid to get thirsty!</h3><br>Our teams are here to supply you all day!"
+    }
+  }
+}
