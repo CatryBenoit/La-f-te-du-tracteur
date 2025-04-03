@@ -42,9 +42,13 @@ app.use(express.json());
 // Routes
 const userRouter = require("./routes/user.router");
 const eventRouter = require("./routes/eventRouter");
+app.use('/events', eventRouter);
 const newsletterRouter = require("./routes/newsletter.router");
 const authRoutes = require('./routes/auth.router');
 const faqRoutes = require('./routes/faq.routes');
+const productRouter = require('./routes/product.router')
+const orderRouter = require('./routes/order.router')
+const orderItemRouter = require('./routes/orderItem.router')
 
 app.use('/auth', authRoutes);
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpecs));
@@ -56,9 +60,13 @@ const mapDataRouter = require('./routes/mapData.route');
 app.use('/map', mapDataRouter)
 
 // Produits
-//app.use('/uploads', express.static('uploads'));
-//app.use('/products', productRouter);
-//app.use('/products/type', productRouter);
+app.use('/uploads', express.static('uploads'));
+app.use('/products', productRouter);
+app.use('/products/type', productRouter);
+
+// order
+app.use('/orders',orderRouter)
+app.use('/order-items',orderItemRouter)
 
 // Newsletter
 app.use('/api/newsletter', newsletterRouter);

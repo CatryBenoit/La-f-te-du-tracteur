@@ -1,17 +1,22 @@
 <template>
   <div class="container">
     <h1 class="my-4">{{ provider.title }}</h1>
-    <img :src="provider.imageUrl" alt="Image du prestataire" class="provider-image mb-4" v-if="provider.imageUrl" />
+    <img
+        :src="provider.imageUrl"
+        :alt="$t('providerPage.imageAlt')"
+        class="provider-image mb-4"
+        v-if="provider.imageUrl"
+    />
     <p class="mb-4">{{ provider.description }}</p>
 
-    <h2>Activités disponibles</h2>
+    <h2>{{ $t('providerPage.activities.title') }}</h2>
     <div v-if="provider.activities.length">
       <table class="table table-bordered">
         <thead>
         <tr>
-          <th scope="col">Titre</th>
-          <th scope="col">Description</th>
-          <th scope="col">Horaires</th>
+          <th scope="col">{{ $t('providerPage.activities.tableHeaders.title') }}</th>
+          <th scope="col">{{ $t('providerPage.activities.tableHeaders.description') }}</th>
+          <th scope="col">{{ $t('providerPage.activities.tableHeaders.schedules') }}</th>
         </tr>
         </thead>
         <tbody>
@@ -20,10 +25,17 @@
           <td>{{ activity.description }}</td>
           <td>
             <ul>
-              <li v-for="(schedule, sIndex) in activity.schedules" :key="sIndex" class="d-flex justify-content-between align-items-center">
+              <li
+                  v-for="(schedule, sIndex) in activity.schedules"
+                  :key="sIndex"
+                  class="d-flex justify-content-between align-items-center"
+              >
                 <span>{{ schedule.start_time }} - {{ schedule.end_time }}</span>
-                <button class="btn btn-outline-primary" @click="registerForActivity(schedule.id, user.id)">
-                  S'inscrire
+                <button
+                    class="btn btn-outline-primary"
+                    @click="registerForActivity(schedule.id, user.id)"
+                >
+                  {{ $t('providerPage.activities.register') }}
                 </button>
               </li>
             </ul>
@@ -33,37 +45,67 @@
       </table>
     </div>
     <div v-else>
-      <p>Aucune activité disponible pour le moment.</p>
+      <p>{{ $t('providerPage.activities.noneAvailable') }}</p>
     </div>
 
-    <button class="btn btn-outline-secondary my-4" @click="showContactForm = !showContactForm">
-      Contact
+    <button
+        class="btn btn-outline-secondary my-4"
+        @click="showContactForm = !showContactForm"
+    >
+      {{ $t('providerPage.contact.button') }}
     </button>
 
     <div v-if="showContactForm" class="mt-4">
-      <h2>Contactez-nous</h2>
+      <h2>{{ $t('providerPage.contact.title') }}</h2>
       <form @submit.prevent="submitContactForm">
         <div class="mb-3">
-          <label for="name" class="form-label">Nom</label>
-          <input type="text" id="name" v-model="contactForm.name" class="form-control" required />
+          <label for="name" class="form-label">{{ $t('providerPage.contact.form.name') }}</label>
+          <input
+              type="text"
+              id="name"
+              v-model="contactForm.name"
+              class="form-control"
+              required
+          />
         </div>
         <div class="mb-3">
-          <label for="email" class="form-label">Email</label>
-          <input type="email" id="email" v-model="contactForm.email" class="form-control" required />
+          <label for="email" class="form-label">{{ $t('providerPage.contact.form.email') }}</label>
+          <input
+              type="email"
+              id="email"
+              v-model="contactForm.email"
+              class="form-control"
+              required
+          />
         </div>
         <div class="mb-3">
-          <label for="subject" class="form-label">Objet</label>
-          <input type="text" id="subject" v-model="contactForm.subject" class="form-control" required />
+          <label for="subject" class="form-label">{{ $t('providerPage.contact.form.subject') }}</label>
+          <input
+              type="text"
+              id="subject"
+              v-model="contactForm.subject"
+              class="form-control"
+              required
+          />
         </div>
         <div class="mb-3">
-          <label for="message" class="form-label">Message</label>
-          <textarea id="message" v-model="contactForm.message" class="form-control" rows="4" required></textarea>
+          <label for="message" class="form-label">{{ $t('providerPage.contact.form.message') }}</label>
+          <textarea
+              id="message"
+              v-model="contactForm.message"
+              class="form-control"
+              rows="4"
+              required
+          ></textarea>
         </div>
-        <button type="submit" class="btn btn-primary">Envoyer</button>
+        <button type="submit" class="btn btn-primary">
+          {{ $t('providerPage.contact.form.submit') }}
+        </button>
       </form>
     </div>
   </div>
 </template>
+
 
 <script>
 import { mapState, mapActions } from "vuex";
@@ -97,6 +139,7 @@ export default {
     async loadProviderData() {
       try {
         const providerId = parseInt(this.$route.params.id);
+        console.log("providerId", providerId);
         const response = await getProviderFromAPI(providerId);
         if (response) {
           this.provider.id = response.id;
