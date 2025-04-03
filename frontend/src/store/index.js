@@ -6,13 +6,19 @@ import Services from "@/services/services"
 import activites from "@/store/activites";
 import language from "./language";
 import {fetchUserData, logout} from "@/services/auth.service";
-import {getProductByTypeService, postProduct, deleteProductById, getProductByProviderId} from "@/services/product.service"
 import {
     addEventDatesFromAPI,
     deleteProviderEvent,
     getEventsByProviderFromAPI,
     getProvidersFromAPI
 } from "@/services/event.service";
+import {
+    getProductByTypeService,
+    postProductService,
+    deleteProductByIdService,
+    getProductByProviderIdService,
+    putProductByIdService
+} from "@/services/product.service"
 
 Vue.use(Vuex)
 
@@ -25,6 +31,7 @@ export default new Vuex.Store({
     plugins: [vuexPersist.plugin],
     state: {
         products:[],
+        currentProduct:[],
         user: null,
         userType: null,
         counter: {
@@ -55,10 +62,6 @@ export default new Vuex.Store({
             state.counter[providerId]++;
         },
         setProducts(state, products) {
-            if (!Array.isArray(products)) {
-                console.error("Erreur: setProducts attend un tableau !");
-                return;
-            }
             state.products = [...products];
         },
         setUser(state, user) {
@@ -66,6 +69,9 @@ export default new Vuex.Store({
         },
         setProviders(state, activities) {
             state.providers = activities;
+        },
+        setCurrentProduct(state, products){
+            state.currentProduct = products;
         }
     },
     actions: {
@@ -173,11 +179,11 @@ export default new Vuex.Store({
                 console.error(`Erreur lors de l'ajout de l'activité : ${error.message}`);
             }
         },
-        async postProduct({commit,getters}, formData) {
+        async postProduct({commit,state}, formData) {
             let result = null
-            formData.append("provider_id",getters.getUserType.id)
+            formData.append("provider_id",state.user.id)
             try {
-                result = await postProduct(formData)
+                result = await postProductService(formData)
                 if (result.error === 0) {
                     commit(result.data)
                 }
@@ -209,7 +215,7 @@ export default new Vuex.Store({
         async deleteProductById({commit}, id) {
             let result = null
             try {
-                result = await deleteProductById(id)
+                result = await deleteProductByIdService(id)
                 console.log("Réponse brute de l'API :", result.data);
                 if (result.error === 0) {
                     commit("setProducts", result.data)
@@ -223,10 +229,10 @@ export default new Vuex.Store({
                 console.log("Cas anormal dans deleteProductById()")
             }
         },
-        async getProductByProviderId({commit},id){
+        async getProductByProviderId({commit},id,data){
             let result = null
             try {
-                result = await getProductByProviderId(id)
+                result = await getProductByProviderIdService(id,data)
                 if (result.error === 0){
                     commit("setProducts",result.data)
                 }
@@ -262,7 +268,23 @@ export default new Vuex.Store({
             } catch (error) {
                 console.error(`Erreur lors de la récupération du fournisseur : ${error.message}`);
             }
-        }
+        },
+        async putProductById({ commit }, { id, data }){
+            let result = null
+            console.log(id+data)
+            try {
+                result = await putProductByIdService(id,data)
+                if (result.error === 0){
+                    commit('setCurrentProduct', result.data);
+                }
+                else {
+                    console.log('erreur : '+result.data)
+                }
+            }
+            catch (err){
+                console.log("Cas anormal dans putProductById")
+            }
+        },
     },
     modules:{
         activites,

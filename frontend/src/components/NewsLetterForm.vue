@@ -1,44 +1,42 @@
 <template>
   <div class="newsletter-form">
-    <h3>Abonnez-vous à notre newsletter</h3>
-    <form @submit.prevent="submit">
-      <div class="form-group">
-        <input
-            v-model="email"
-            type="email"
-            class="form-control"
-            placeholder="Entrez votre e-mail"
-            required
-        />
-      </div>
-      <button type="submit" class="btn btn-primary">S'abonner</button>
-    </form>
-    <p v-if="message" :class="{'text-success': success, 'text-danger': !success}">
-      {{ message }}
-    </p>
+    <div class="form-layout">
+      <input
+          v-model="email"
+          type="email"
+          placeholder="Entrez votre email"
+          class="form-control"
+      />
+      <button @click="subscribe" class="btn btn-success">S'abonner</button>
+    </div>
+    <p v-if="message" class="mt-3 text-info fw-semibold">{{ message }}</p>
   </div>
 </template>
 
 <script>
+import { postRequest } from "@/services/axios.service";
+
 export default {
   data() {
     return {
-      email: "exemple@gmail.com",
+      email: "",
       message: "",
-      success: false,
     };
   },
   methods: {
-    submit() {
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(this.email)) {
-        this.message = "Adresse e-mail invalide. Veuillez réessayer.";
-        this.success = false;
+    async subscribe() {
+      if (!this.email) {
+        this.message = "Veuillez entrer une adresse email.";
+        return;
+      }
+
+      const res = await postRequest("api/newsletter/subscribe", { email: this.email }, "Newsletter Subscription");
+
+      if (!res.error) {
+        this.message = "✅ Abonnement réussi ! Vérifiez votre boîte mail.";
+        this.email = "";
       } else {
-        this.message = "Merci pour votre inscription !";
-        this.success = true;
-        this.$emit("subscribe-newsletter", this.email);
-        this.email = "exemple@gmail.com";
+        this.message = "❌ Erreur : " + (res.data?.message || "Impossible de s'abonner.");
       }
     },
   },
@@ -47,15 +45,19 @@ export default {
 
 <style scoped>
 .newsletter-form {
-  margin: 20px auto;
-  text-align: center;
+  width: 100%;
 }
 
-.text-success {
-  color: green;
+.form-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
 }
 
-.text-danger {
-  color: red;
+@media (min-width: 576px) {
+  .form-layout {
+    flex-direction: row;
+    justify-content: center;
+  }
 }
 </style>

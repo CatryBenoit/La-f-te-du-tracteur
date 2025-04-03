@@ -15,45 +15,40 @@ router.post("/", upload.single("image"), productController.addProduct);
  *   schemas:
  *     Product:
  *       type: object
- *       required:
- *         - name
- *         - description
- *         - price
- *         - stock
- *         - type
- *         - provider_id
  *       properties:
+ *         id:
+ *           type: integer
+ *           example: 1
  *         name:
  *           type: string
- *           description: Name of the product
+ *           example: "T-shirt"
  *         description:
  *           type: string
- *           description: Description of the product
+ *           example: "100% coton"
  *         price:
  *           type: number
  *           format: float
- *           description: Price of the product
+ *           example: 19.99
  *         stock:
  *           type: integer
- *           description: Quantity of the product in stock
+ *           example: 50
  *         type:
  *           type: integer
- *           description: Type of the product
+ *           example: 1
  *         provider_id:
  *           type: integer
- *           description: ID of the provider who supplies the product
- *       example:
- *         name: "Laptop ASUS ROG"
- *         description: "Gaming laptop with RTX 4070 and Intel i9 processor"
- *         price: 1999.99
- *         stock: 15
- *         type: 1
- *         provider_id: 2
+ *           example: 2
+ *         image_path:
+ *           type: string
+ *           example: "https://res.cloudinary.com/dh1jymwrh/image/upload/v1743534994/VALTRA1053-zoom_lo1vcu.jpg"
+ *         created_at:
+ *           type: string
+ *           format: date-time
  */
 
 /**
  * @swagger
- * /api/products:
+ * /products:
  *   post:
  *     summary: Create a new product
  *     description: Add a new product to the system
@@ -81,7 +76,7 @@ router.post("/", upload.single("image"), productController.addProduct);
 router.post('/', upload.single('image'), productController.addProduct);
 /**
  * @swagger
- * /api/products/type/{type}:
+ * /products/type/{type}:
  *   get:
  *     summary: Get all products by type
  *     description: Retrieve all products of a specific type
@@ -115,7 +110,7 @@ router.get('/type/:type', productController.getProductsByType);
 
 /**
  * @swagger
- * /api/products/{id}:
+ * /products/{id}:
  *   delete:
  *     summary: Supprime un produit par son ID
  *     description: Supprime un produit spécifique de la base de données.
@@ -166,7 +161,7 @@ router.delete('/:id', productController.deleteProduct);
 
 /**
  * @swagger
- * /api/products/provider/{id}:
+ * /products/provider/{id}:
  *   get:
  *     summary: Get all products by provider Id
  *     description: Retrieve all products of a specific provider
@@ -198,5 +193,75 @@ router.delete('/:id', productController.deleteProduct);
  */
 
 router.get('/provider/:providerId', productController.getProductsByProviderId);
+
+/**
+ * @swagger
+ * /products/{id}:
+ *   put:
+ *     summary: Update an existing product
+ *     description: Update product details by ID (supports partial updates)
+ *     tags:
+ *       - product
+ *     operationId: updateProduct
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *         description: ID of the product to update
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         multipart/form-data:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               name:
+ *                 type: string
+ *                 example: "T-shirt premium"
+ *               description:
+ *                 type: string
+ *                 example: "Nouveau design 2024"
+ *               price:
+ *                 type: number
+ *                 format: float
+ *                 example: 29.99
+ *               stock:
+ *                 type: integer
+ *                 example: 100
+ *               type:
+ *                 type: integer
+ *                 example: 1
+ *               provider_id:
+ *                 type: integer
+ *                 example: 5
+ *               image:
+ *                 type: string
+ *                 format: binary
+ *     responses:
+ *       200:
+ *         description: Product updated successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Product'
+ *       400:
+ *         description: Invalid ID or missing all updatable fields
+ *       404:
+ *         description: Product not found
+ *       500:
+ *         description: Server error (Cloudinary or database)
+ */
+router.put('/:id', upload.single('image'), productController.updateProduct);
+
+
+
+const productController = require('../controllers/productController');
+
+// Route pour créer un produit et test pour les trad
+router.post('/products', productController.createProduct);
+
+
 
 module.exports = router;

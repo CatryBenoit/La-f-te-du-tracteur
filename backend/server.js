@@ -61,18 +61,26 @@ app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpecs));
 app.use('/user', userRouter);
 app.use('/api/events', eventRouter);
 
-//route pour map
-app.use('/api/map/getdata', mapDataRouter);
-app.use('/api/map/getdata/admin', mapDataRouter);
-app.use('/api/map/setActivity', mapDataRouter);
+// Routes pour la carte interactive
+const mapDataRouter = require('./routes/mapData.route');
+app.use('/map', mapDataRouter)
 
-//route pour les produits
-app.use('/uploads', express.static('uploads'));
-app.use('/products', productRouter);
-app.use('/products/type', productRouter);
+// Produits
+//app.use('/uploads', express.static('uploads'));
+//app.use('/products', productRouter);
+//app.use('/products/type', productRouter);
+
+// Newsletter
+app.use('/api/newsletter', newsletterRouter);
 
 app.use('/events', eventRouter);
 
+//tet trad
+//const productRoutes = require('../routes/product.router');
+//app.use('/api', productRoutes);
+
+
+// Lancement du serveur
 app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);
 });

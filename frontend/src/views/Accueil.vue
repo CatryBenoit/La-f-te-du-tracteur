@@ -93,9 +93,11 @@
         </router-link>
       </div>
 
-      <div class="newsletter-section">
-        <h3>Restez informé des dernières actualités !</h3>
-        <NewsLetterForm @subscribe-newsletter="handleSubscription" />
+      <div class="newsletter-section container">
+        <div class="card-newsletter shadow">
+          <h3 class="mb-4">📬 Restez informé des dernières actualités !</h3>
+          <NewsLetterForm @subscribe-newsletter="handleSubscription" />
+        </div>
       </div>
     </section>
   </div>
@@ -217,14 +219,31 @@ export default {
   font-size: 2em;
 }
 
+/* section newsletter stylisée */
 .newsletter-section {
-  text-align: center;
-  padding: 20px;
-  background-color: #f8f9fa;
-  border-radius: 8px;
-  margin-top: auto;
+  display: flex;
+  justify-content: center;
+  padding: 40px 0;
+  background-color: #f4f4f4;
+  margin-top: 60px;
 }
 
+.card-newsletter {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  max-width: 600px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.card-newsletter h3 {
+  font-size: 1.8rem;
+  color: #28a745;
+}
+
+/* page entière */
 .home-page {
   display: flex;
   flex-direction: column;

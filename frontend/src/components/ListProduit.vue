@@ -1,22 +1,6 @@
 <template>
   <div class="container mt-5">
   <h1>Gestion de vos produits</h1>
-
-  <!-- Formulaire pour ajouter/modifier un produit
-  <form @submit.prevent="saveProduct" class="mb-4">
-    <div class="mb-3">
-      <label for="productName" class="form-label">Nom du produit</label>
-      <input type="text" class="form-control" id="productName" v-model="currentProduct.name" required>
-    </div>
-    <div class="mb-3">
-      <label for="productDescription" class="form-label">Description</label>
-      <textarea class="form-control" id="productDescription" v-model="currentProduct.description"></textarea>
-    </div>
-    <button type="submit" class="btn btn-primary">
-      {{ isEditing ? 'Modifier' : 'Ajouter' }}
-    </button>
-  </form>
-  -->
   <!-- Liste des produits -->
   <table class="table">
     <thead>
@@ -46,23 +30,25 @@
 </template>
 
 <script>
-import {mapActions, mapState} from 'vuex';
+import {mapActions, mapMutations, mapState} from 'vuex';
+import router from "@/router";
 
 export default {
   computed: {
-    ...mapState(['user']),
-    ...mapState(['products']),
-
+    ...mapState(['user',"products"])
   },
   methods: {
+    ...mapMutations(['setCurrentProduct']),
     ...mapActions(["getProductByProviderId", "deleteProductById"]),
     editProduct(product){
-      console.log("edit "+product)
+      console.log(product)
+      this.setCurrentProduct(product)
+      router.push(`/goodie/edit/${product.id}`)
     },
     deleteProduct(product) {
       this.deleteProductById(product.id);
       alert(`Vous avez supprimé "${product.name}" de la boutique.`);
-      this.getProductByProviderId(product.id)
+      this.getProductByProviderId(this.user.id)
     }
   },
   mounted() {

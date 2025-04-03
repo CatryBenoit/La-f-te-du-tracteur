@@ -12,9 +12,10 @@ const getDataMap = async (req, res) => {
 };
 
 // Contrôleur pour récupérer les données de la carte pour un administrateur
-const getDataMapAdmin = async (req, res) => {
+const getDataMapAdminEmplacment = async (req, res) => {
     try {
-        const data = await mapDataService.getDataMapAdmin();
+        console.log("ici")
+        const data = await mapDataService.getDataMapAdminEmplacment();
         res.status(200).json(data);
     } catch (error) {
         console.log(error)
@@ -33,8 +34,23 @@ const setActivitySurEmplacement = async (req, res) => {
     }
 };
 
+
+const getDataMapAdminEvent = async (req, res) => {
+    try {
+        const events = await mapDataService.getDataMapAdminEvent();
+        res.status(200).json(events);
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({
+            message: 'Erreur lors de la récupération des événements',
+            error: error.message
+        });
+    }
+};
+
 module.exports = {
     getDataMap,
-    getDataMapAdmin,
-    setActivitySurEmplacement
+    getDataMapAdminEmplacment,
+    setActivitySurEmplacement,
+    getDataMapAdminEvent
 };

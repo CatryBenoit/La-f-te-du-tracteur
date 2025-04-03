@@ -12,7 +12,14 @@ module.exports = (sequelize) => {
             type: DataTypes.STRING, allowNull: true
         }, provider_id: {
             type: DataTypes.INTEGER, allowNull: false
-        }
+        }, id_emplacement: {
+            type: DataTypes.INTEGER,
+            references: {
+                model: 'emplacement',
+                key: 'id'
+            },
+            allowNull: true
+        },
     }, {
         tableName: 'events', timestamps: true
     });
@@ -20,6 +27,8 @@ module.exports = (sequelize) => {
     Event.associate = (models) => {
         Event.hasMany(models.EventDate, {foreignKey: 'event_id', onDelete: 'CASCADE', as: 'schedules'});
         Event.belongsTo(models.User, { as: "provider", foreignKey: "provider_id" });
+        Event.belongsTo(models.EventType, { foreignKey: 'event_type_id' });
+        Event.belongsTo(models.Emplacement, { foreignKey: 'id_emplacement', as: 'emplacement' });
     };
 
     return Event;

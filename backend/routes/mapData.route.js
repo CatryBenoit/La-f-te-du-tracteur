@@ -3,7 +3,6 @@ const mapController = require('../controllers/mapData.controller');
 
 const router = express.Router();
 //data carte
-router.get('/', mapController.getDataMap);
 /**
  * @swagger
  * /map/getdata:
@@ -52,34 +51,85 @@ router.get('/', mapController.getDataMap);
  *       '500':
  *         description: Erreur serveur interne
  */
+router.get('/getdata', mapController.getDataMap);
 
-// Route pour récupérer les données de la carte pour un admin
-router.get('/', mapController.getDataMapAdmin);
 
+// Route pour récupérer les emplacement pour un admin
 /**
  * @swagger
- * /map/getdata/admin:
+ * /map/getdata/admin/emplacement:
  *   get:
  *     description: Récupère les données de la carte pour un administrateur.
- *     tags:
- *       - Carte
+ *     tags: [Admin - Carte]
  *     responses:
  *       '200':
  *         description: Données récupérées avec succès
  *       '500':
  *         description: Erreur serveur interne
  */
+router.get('/getdata/admin/emplacement', mapController.getDataMapAdminEmplacment);
+
+
+/**
+ * @swagger
+ * /map/getdata/admin/event:
+ *   get:
+ *     summary: Récupère tous les événements avec leurs types et providers
+ *     tags: [Admin - Carte]
+ *     responses:
+ *       200:
+ *         description: Liste des événements avec leurs types et infos providers
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 type: object
+ *                 properties:
+ *                   id:
+ *                     type: integer
+ *                   title:
+ *                     type: string
+ *                   description:
+ *                     type: string
+ *                   imageUrl:
+ *                     type: string
+ *                   emplacement_id:
+ *                     type: integer
+ *                   type:
+ *                     type: object
+ *                     properties:
+ *                       id:
+ *                         type: integer
+ *                       label:
+ *                         type: string
+ *                       image_url:
+ *                         type: string
+ *                   provider:
+ *                     type: object
+ *                     properties:
+ *                       id:
+ *                         type: integer
+ *                       firstName:
+ *                         type: string
+ *                       lastName:
+ *                         type: string
+ *                       email:
+ *                         type: string
+ *       500:
+ *         description: Erreur serveur
+ */
+router.get('/getdata/admin/event', mapController.getDataMapAdminEvent);
+
+
 
 // Route pour définir l'activité sur un emplacement spécifique
-router.post('/', mapController.setActivitySurEmplacement);
-
 /**
  * @swagger
  * /map/setActivity:
  *   post:
  *     description: Définit l'activité d'un emplacement.
- *     tags:
- *       - Carte
+ *     tags: [Admin - Carte]
  *     parameters:
  *       - in: body
  *         name: data
@@ -104,6 +154,10 @@ router.post('/', mapController.setActivitySurEmplacement);
  *       '500':
  *         description: Erreur serveur interne
  */
+router.post('/setActivity', mapController.setActivitySurEmplacement);
+
+
+
 
 module.exports = router;
 

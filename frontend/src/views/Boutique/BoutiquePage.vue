@@ -1,7 +1,7 @@
 <template>
   <div class="container">
 
-    <list-produit v-if="getUserType.id===1"></list-produit>
+    <list-produit v-if="user && user.userTypeId===2"></list-produit>
 
     <div class="grid-container" v-else>
       <div v-for="(goodie, index) in products" :key="index" class="goodie-card">
@@ -18,16 +18,17 @@
         :product="selectedProduct"
         @close="selectedProduct = null"
     />
-    <button @click="goToPage" v-if="getUserType.id===1">
+    <b-button variant="success" @click="goToPage" v-if="user && user.userTypeId===2">
       ajouter un article
-    </button>
+    </b-button>
   </div>
 </template>
 
 <script>
 import ProductDetails from './Goodies.vue';
-import { mapActions, mapState,mapGetters } from 'vuex';
+import { mapActions, mapState } from 'vuex';
 import ListProduit from "@/components/ListProduit.vue";
+import router from "@/router";
 
 export default {
   components: {ListProduit, ProductDetails },
@@ -35,8 +36,7 @@ export default {
     ...mapState({
       isLoggedIn: state => state.user,
     }),
-    ...mapState(['products']),
-    ...mapGetters(["getUserType"])
+    ...mapState(['products','user']),
   },
   name: 'ProductList',
   data: () => {
@@ -66,14 +66,14 @@ export default {
       this.selectedProduct = product;
     },
     goToPage() {
-      this.$router.push('/goodies');
+      router.push(`/goodie/add`)
     },
   },
   mounted() {
-    if (this.getUserType.id !== 1) {
+    if (!this.user || this.user.userTypeId !== 2) {
       this.getProductByType(1);
     } else {
-      this.getProductByProviderId(1)
+      this.getProductByProviderId(this.user.id)
     }
   }
 };

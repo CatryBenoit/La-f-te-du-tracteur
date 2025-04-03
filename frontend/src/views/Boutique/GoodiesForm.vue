@@ -1,6 +1,6 @@
 <template>
   <div class="container mt-5">
-    <h2 class="mb-4">Ajouter un Goodies</h2>
+    <h2 class="mb-4">{{ isEditMode ? 'Modifier' : 'Ajouter' }} un Goodies</h2>
     <b-form @submit.prevent="submitForm">
       <!-- Champ pour le label du goodies -->
       <b-form-group label="Label du Goodies :" label-for="labelGoodies">
@@ -46,57 +46,94 @@
         ></b-form-input>
       </b-form-group>
 
-      <!-- Champ pour téléverser une image -->
+
       <b-form-group label="Image du Goodies :" label-for="image">
-        <input type="file" @change="handleFileUpload" required />
+        <input type="file" @change="handleFileUpload"/>
       </b-form-group>
 
-      <!-- Bouton de soumission -->
-      <b-button type="submit" variant="primary">Ajouter le Goodies</b-button>
+      <b-button type="submit" variant="primary">
+        {{ isEditMode ? 'Mettre à jour' : 'Ajouter' }} le Goodies
+      </b-button>
     </b-form>
   </div>
 </template>
 
 <script>
-import { mapActions } from 'vuex';
+import {mapActions, mapState} from 'vuex';
+
 export default {
+  computed: {
+    ...mapState(['currentProduct'])
+  },
   data() {
     return {
+      isEditMode: false,
+      productId: null,
       form: {
         name: '',
         price: null,
         description: '',
         stock: null,
-        type:1,
+        type: 1,
         image: null,
       },
     };
   },
+  created() {
+    if (this.$route.params.id) {
+      this.isEditMode = true;
+      this.productId = this.$route.params.id;
+      this.loadProductData();
+    }
+  },
   methods: {
-    ...mapActions(["postProduct"]),
+    ...mapActions(["postProduct", "putProductById"]),
+    async loadProductData() {
+      try {
+        const product = this.currentProduct;
+        this.form = {
+          name: product.name,
+          price: product.price,
+          description: product.description,
+          stock: product.stock,
+          type: product.type,
+          image: null // On ne pré-remplit pas l'image existante
+        };
+      } catch (error) {
+        console.error("Erreur chargement produit:", error);
+        await this.$router.push('/Boutique');
+      }
+    },
+
     submitForm() {
-      // Création d'un FormData pour gérer l'upload d'images
       const formData = new FormData();
       formData.append("name", this.form.name);
       formData.append("price", this.form.price);
       formData.append("description", this.form.description);
       formData.append("stock", this.form.stock);
       formData.append("type", this.form.type);
+
       if (this.form.image) {
         formData.append("image", this.form.image);
       }
+      console.log("ID type:", typeof this.productId, "Value:"+this.productId) // Debug crucial
+      console.log(this.productId,formData)
 
-      // Envoi des données via Vuex
-      this.postProduct(formData)
+      const action = this.isEditMode
+          ? this.putProductById({id: Number(this.productId), data: formData})
+          : this.postProduct(formData);
+
+      action
           .then(() => {
-            alert('Goodies ajouté avec succès !');
+            alert(`Goodies ${this.isEditMode ? 'mis à jour' : 'ajouté'} avec succès !`);
             this.$router.push('/Boutique');
           })
           .catch((error) => {
-            console.error("Erreur lors de l'ajout du produit :", error);
-            alert("Erreur lors de l'ajout du goodies.");
+            console.error("Erreur:", error);
+            alert(`Erreur lors de ${this.isEditMode ? 'la modification' : "l'ajout"}`);
           });
     },
+
     handleFileUpload(event) {
       this.form.image = event.target.files[0];
     },
