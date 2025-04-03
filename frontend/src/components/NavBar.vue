@@ -4,7 +4,7 @@
       <div class="d-flex align-items-center">
         <img src="@/assets/logosae.webp" class="img-fluid" style="max-height: 4vh;" alt="Logo">
       </div>
-      <b-navbar-brand href="#">{{ $t('navbar.title') }}</b-navbar-brand>
+      <b-navbar-brand href="#">Fête du tracteur</b-navbar-brand>
 
       <b-navbar-toggle target="nav-collapse"></b-navbar-toggle>
 

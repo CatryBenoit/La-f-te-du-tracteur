@@ -13,10 +13,10 @@ const db = {};
 
 fs.readdirSync(__dirname)
     .filter(function (file) {
-        return (file.indexOf('.') !== 0) && (file !== "index.js");
+        return (file.indexOf('.') !== 0) && (file !== "index.js")
     })
     .forEach(function (file) {
-        let model = require(path.join(__dirname, file))(sequelize, Sequelize);
+        let model = require(path.join(__dirname, file))(sequelize);
         db[model.name] = model;
     });
 
@@ -31,7 +31,7 @@ db.Sequelize = Sequelize;
 
 module.exports = db;
 
-const {User, UserType} = require('../models');
+const {User, UserType, Event, EventDate, Registration} = require('../models');
 
 async function insertInitialData() {
     try {
@@ -51,6 +51,8 @@ async function insertInitialData() {
                 lastName: 'provider',
                 emailId: 'provider@provider.com',
                 password: 'provider',
+                title: 'Provider',
+                description: 'I am a provider',
                 userTypeId: 2
             }
         });

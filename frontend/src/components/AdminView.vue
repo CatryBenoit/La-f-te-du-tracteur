@@ -16,6 +16,9 @@
       <li class="nav-item">
         <a class="nav-link" :class="{ active: activeTab === 'presta' }" @click="activeTab = 'presta'">Prestataire</a>
       </li>
+      <li class="nav-item">
+        <a class="nav-link" :class="{ active: activeTab === 'charts' }" @click="activeTab = 'charts'">Statistiques</a>
+      </li>
     </ul>
 
     <!-- Onglet Liste des Utilisateurs et Événements -->
@@ -50,6 +53,10 @@
       <GestionPresta/>
 
     </div>
+
+    <div v-if="activeTab === 'charts'">
+      <AdminChartsView />
+    </div>
   </div>
 </template>
 
@@ -59,10 +66,12 @@ import MapAdmin from "@/components/MapAdmin.vue";
 import PrestataireAdmin from "@/components/AdminPrestataireInscription.vue";
 import AdminDefilerInscription from "@/components/AdminDefilerInscription.vue";
 import GestionPresta from "@/components/AdminPrestaGestion.vue"
+import AdminChartsView from "@/components/AdminChartsView.vue";
 
 export default {
   name: "AdminView",
   components: {
+    AdminChartsView,
     MapAdmin,
     PrestataireAdmin,
     AdminDefilerInscription,

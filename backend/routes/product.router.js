@@ -1,4 +1,4 @@
-const express = require("express");
+/*const express = require("express");
 const upload = require("../middlewares/uploadMiddleware");
 const productController = require("../controllers/productController");
 const passport = require("passport");
@@ -6,9 +6,7 @@ const userController = require("../controllers/user.controller");
 
 const router = express.Router();
 
-router.post("/", upload.single("image"), productController.addProduct);
-
-
+*/
 /**
  * @swagger
  * components:
@@ -73,7 +71,7 @@ router.post("/", upload.single("image"), productController.addProduct);
  *       500:
  *         description: Server error
  */
-router.post('/', upload.single('image'), productController.addProduct);
+//router.post('/', upload.single('image'), productController.addProduct);
 /**
  * @swagger
  * /products/type/{type}:
@@ -106,7 +104,7 @@ router.post('/', upload.single('image'), productController.addProduct);
  *       500:
  *         description: Server error
  */
-router.get('/type/:type', productController.getProductsByType);
+//router.get('/type/:type', productController.getProductsByType);
 
 /**
  * @swagger
@@ -156,7 +154,7 @@ router.get('/type/:type', productController.getProductsByType);
  *                   example: "Failed to delete product"
  */
 
-router.delete('/:id', productController.deleteProduct);
+//router.delete('/:id', productController.deleteProduct);
 
 
 /**
@@ -192,7 +190,7 @@ router.delete('/:id', productController.deleteProduct);
  *         description: Server error
  */
 
-router.get('/provider/:providerId', productController.getProductsByProviderId);
+//router.get('/provider/:providerId', productController.getProductsByProviderId);
 
 /**
  * @swagger
@@ -253,6 +251,11 @@ router.get('/provider/:providerId', productController.getProductsByProviderId);
  *       500:
  *         description: Server error (Cloudinary or database)
  */
-router.put('/:id', upload.single('image'), productController.updateProduct);
+//router.put('/:id', upload.single('image'), productController.updateProduct);
 
-module.exports = router;
+// Route pour créer un produit et test pour les trad
+//router.post('/products', productController.createProduct);
+
+
+
+//module.exports = router;

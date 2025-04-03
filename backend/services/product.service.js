@@ -109,3 +109,71 @@ exports.updateProduct = async (productId, productData) => {
         throw new Error(err.message || 'Failed to update product');
     }
 };
+
+
+const { ProductTranslation } = require('../models');
+const translate = require('@vitalets/google-translate-api');
+
+/**
+ * Traduit un texte dans une langue cible.
+ */
+async function translateText(text, targetLang) {
+    try {
+        const result = await translate(text, { to: targetLang });
+        return result.text;
+    } catch (error) {
+        console.error('Erreur lors de la traduction:', error);
+        return text; // Retourne le texte d'origine en cas d'erreur
+    }
+}
+
+/**
+ * Crée un produit et ajoute une traduction en anglais.
+ */
+async function createProductWithTranslation(productData) {
+    try {
+        if (!productData.name || !productData.description) {
+            throw new Error("Nom et description requis.");
+        }
+
+        const newProduct = await Product.create({
+            price: productData.price,
+            stock: productData.stock,
+            type: productData.type,
+            image_path: productData.image_path,
+            provider_id: productData.provider_id,
+            created_at: new Date()
+        });
+
+        console.log('Produit créé avec succès:', newProduct.id);
+
+        await ProductTranslation.create({
+            product_id: newProduct.id,
+            language_id: 'fr',
+            name: productData.name,
+            description: productData.description
+        });
+
+        // Traduction en anglais
+        const translatedName = await translateText(productData.name, 'en');
+        const translatedDescription = await translateText(productData.description, 'en');
+
+        if (translatedName && translatedDescription) {
+            await ProductTranslation.create({
+                product_id: newProduct.id,
+                language_id: 'en',
+                name: translatedName,
+                description: translatedDescription
+            });
+
+            console.log('Traduction anglaise ajoutée.');
+        }
+
+        return newProduct;
+    } catch (error) {
+        console.error('Erreur service produit:', error);
+        throw error;
+    }
+}
+
+module.exports = { createProductWithTranslation };

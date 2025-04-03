@@ -1,4 +1,5 @@
 const userService = require('../services/user.service');
+const cloudinary = require("../config/cloudinary");
 
 exports.getUser = async (req, res) => {
     const id = req.user.id;
@@ -20,13 +21,33 @@ exports.getUser = async (req, res) => {
 exports.updateUser = async (req, res) => {
     const id = req.user.id;
 
-    const { firstName, lastName, emailId } = req.body;
+    console.log(req.body);
+
+    let image_path = null;
+    if (req.file) {
+        const result = await new Promise((resolve, reject) => {
+            cloudinary.uploader.upload_stream(
+                {folder: "users"},
+                (error, result) => {
+                    if (error) reject(error);
+                    else resolve(result);
+                }
+            ).end(req.file.buffer);
+        });
+
+        image_path = result.secure_url;
+        console.log("image path : "+image_path)
+    }
+
+    /*const { firstName, lastName, emailId } = req.body;
 
     if (!firstName || !lastName || !emailId ) {
         return res.status(400).json({
             error: 'Missing required fields: id, name, login, password, email, or typeId.',
         });
-    }
+    }*/
+
+    req.body.imageUrl = image_path;
 
     try {
         const updatedUser = await userService.updateUser(id, req.body);

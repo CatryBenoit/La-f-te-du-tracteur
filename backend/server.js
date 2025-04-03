@@ -16,7 +16,7 @@ require('./config/passport')(passport);
 app.use(passport.initialize());
 
 // Connexion à la base de données
-db.sequelize.sync({ alter: true }) //
+db.sequelize.sync({ alter: true  })
     .then(() => {
         console.log("Database synchronized.");
     })
@@ -24,26 +24,36 @@ db.sequelize.sync({ alter: true }) //
         console.log("Database sync error:", err);
     });
 
-// Middleware de log
+const productRouter = require("./routes/product.router")
+
+
 const logMiddleware = require("./middlewares/log.middleware");
 app.use(logMiddleware);
 
-// CORS - autoriser l'accès depuis le front en localhost:8080
+const corsOptions ={
+    origin:['http://localhost:3000', 'http://localhost:8080'],
+    credentials:true,            //access-control-allow-credentials:true
+    //optionSuccessStatus:200
+}
+app.use(cors(corsOptions));
+
+
+// Middlewares
+app.use(express.json());
+//app.use(logMiddleware);
 app.use(cors({
-    origin: 'http://localhost:8080',
-    credentials: true,
-    methods: ['GET', 'POST', 'PUT', 'DELETE'],
-    allowedHeaders: ['Origin', 'Content-Type', 'Accept', 'Authorization'],
+    origin: ['http://localhost:8080', 'http://localhost:3000'], // Autoriser toutes les origines (à adapter en production)
+    methods: ['GET', 'POST', 'PUT', 'DELETE'], // Autoriser les méthodes nécessaires
+    credentials: true,  // Active l'envoi de cookies
+    allowedHeaders: ['Content-Type', 'Authorization'],  // En-têtes autorisés
 }));
 
 // Body parser
 app.use(express.json());
 
 // Routes
-const mapDataRouter = require("./routes/mapData.route");
 const userRouter = require("./routes/user.router");
 const eventRouter = require("./routes/eventRouter");
-const productRouter = require("./routes/product.router");
 const newsletterRouter = require("./routes/newsletter.router");
 const authRoutes = require('./routes/auth.router');
 const orderRoutes = require('./routes/order.router');
@@ -55,9 +65,8 @@ app.use('/user', userRouter);
 app.use('/api/events', eventRouter);
 
 // Routes pour la carte interactive
-app.use('/api/map/getdata', mapDataRouter);
-app.use('/api/map/getdata/admin', mapDataRouter);
-app.use('/api/map/setActivity', mapDataRouter);
+const mapDataRouter = require('./routes/mapData.route');
+app.use('/map', mapDataRouter)
 
 // Produits
 app.use('/uploads', express.static('uploads'));
@@ -66,6 +75,13 @@ app.use('/products/type', productRouter);
 
 // Newsletter
 app.use('/api/newsletter', newsletterRouter);
+
+app.use('/events', eventRouter);
+
+//tet trad
+//const productRoutes = require('../routes/product.router');
+//app.use('/api', productRoutes);
+
 
 // Order
 app.use('/orders',orderRoutes)

@@ -7,6 +7,12 @@ import panier from "@/store/panier";
 import language from "./language";
 import {fetchUserData, logout} from "@/services/auth.service";
 import {
+    addEventDatesFromAPI,
+    deleteProviderEvent,
+    getEventsByProviderFromAPI,
+    getProvidersFromAPI
+} from "@/services/event.service";
+import {
     getProductByTypeService,
     postProductService,
     deleteProductByIdService,
@@ -31,7 +37,8 @@ export default new Vuex.Store({
         locale: localStorage.getItem('user-locale') || 'fr',
         counter: {
 
-        }
+        },
+        providers: [],
     },
     getters: {
         getUserType: state => state.userType,
@@ -61,6 +68,9 @@ export default new Vuex.Store({
         },
         setUser(state, user) {
             state.user = user;
+        },
+        setProviders(state, activities) {
+            state.providers = activities;
         },
         setCurrentProduct(state, products){
             state.currentProduct = products;
@@ -121,19 +131,14 @@ export default new Vuex.Store({
         },
         async fetchUserPlanningByProvider({ commit }, providerId) {
             console.log('store', providerId);
-            const planning = await Services.getEventsWithSchedulesByProvider(providerId);
+            const planning = await getEventsByProviderFromAPI(providerId);
             console.log(planning);
-            commit("SET_USER_PLANNING", planning.data);
+            await commit("SET_USER_PLANNING", planning);
         },
+        // eslint-disable-next-line no-unused-vars
         async deleteProviderEvent({ commit }, eventId) {
             try {
-                const response = await Services.deleteProviderEvent(eventId);
-                if (response.error === 0) {
-                    commit("SET_USER_PLANNING", response.data);
-                    console.log("Événement supprimé avec succès.");
-                } else {
-                    console.error("Erreur : Impossible de supprimer l'événement.");
-                }
+                await deleteProviderEvent(eventId)
             } catch (error) {
                 console.error(`Erreur lors de la suppression de l'événement : ${error.message}`);
             }
@@ -152,16 +157,13 @@ export default new Vuex.Store({
                 console.error(`Erreur lors de l'ajout de l'événement : ${error.message}`);
             }
         },
-        async addProviderSchedule({commit}, {newSchedule, eventId}) {
+        // eslint-disable-next-line no-unused-vars
+        async addProviderSchedule({commit}, data) {
+            await console.log('store', data);
             try {
-                console.log("store", newSchedule, eventId);
-                const response = await Services.addEventSchedule(newSchedule, eventId);
-                if (response.error === 0) {
-                    console.log("Horaire ajouté avec succès.");
-                    commit("SET_USER_PLANNING", response.data);
-                } else {
-                    console.error("Erreur : Impossible d'ajouter l'horaire.");
-                }
+                console.log("store", data.startTime, data.endTime, data.eventId);
+                await addEventDatesFromAPI(data);
+
             } catch (error) {
                 console.error(`Erreur lors de l'ajout de l'horaire : ${error.message}`);
             }
@@ -245,6 +247,31 @@ export default new Vuex.Store({
             }
             catch (err){
                 console.log("Cas anormal dans getProductdyProviderId")
+            }
+        },async fetchProviders({commit}){
+            let result = null;
+            try {
+                result = await getProvidersFromAPI();
+                console.log(result);
+                if (result) {
+                    commit("setProviders", result);
+                } else {
+                    console.log(result);
+                }
+            } catch (error) {
+                console.error(`Erreur lors de la récupération des fournisseurs : ${error.message}`);
+            }
+        }, async getProvider({commit}, id) {
+            let result = null;
+            try {
+                result = await getProvidersFromAPI(id)
+                if (result.error === 0) {
+                    commit("setProviders", result.data);
+                } else {
+                    console.log(result.data);
+                }
+            } catch (error) {
+                console.error(`Erreur lors de la récupération du fournisseur : ${error.message}`);
             }
         },
         async putProductById({ commit }, { id, data }){
