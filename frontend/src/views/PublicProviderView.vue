@@ -97,6 +97,7 @@ export default {
     async loadProviderData() {
       try {
         const providerId = parseInt(this.$route.params.id);
+        console.log("providerId", providerId);
         const response = await getProviderFromAPI(providerId);
         if (response) {
           this.provider.id = response.id;

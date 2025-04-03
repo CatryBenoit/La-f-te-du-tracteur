@@ -42,6 +42,7 @@ app.use(express.json());
 // Routes
 const userRouter = require("./routes/user.router");
 const eventRouter = require("./routes/eventRouter");
+app.use('/events', eventRouter);
 const newsletterRouter = require("./routes/newsletter.router");
 const authRoutes = require('./routes/auth.router');
 const faqRoutes = require('./routes/faq.routes');
