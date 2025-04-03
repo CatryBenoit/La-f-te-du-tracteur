@@ -24,7 +24,7 @@
               <b-button
                   variant="outline-danger"
                   size="sm"
-                  @click="removeFromCart(index)"
+                  @click="removeFromCart(cartItem)"
                   v-b-tooltip.hover :title="$t('cart.items.remove')"
               >
                 <b-icon-trash></b-icon-trash>
@@ -62,7 +62,7 @@
 </template>
 
 <script>
-import {mapState, mapMutations, mapActions, mapGetters} from "vuex";
+import {mapState, mapActions, mapGetters} from "vuex";
 import { BBadge, BIconTrash, BIconCartX, BIconCreditCard } from 'bootstrap-vue';
 import router from "@/router";
 
@@ -82,13 +82,17 @@ export default {
     }
   },
   methods: {
-    ...mapMutations("panier", ["removeFromCart"]),
-    ...mapActions("panier",["getProductFromOrder"]),
+    ...mapActions("panier",["getProductFromOrder","removeOrderItemFromCart"]),
     formatPrice(price) {
       return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(price);
     },
     checkout() {
       router.push('/commande')
+    },
+    removeFromCart(product){
+      console.log(product.id)
+      this.removeOrderItemFromCart(product.id)
+      this.getProductFromOrder()
     }
   },
   mounted() {
