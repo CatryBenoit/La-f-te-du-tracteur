@@ -119,24 +119,6 @@ async function putRequest(uri, data, name, config = {}) {
     return response.data;
 }
 
-
-async function putRequest(uri, data, name, config = {}) {
-    let response = null;
-    try {
-        if (data instanceof FormData) {
-            config.headers = {
-                ...config.headers,
-                "Content-Type": "multipart/form-data",
-            };
-        }
-
-        response = await axiosAgent.put(uri, data, config);
-    } catch (err) {
-        response = handleError(name, err);
-    }
-    return response.data;
-}
-
 export {
     postRequest,
     getRequest,

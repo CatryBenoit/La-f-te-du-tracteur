@@ -1,6 +1,6 @@
 import Vue from 'vue'
 import Vuex from 'vuex'
-import {getOrderByIdService} from "@/services/order.service";
+//import {getOrderByIdService} from "@/services/order.service";
 Vue.use(Vuex)
 
 export default({
@@ -42,7 +42,7 @@ export default({
         async clearCart({commit}) {
             commit('clearCart');  // Action pour vider le panier
         },
-        async getCartByUserID({commit},id){
+        /*async getCartByUserID({commit},id){
             let result = null
             try {
                 result = await getOrderByIdService(id)
@@ -57,6 +57,6 @@ export default({
             catch(err) {
                 console.log("Cas anormal dans getCartByUserID()")
             }
-        }
+        }*/
     }
 })

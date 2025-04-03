@@ -204,4 +204,4 @@ exports.updateProduct = async (req, res) => {
 
 
 
-module.exports = { createProduct };
+module.exports = {  };

@@ -62,7 +62,6 @@ app.use('/user', userRouter);
 app.use('/api/events', eventRouter);
 
 // Routes pour la carte interactive
-const mapDataRouter = require('./routes/mapData.route');
 app.use('/map', mapDataRouter)
 
 // Produits
@@ -71,6 +70,7 @@ app.use('/map', mapDataRouter)
 //app.use('/products/type', productRouter);
 
 // Newsletter
+const newsletterRouter = require("./routes/newsletter.router")
 app.use('/api/newsletter', newsletterRouter);
 
 app.use('/events', eventRouter);

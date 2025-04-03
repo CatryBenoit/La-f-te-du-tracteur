@@ -8,7 +8,7 @@ import LoginView from "@/views/AuthView.vue";
 import AccountHome from "@/views/AccountHome.vue";
 import UserProfile from "@/views/UserProfile.vue";
 import inscriptionPresta from "@/views/inscriptionPrestataire.vue";
-import AddGoodies from "@/views/GoodiesForm.vue";
+//import AddGoodies from "@/views/GoodiesForm.vue";
 
 Vue.use(VueRouter);
 
@@ -37,9 +37,9 @@ const routes = [
 
     // Activités
     {
-        path: '/Activites',
+        path: '/activities',
         name: 'activities',
-        component: () => import('@/views/ActivitiesView.vue'),
+        component: () => import('@/views/ProvidersCardsView.vue'),
         children: [
             { path: 'repas', name: 'activity-meal', component: () => import('@/views/ActiviteRepas.vue') },
             { path: 'course-tracteur', name: 'activity-tractor-race', component: () => import('@/views/ActiviteCourseTracteur.vue') },
@@ -61,7 +61,7 @@ const routes = [
     { path: '/adminMap', name: 'AdminMap', component: () => import('@/views/MapAdminGestion.vue') },
 
     // Goodies
-    { path: '/goodies', component: AddGoodies },
+    //{ path: '/goodies', component: AddGoodies },
     { path: '/goodie/edit/:id', name: 'EditGoodie', component: () => import('@/views/Boutique/GoodiesForm.vue') },
     { path: '/goodie/add', name: 'AddGoodie', component: () => import('@/views/Boutique/GoodiesForm.vue') },
 
@@ -73,8 +73,6 @@ const router = new VueRouter({
     mode: 'history',
     base: process.env.BASE_URL,
     routes
-import Vue from 'vue';
-import VueRouter from 'vue-router';
 
 });
 

@@ -111,7 +111,7 @@ exports.updateProduct = async (productId, productData) => {
 };
 
 
-const { Product, ProductTranslation } = require('../models');
+const { ProductTranslation } = require('../models');
 const translate = require('@vitalets/google-translate-api');
 
 /**
@@ -150,7 +150,7 @@ async function createProductWithTranslation(productData) {
         await ProductTranslation.create({
             product_id: newProduct.id,
             language_id: 'fr',
-            name: productData.name,,
+            name: productData.name,
             description: productData.description
         });
 

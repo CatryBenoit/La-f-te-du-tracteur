@@ -9,7 +9,7 @@ module.exports = function (sequelize) {
             allowNull: false
         },
         price: {
-            type: DataTypes.ARRAY(DataTypes.DECIMAL(10, 2)),
+            type: DataTypes.DECIMAL(10, 2),
             allowNull: false
         },
         stock: {
@@ -24,7 +24,7 @@ module.exports = function (sequelize) {
             }
         },
         image_path: {
-            type: DataTypes.ARRAY(DataTypes.STRING(255)),
+            type: DataTypes.STRING(255),
             allowNull: false
         },
         provider_id: {
