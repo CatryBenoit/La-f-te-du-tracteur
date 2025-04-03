@@ -5,68 +5,85 @@
     <div class="faq-types">
       <button
           v-for="type in types"
-          :key="type.idTypeQuestion"
-          @click="setActiveType(type.idTypeQuestion)"
-          :class="['faq-type-button', { active: activeType === type.idTypeQuestion }]"
+          :key="type"
+          @click="setActiveType(type)"
+          :class="['faq-type-button', { active: activeType === type }]"
       >
-        {{ type.LabelTypeQuestion }}
+        {{ getCategoryLabel(type) }}
       </button>
     </div>
 
     <div v-if="activeType" class="faq-questions">
-      <h2>Questions sur {{ getActiveTypeLabel() }}</h2>
+      <h2>Questions sur la catégorie {{ getCategoryLabel(activeType) }}</h2>
 
       <div
           v-for="question in getQuestionsByType(activeType)"
-          :key="question.idQuestion"
-          :class="['faq-question-card', { expanded: activeQuestion === question.idQuestion }]"
+          :key="question.id"
+          :class="['faq-question-card', { expanded: activeQuestion === question.id }]"
       >
-        <h3 @click="toggleQuestion(question.idQuestion)">
-          {{ question.Question }}
+        <h3 @click="toggleQuestion(question.id)">
+          {{ question.question }}
         </h3>
-        <p v-if="activeQuestion === question.idQuestion">
-          {{ question.response }}
+        <p v-if="activeQuestion === question.id">
+          {{ question.answer }}
         </p>
       </div>
     </div>
   </div>
 </template>
 
-
 <script>
-import questionsData from "@/assets/FaqData.json";
-import typesData from "@/assets/typeQuestionData.json";
+import { getAllFAQs, getAllCategories } from "@/services/faq.service.js";
 
 export default {
   name: "FaqPage",
   data() {
     return {
-      questions: questionsData,
-      types: typesData,
+      questions: [],
+      categories: [],
       activeType: null,
       activeQuestion: null,
     };
   },
+  computed: {
+    types() {
+      const uniqueCategories = new Set(this.questions.map(q => q.category_id));
+      return Array.from(uniqueCategories);
+    }
+  },
   methods: {
+    getCategoryLabel(id) {
+      const category = this.categories.find(cat => cat.id === id);
+      return category ? category.label : `Catégorie ${id}`;
+    },
+    async fetchFAQs() {
+      try {
+        this.questions = await getAllFAQs();
+        this.categories = await getAllCategories();
+      } catch (error) {
+        console.error("Erreur lors de la récupération des FAQs :", error);
+      }
+    },
     setActiveType(typeId) {
       this.activeType = typeId;
       this.activeQuestion = null;
     },
     getQuestionsByType(typeId) {
-      return this.questions.filter((question) => question.typequestion === typeId);
+      return this.questions.filter((q) => q.category_id === typeId);
     },
     toggleQuestion(questionId) {
       this.activeQuestion = this.activeQuestion === questionId ? null : questionId;
     },
-    getActiveTypeLabel() {
-      const type = this.types.find((t) => t.idTypeQuestion === this.activeType);
-      return type ? type.LabelTypeQuestion : "";
-    },
   },
+  mounted() {
+    this.fetchFAQs();
+  }
 };
 </script>
 
+
 <style scoped>
+/* Ton style d'origine inchangé */
 .faq-container {
   margin-top: 100px;
   padding: 0 20px;
@@ -178,5 +195,4 @@ export default {
     transform: translateY(0);
   }
 }
-
 </style>

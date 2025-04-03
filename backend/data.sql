@@ -198,3 +198,42 @@ CREATE TABLE order_items (
                              price DECIMAL(10,2) NOT NULL CHECK (price >= 0),
                              subtotal DECIMAL(10,2) GENERATED ALWAYS AS (quantity * price) STORED
 );
+
+-- Création des catégories (avec un champ label)
+CREATE TABLE IF NOT EXISTS faq_category (
+                                            id SERIAL PRIMARY KEY,
+                                            label VARCHAR(255) NOT NULL
+    );
+
+-- Création de la table FAQ (sans translations pour le moment)
+CREATE TABLE IF NOT EXISTS faq (
+                                   id SERIAL PRIMARY KEY,
+                                   category_id INTEGER NOT NULL REFERENCES faq_category(id),
+    question TEXT NOT NULL,
+    answer TEXT NOT NULL
+    );
+
+-- Nettoyage préalable
+DELETE FROM faq;
+DELETE FROM faq_category;
+
+-- Insertion des catégories avec labels
+INSERT INTO faq_category (id, label) VALUES
+                                         (1, 'Lieux et date'),
+                                         (2, 'Activités'),
+                                         (3, 'Stands');
+
+-- Insertion des FAQs
+INSERT INTO faq (category_id, question, answer)
+VALUES
+    (1, 'Où se passe la fête du tracteur ?', 'La fête du tracteur se déroule à La Sommette.'),
+    (1, 'Quand se déroule la fête du tracteur ?', 'La fête du tracteur se déroulera le dimanche 7 septembre 2025.'),
+    (1, 'Comment se rendre à la fête du tracteur ?', 'Vous pouvez vous rendre à la fête du tracteur en voiture.'),
+    (1, 'Y a-t-il un parking sur place ?', 'Un grand parking vous attend sur place.'),
+    (2, 'Où voir les activités proposées ?', 'Consultez la section ''Activités'' pour découvrir toutes les activités à découvrir le jour J.'),
+    (2, 'Comment s''inscrire au défilé ?', 'Un formulaire sera prochainement mis à disposition pour vous inscrire.'),
+    (3, 'Quels types de stands seront présents ?', 'Vous trouverez des stands de produits locaux, des stands alimentaires, et des stands artisanaux.'),
+    (3, 'Est-ce qu''il y aura des stands alimentaires ?', 'Oui, plusieurs stands alimentaires proposeront des plats et des boissons tout au long de la journée.'),
+    (3, 'Peut-on acheter des produits locaux sur place ?', 'Oui, des producteurs locaux proposeront leurs produits dans des stands dédiés.'),
+    (3, 'Y aura-t-il des stands pour les enfants ?', 'Oui, des stands avec des activités pour enfants seront disponibles.'),
+    (3, 'Les stands acceptent-ils les paiements par carte bancaire ?', 'La plupart des stands acceptent les paiements par carte bancaire, mais il est conseillé d''apporter un peu d''espèces.');
