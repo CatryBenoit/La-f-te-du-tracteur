@@ -45,5 +45,117 @@
       "race": "<h3>A pedal tractor race for the younger ones</h3><br>A friendly pedal tractor race that will delight young future participants!",
       "drinks": "<h3>Don't be afraid to get thirsty!</h3><br>Our teams are here to supply you all day!"
     }
+  },
+  "newsletter": {
+    "placeholder": "Enter your email",
+    "button": "Subscribe",
+    "success": "✅ Subscription successful! Please check your mailbox.",
+    "error": "❌ Error: {message}",
+    "validation": "Please enter an email address."
+  },
+  "userRoles": {
+    "visitor": "You are logged in as visitor",
+    "provider": "You are logged in as provider",
+    "admin": "You are logged in as administrator",
+    "error": "User type error"
+  },
+  "tabs": {
+    "schedule": "Your schedule",
+    "info": "My information",
+    "management": "User management",
+    "disabled": "Disabled content"
+  },
+  "schedule": {
+    "activity": "Activity",
+    "description": "Description",
+    "time": "Schedule",
+    "actions": "Actions",
+    "delete": "Delete",
+    "add": "Add"
+  },
+  "userInfo": {
+    "firstName": "First name",
+    "lastName": "Last name",
+    "email": "Email"
+  },
+  "userManagement": {
+    "id": "ID",
+    "login": "Login",
+    "name": "Name",
+    "firstName": "First name",
+    "email": "Email",
+    "role": "Role"
+  },
+  "messages": {
+    "disabledContent": "Disabled content is disabled.",
+    "loadingError": "Loading error",
+    "deletionSuccess": "Deletion successful"
+  },
+  "providers": {
+    "title": "Providers list",
+    "card": {
+      "imageAlt": "Provider image",
+      "viewDetails": "View details"
+    }
+  },
+  "providerPage": {
+    "title": "Provider details",
+    "imageAlt": "Provider image",
+    "activities": {
+      "title": "Available activities",
+      "tableHeaders": {
+        "title": "Title",
+        "description": "Description",
+        "schedules": "Schedules"
+      },
+      "noneAvailable": "No activities available at the moment.",
+      "register": "Register"
+    },
+    "contact": {
+      "button": "Contact",
+      "title": "Contact us",
+      "form": {
+        "name": "Name",
+        "email": "Email",
+        "subject": "Subject",
+        "message": "Message",
+        "submit": "Send"
+      }
+    }
+  },
+  "productsPage": {
+    "title": "Shop",
+    "products": {
+      "title": "Products",
+      "price": "Price",
+      "buy": "Buy",
+      "imageAlt": "Product image"
+    },
+    "meals": {
+      "title": "Food & Drinks",
+      "price": "Price",
+      "buy": "Buy",
+      "imageAlt": "Meal image"
+    },
+    "actions": {
+      "addItem": "Add an item"
+    }
+  },
+  "cart": {
+    "title": "Your Cart",
+    "empty": {
+      "message": "Your cart is empty",
+      "icon": "b-icon-cart-x"
+    },
+    "items": {
+      "quantity": "Quantity",
+      "remove": "Remove"
+    },
+    "summary": {
+      "total": "Total",
+      "checkout": "Checkout",
+      "checkoutIcon": "b-icon-credit-card"
+    }
   }
+
 }
