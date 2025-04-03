@@ -24,9 +24,6 @@ db.sequelize.sync({ alter: true  })
         console.log("Database sync error:", err);
     });
 
-const mapDataRouter = require("./routes/mapData.route")
-const userRouter = require("./routes/user.router");
-const eventRouter = require("./routes/eventRouter");
 const productRouter = require("./routes/product.router")
 
 
