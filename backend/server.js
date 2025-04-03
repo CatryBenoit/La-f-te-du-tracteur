@@ -29,12 +29,20 @@ const logMiddleware = require("./middlewares/log.middleware");
 app.use(logMiddleware);
 
 // CORS - autoriser l'accès depuis le front en localhost:8080
-app.use(cors({
-    origin: 'http://localhost:8080',
+const corsOptions = {
+    origin: ['http://localhost:8080', 'http://localhost:8081'],  // Accepte les 2 frontends
     credentials: true,
-    methods: ['GET', 'POST', 'PUT', 'DELETE'],
-    allowedHeaders: ['Origin', 'Content-Type', 'Accept', 'Authorization'],
-}));
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept'],
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    optionsSuccessStatus: 200
+};
+
+app.use(cors(corsOptions));  // Active CORS avec les options
+
+// Gère les pré-requêtes CORS
+app.options('*', cors(corsOptions));
+
+
 
 // Body parser
 app.use(express.json());

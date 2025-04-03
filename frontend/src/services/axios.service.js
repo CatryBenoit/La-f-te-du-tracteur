@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const axiosAgent = axios.create({
-    baseURL: 'http://localhost:3000/',
+    baseURL: 'http://localhost:3000',
     headers: {
         'Content-Type': 'application/json',
         'Accept': 'application/json',
@@ -9,6 +9,16 @@ const axiosAgent = axios.create({
     },
     withCredentials: true,
 })
+
+axiosAgent.interceptors.request.use(config => {
+    const token = localStorage.getItem('accessToken');
+    if (token) {
+        config.headers['Authorization'] = `Bearer ${token}`;
+    }
+    return config;
+}, error => {
+    return Promise.reject(error);
+});
 
 function handleError(serviceName, err) {
     if (err.response) {
@@ -72,7 +82,8 @@ async function postRequest(uri, data, name, config = {}) {
 
 async function getRequest(uri, name, config = {}) {
     let response = null
-    console.log(config.baseURL+uri)
+    console.log("test")
+    console.log(axiosAgent.defaults.baseURL + uri);
     try {
         response = await axiosAgent.get(uri, config)
     } catch (err) {
