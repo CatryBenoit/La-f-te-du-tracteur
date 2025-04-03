@@ -6,16 +6,17 @@ const swaggerSpecs = require("./config/swagger.js");
 const cors = require('cors');
 const cookieParser = require('cookie-parser');
 const i18nMiddleware = require('./middlewares/i18n.middleware');
+
 const app = express();
-app.use(cookieParser()); // Nécessaire pour lire les cookies
-app.use(i18nMiddleware); // Middleware de traduction
-require('./config/passport')(passport); // Charge la config de Passport
+const db = require("./models");
+
+app.use(cookieParser());
+app.use(i18nMiddleware);
+require('./config/passport')(passport);
 app.use(passport.initialize());
 
-
-
-const db = require("./models");
-db.sequelize.sync({alter: true})
+// Connexion à la base de données
+db.sequelize.sync({ alter: true  })
     .then(() => {
         console.log("Database synchronized.");
     })
@@ -31,8 +32,6 @@ const productRouter = require("./routes/product.router")
 
 const logMiddleware = require("./middlewares/log.middleware");
 app.use(logMiddleware);
-
-const PORT = process.env.PORT || 3000;
 
 const corsOptions ={
     origin:['http://localhost:3000', 'http://localhost:8080'],
@@ -52,16 +51,22 @@ app.use(cors({
     allowedHeaders: ['Content-Type', 'Authorization'],  // En-têtes autorisés
 }));
 
-// Routes d'authentification
-const authRoutes = require('./routes/auth.router');
-app.use('/auth', authRoutes);
+// Body parser
+app.use(express.json());
 
 // Routes
+const userRouter = require("./routes/user.router");
+const eventRouter = require("./routes/eventRouter");
+const newsletterRouter = require("./routes/newsletter.router");
+const authRoutes = require('./routes/auth.router');
+
+app.use('/auth', authRoutes);
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpecs));
 app.use('/user', userRouter);
 app.use('/api/events', eventRouter);
 
 // Routes pour la carte interactive
+const mapDataRouter = require('./routes/mapData.route');
 app.use('/map', mapDataRouter)
 
 // Produits
@@ -70,7 +75,6 @@ app.use('/map', mapDataRouter)
 //app.use('/products/type', productRouter);
 
 // Newsletter
-const newsletterRouter = require("./routes/newsletter.router")
 app.use('/api/newsletter', newsletterRouter);
 
 app.use('/events', eventRouter);
@@ -81,6 +85,7 @@ app.use('/events', eventRouter);
 
 
 // Lancement du serveur
+const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);
 });

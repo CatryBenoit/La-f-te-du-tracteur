@@ -8,6 +8,7 @@ const getDataMap = async () => {
             include: [{
                 model: Event,
                 as: 'event',
+                required: true, // Garantit qu'on ne récupère que les emplacements avec événement
                 attributes: ['id', 'title', 'description', 'provider_id', 'imageurl'],
                 include: [{
                     model: EventType,
@@ -16,31 +17,23 @@ const getDataMap = async () => {
             }]
         });
 
-        // Transformer les données dans le format demandé
-        const formattedData = emplacements.map(emplacement => {
-            const event = emplacement.event;
+        // Transformation des données dans le format exact demandé
+        const formattedData = emplacements.map(item => ({
+            id: item.id, // ID de l'emplacement
+            coords: [item.lat, item.lon], // Tableau [lat, lng]
+            imageUrl: item.event.imageurl, // URL de l'image du type
+            nomActivite: item.event.title, // Nom de l'event
+            description: item.event.description, // Description de l'event
+            imagePopup: item.event.EventType.image_url, // Image de l'event
+            type_activite_id: item.event.EventType.id, // ID du type
+            provider: item.event.provider_id, // ID du provider
+            type_activite_label: item.event.EventType.label // Nom du type d'activité
+        }));
 
-            return {
-                id: emplacement.id.toString(),
-                coords: {
-                    lat: parseFloat(emplacement.lat),
-                    lng: parseFloat(emplacement.lon)
-                },
-                imageUrl: event?.imageurl || 'https://example.com/default-image.jpg',
-                nomActivite: event?.title || 'Activité sans nom',
-                description: event?.description || 'Description non disponible',
-                imagePopup: event?.EventType?.image_url || 'https://example.com/default-popup.jpg',
-                type_activite_id: event?.EventType?.id || null,
-                provider: event?.provider_id || null,
-                // Ajout des informations supplémentaires du type d'événement
-                type_activite_label: event?.EventType?.label || 'Type inconnu'
-            };
-        });
-
-        console.log("Données formatées (Admin) :", JSON.stringify(formattedData, null, 2));
+        console.log(`✅ ${formattedData.length} emplacements avec événements trouvés`);
         return formattedData;
     } catch (error) {
-        console.error("❌ Erreur lors de la récupération des données Admin :", error);
+        console.error("❌ Erreur lors de la récupération des emplacements avec événements:", error);
         throw error;
     }
 };
