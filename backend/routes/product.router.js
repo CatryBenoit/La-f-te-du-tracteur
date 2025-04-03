@@ -255,4 +255,13 @@ router.get('/provider/:providerId', productController.getProductsByProviderId);
  */
 router.put('/:id', upload.single('image'), productController.updateProduct);
 
+
+
+const productController = require('../controllers/productController');
+
+// Route pour créer un produit et test pour les trad
+router.post('/products', productController.createProduct);
+
+
+
 module.exports = router;

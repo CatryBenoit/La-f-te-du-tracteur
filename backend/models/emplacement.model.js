@@ -1,11 +1,11 @@
 const { DataTypes } = require("sequelize");
 
 module.exports = (sequelize) => {
-    return sequelize.define(
+    const Emplacement = sequelize.define(
         "Emplacement",
         {
             id: {
-                type: DataTypes.INTEGER, // Type SERIAL = INTEGER avec auto-incrémentation
+                type: DataTypes.INTEGER,
                 autoIncrement: true,
                 primaryKey: true,
             },
@@ -23,4 +23,11 @@ module.exports = (sequelize) => {
             timestamps: false,
         }
     );
+
+    // Définition des relations
+    Emplacement.associate = (models) => {
+        Emplacement.hasOne(models.Event, { foreignKey: "id_emplacement", as: "event" });
+    };
+
+    return Emplacement;
 };

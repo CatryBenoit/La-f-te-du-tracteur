@@ -16,7 +16,7 @@ require('./config/passport')(passport);
 app.use(passport.initialize());
 
 // Connexion à la base de données
-db.sequelize.sync({ force: true  })
+db.sequelize.sync({ alter: true  })
     .then(() => {
         console.log("Database synchronized.");
     })
@@ -40,10 +40,8 @@ app.use(cors({
 app.use(express.json());
 
 // Routes
-const mapDataRouter = require("./routes/mapData.route");
 const userRouter = require("./routes/user.router");
 const eventRouter = require("./routes/eventRouter");
-const productRouter = require("./routes/product.router");
 const newsletterRouter = require("./routes/newsletter.router");
 const authRoutes = require('./routes/auth.router');
 
@@ -53,17 +51,21 @@ app.use('/user', userRouter);
 app.use('/api/events', eventRouter);
 
 // Routes pour la carte interactive
-app.use('/api/map/getdata', mapDataRouter);
-app.use('/api/map/getdata/admin', mapDataRouter);
-app.use('/api/map/setActivity', mapDataRouter);
+const mapDataRouter = require('./routes/mapData.route');
+app.use('/map', mapDataRouter)
 
 // Produits
-app.use('/uploads', express.static('uploads'));
-app.use('/products', productRouter);
-app.use('/products/type', productRouter);
+//app.use('/uploads', express.static('uploads'));
+//app.use('/products', productRouter);
+//app.use('/products/type', productRouter);
 
 // Newsletter
 app.use('/api/newsletter', newsletterRouter);
+
+//tet trad
+//const productRoutes = require('../routes/product.router');
+//app.use('/api', productRoutes);
+
 
 // Lancement du serveur
 const PORT = process.env.PORT || 3000;

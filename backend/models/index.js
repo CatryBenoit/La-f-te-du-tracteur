@@ -27,25 +27,26 @@ Object.keys(db).forEach(function (modelName) {
 });
 
 db.sequelize = sequelize;
+db.Sequelize = Sequelize;
 
 
 module.exports = db;
 
-const {UserType, User , Language, Emplacement,EventType,Event,EventDate, Product, InscriptionsDefile} = require('../models');
+const {UserType, User , Language, Emplacement,EventType,Event,EventDate, Product, InscriptionsDefile,Registration} = require('../models');
 
 async function insertInitialData() {
     try {
-        await UserType.bulkCreate({where: {id: 1, type: 'public'}});
-        await UserType.bulkCreate({where: {id: 2, type: 'provider'}});
-        await UserType.bulkCreate({where: {id: 3, type: 'organizer'}});
+        await UserType.findOrCreate({where: {id: 1, type: 'public'}});
+        await UserType.findOrCreate({where: {id: 2, type: 'provider'}});
+        await UserType.findOrCreate({where: {id: 3, type: 'organizer'}});
 
-        await User.bulkCreate({
+        await User.findOrCreate({
             where: {emailId: 'public@public.com'}, defaults: {
                 firstName: 'public', lastName: 'public', emailId: 'public@public.com', password: 'public', userTypeId: 1
             }
         });
 
-        await User.bulkCreate({
+        await User.findOrCreate({
             where: {emailId: 'provider@provider.com'}, defaults: {
                 firstName: 'provider',
                 lastName: 'provider',
@@ -55,13 +56,13 @@ async function insertInitialData() {
             }
         });
 
-        await User.bulkCreate({
+        await User.findOrCreate({
             where: {emailId: 'organizer@organizer.com'}, defaults: {
                 firstName: 'organizer', lastName: 'organizer', emailId: 'organizer@organizer.com', password: 'organizer', userTypeId: 3
             }
         });
 
-        await User.bulkCreate({
+        await User.findOrCreate({
             where: {emailId: 'john.client@example.com' },
             defaults: {
                 firstName: 'John',
@@ -72,7 +73,7 @@ async function insertInitialData() {
             }
         });
 
-        await User.bulkCreate({
+        await User.findOrCreate({
             where: {emailId: 'alice.martin@example.com' },
             defaults: {
                 firstName: 'Alice',
@@ -83,7 +84,7 @@ async function insertInitialData() {
             }
         });
 
-        await User.bulkCreate({
+        await User.findOrCreate({
             where: {emailId: 'bob.dupont@example.com' },
             defaults: {
                 firstName: 'Bob',
@@ -94,7 +95,7 @@ async function insertInitialData() {
             }
         });
 
-        await User.bulkCreate({
+        await User.findOrCreate({
             where: {emailId: 'sophie.lambert@example.com' },
             defaults: {
                 firstName: 'Sophie',
@@ -106,7 +107,7 @@ async function insertInitialData() {
         });
 
         // Providers (type 2)
-        await User.bulkCreate({
+        await User.findOrCreate({
             where: {emailId: 'comite@example.com' },
             defaults: {
                 firstName: 'Comité',
@@ -117,7 +118,7 @@ async function insertInitialData() {
             }
         });
 
-        await User.bulkCreate({
+        await User.findOrCreate({
             where: {emailId: 'jean.marchand@example.com' },
             defaults: {
                 firstName: 'Jean',
@@ -128,7 +129,7 @@ async function insertInitialData() {
             }
         });
 
-        await User.bulkCreate({
+        await User.findOrCreate({
             where: {emailId: 'emma.dubois@example.com' },
             defaults: {
                 firstName: 'Emma',
@@ -139,7 +140,7 @@ async function insertInitialData() {
             }
         });
 
-        await User.bulkCreate({
+        await User.findOrCreate({
             where: {emailId: 'lucien.berger@example.com' },
             defaults: {
                 firstName: 'Lucien',
@@ -150,7 +151,7 @@ async function insertInitialData() {
             }
         });
 
-        await User.bulkCreate({
+        await User.findOrCreate({
             where: {emailId: 'claire.moreau@example.com' },
             defaults: {
                 firstName: 'Claire',
@@ -161,7 +162,7 @@ async function insertInitialData() {
             }
         });
 
-        await User.bulkCreate({
+        await User.findOrCreate({
             where: {emailId: 'marc.lefebvre@example.com' },
             defaults: {
                 firstName: 'Marc',
@@ -172,7 +173,7 @@ async function insertInitialData() {
             }
         });
 
-        await User.bulkCreate({
+        await User.findOrCreate({
             where: {emailId: 'nathalie.simon@example.com' },
             defaults: {
                 firstName: 'Nathalie',
@@ -183,7 +184,7 @@ async function insertInitialData() {
             }
         });
 
-        await User.bulkCreate({
+        await User.findOrCreate({
             where: {emailId: 'hugo.fontaine@example.com' },
             defaults: {
                 firstName: 'Hugo',
@@ -195,12 +196,12 @@ async function insertInitialData() {
         });
 
         //language
-        await Language.bulkCreate({
+        await Language.findOrCreate({
             where: { code: 'fr' },
             defaults: { name: 'français' }
         });
 
-        await Language.bulkCreate({
+        await Language.findOrCreate({
             where: { code: 'en' },
             defaults: { name: 'anglais' }
         });
@@ -219,7 +220,7 @@ async function insertInitialData() {
         ];
 
         for (const emp of emplacements) {
-            await Emplacement.bulkCreate({
+            await Emplacement.findOrCreate({
                 where: { id: emp.id },
                 defaults: emp
             });
@@ -233,7 +234,7 @@ async function insertInitialData() {
             { id: 4, image_url: 'tracteur.jpg', label: 'Tour en Tracteur' }
         ];
         for (const type of eventTypes) {
-            await EventType.bulkCreate({
+            await EventType.findOrCreate({
                 where: { id: type.id },
                 defaults: type
             });
@@ -241,15 +242,15 @@ async function insertInitialData() {
 
         //event
         const events = [
-            { id: 1, provider_id: 5, event_type_id: 1, imageurl: 'iconRestaration.png', id_emplacement: null, title: 'Buvette', description: 'Dégustez de délicieux en-cas et rafraîchissez-vous !' },
-            { id: 2, provider_id: 5, event_type_id: 2, imageurl: 'Course.png', id_emplacement: null, title: 'Course tracteur', description: 'Prenez les commandes d’un tracteur et affrontez d’autres pilotes !' },
-            { id: 3, provider_id: 6, event_type_id: 1, imageurl: 'iconRestaration.png', id_emplacement: null, title: 'Restauration', description: 'Savourez des plats préparés avec des produits frais et locaux.' },
-            { id: 4, provider_id: 8, event_type_id: 3, imageurl: 'Souvenir.png', id_emplacement: null, title: 'Boutique souvenirs', description: 'Trouvez des articles uniques sur le thème du tracteur.' },
-            { id: 5, provider_id: 9, event_type_id: 4, imageurl: 'tracteur.jpg', id_emplacement: null, title: 'Tour en Tracteur', description: 'Découvrez la campagne lors d’une balade en tracteur.' }
+            { id: 1, provider_id: 5, event_type_id: 1, imageurl: 'iconRestaration.png', id_emplacement: 1, title: 'Buvette', description: 'Dégustez de délicieux en-cas et rafraîchissez-vous !' },
+            { id: 2, provider_id: 5, event_type_id: 2, imageurl: 'Course.png', id_emplacement: 2, title: 'Course tracteur', description: 'Prenez les commandes d’un tracteur et affrontez d’autres pilotes !' },
+            { id: 3, provider_id: 6, event_type_id: 1, imageurl: 'iconRestaration.png', id_emplacement: 3, title: 'Restauration', description: 'Savourez des plats préparés avec des produits frais et locaux.' },
+            { id: 4, provider_id: 8, event_type_id: 3, imageurl: 'Souvenir.png', id_emplacement: 4, title: 'Boutique souvenirs', description: 'Trouvez des articles uniques sur le thème du tracteur.' },
+            { id: 5, provider_id: 9, event_type_id: 4, imageurl: 'tracteur.jpg', id_emplacement: 5, title: 'Tour en Tracteur', description: 'Découvrez la campagne lors d’une balade en tracteur.' }
         ];
 
         for (const event of events) {
-            await Event.bulkCreate({
+            await Event.findOrCreate({
                 where: { id: event.id },
                 defaults: event
             });
@@ -267,7 +268,7 @@ async function insertInitialData() {
 
 
         for (const date of eventDates) {
-            await EventDate.bulkCreate({
+            await EventDate.findOrCreate({
                 where: { id: date.id },
                 defaults: date
             });
@@ -285,7 +286,7 @@ async function insertInitialData() {
         ];
 
             for (const reg of registrations) {
-                await Registration.bulkCreate({
+                await Registration.findOrCreate({
                     where: { id: reg.id },
                     defaults: reg
                 });
@@ -311,13 +312,13 @@ async function insertInitialData() {
         ];
 
         for (const product of products) {
-            await Product.bulkCreate({
+            await Product.findOrCreate({
                 where: {
                     provider_id: product.provider_id,
                     image_path: product.image_path
                 },
                 defaults: product,
-                transaction
+
             });
         }
 
@@ -353,10 +354,10 @@ async function insertInitialData() {
             }
         ];
         for (const inscription of inscriptions) {
-            await InscriptionsDefile.bulkCreate({
+            await InscriptionsDefile.findOrCreate({
                 where: { email: inscription.email }, // Vérifie l'unicité via l'email
                 defaults: inscription,
-                transaction
+
             });
         }
 
