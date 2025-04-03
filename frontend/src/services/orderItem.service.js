@@ -1,4 +1,4 @@
-import {postRequest, getRequest, putRequest} from "@/services/axios.service"
+import {postRequest, getRequest, putRequest,deleteRequest} from "@/services/axios.service"
 
 async function postOrderItemFromAPI(formData){
     return postRequest('/order-items',formData,'POSTORDERITEM')
@@ -8,6 +8,9 @@ async function putQuantityToOrderItemFromAPI(id,formData){
 }
 async function getAllProductFromOrderFromAPI(id){
     return getRequest(`/order-items/order/${id}`,'GETALLPRODUCTFROMORDER')
+}
+async function deleteorderItemFromAPI(id){
+    return deleteRequest(`/order-items/${id}`, 'DELETEORDERITEM')
 }
 async function putQuantityToOrderItemService(id,data){
     console.log("data : "+data)
@@ -19,6 +22,10 @@ async function postOrderItemService(formData) {
     let answer = await postOrderItemFromAPI(formData)
     return answer
 }
+async function deleteorderItemService(id) {
+    let answer = await deleteorderItemFromAPI(id)
+    return answer
+}
 async function getAllProductFromOrderService(id){
     let answer = await getAllProductFromOrderFromAPI(id)
     console.log(answer)
@@ -28,5 +35,6 @@ async function getAllProductFromOrderService(id){
 export {
     postOrderItemService,
     getAllProductFromOrderService,
-    putQuantityToOrderItemService
+    putQuantityToOrderItemService,
+    deleteorderItemService
 }

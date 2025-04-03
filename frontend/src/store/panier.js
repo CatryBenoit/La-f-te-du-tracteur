@@ -1,7 +1,7 @@
 import Vue from 'vue'
 import Vuex from 'vuex'
 import {postOrderService, postValidateOrderService} from '@/services/order.service'
-import {getAllProductFromOrderService, postOrderItemService, putQuantityToOrderItemService} from '@/services/orderItem.service'
+import {getAllProductFromOrderService, postOrderItemService, putQuantityToOrderItemService,deleteorderItemService} from '@/services/orderItem.service'
 
 
 Vue.use(Vuex)
@@ -154,8 +154,20 @@ export default({
                 console.log("Cas anormal dans getProductFromOrder")
             }
         },
-        async removeMealFromCart({commit}, mealId) {
-            commit('removeFromCart', mealId);  // Action pour retirer un plat du panier
+        async removeOrderItemFromCart({commit}, id) {
+            let result = null
+            try {
+                result = await deleteorderItemService(id)
+                if (result.error === 0){
+                    commit('clearCartItem', result.data);
+                }
+                else {
+                    console.log('erreur : '+result.data)
+                }
+            }
+            catch (err){
+                console.log("Cas anormal dans postValidateCommand")
+            }  // Action pour retirer un plat du panier
         },
         async clearCart({commit}) {
             commit('clearCart');  // Action pour vider le panier
