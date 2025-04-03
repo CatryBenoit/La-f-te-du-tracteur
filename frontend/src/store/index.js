@@ -7,7 +7,12 @@ import activites from "@/store/activites";
 import language from "./language";
 import {fetchUserData, logout} from "@/services/auth.service";
 import {getProductByTypeService, postProduct, deleteProductById, getProductByProviderId} from "@/services/product.service"
-import {addEventDatesFromAPI, deleteProviderEvent, getEventsByProviderFromAPI} from "@/services/event.service";
+import {
+    addEventDatesFromAPI,
+    deleteProviderEvent,
+    getEventsByProviderFromAPI,
+    getProvidersFromAPI
+} from "@/services/event.service";
 
 Vue.use(Vuex)
 
@@ -24,7 +29,8 @@ export default new Vuex.Store({
         userType: null,
         counter: {
 
-        }
+        },
+        providers: [],
     },
     getters: {
         getUserType: state => state.userType,
@@ -58,6 +64,9 @@ export default new Vuex.Store({
         setUser(state, user) {
             state.user = user;
         },
+        setProviders(state, activities) {
+            state.providers = activities;
+        }
     },
     actions: {
         async fetchUser({ commit }) {
@@ -228,8 +237,32 @@ export default new Vuex.Store({
             catch (err){
                 console.log("Cas anormal dans getProductdyProviderId")
             }
+        },async fetchProviders({commit}){
+            let result = null;
+            try {
+                result = await getProvidersFromAPI();
+                console.log(result);
+                if (result) {
+                    commit("setProviders", result);
+                } else {
+                    console.log(result);
+                }
+            } catch (error) {
+                console.error(`Erreur lors de la récupération des fournisseurs : ${error.message}`);
+            }
+        }, async getProvider({commit}, id) {
+            let result = null;
+            try {
+                result = await getProvidersFromAPI(id)
+                if (result.error === 0) {
+                    commit("setProviders", result.data);
+                } else {
+                    console.log(result.data);
+                }
+            } catch (error) {
+                console.error(`Erreur lors de la récupération du fournisseur : ${error.message}`);
+            }
         }
-
     },
     modules:{
         activites,

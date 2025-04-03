@@ -41,6 +41,31 @@ exports.createEvent = async (req, res) => {
     }
 };
 
+exports.getProvider = async (req, res) => {
+    const userId = req.params.id;
+
+    try {
+        const data = await eventService.getProvider(userId);
+        if (!data) {
+            return res.status(404).json({ error: `Provider with id ${userId} not found.` });
+        }
+        res.status(200).json(data);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+}
+
+exports.getProviders = async (req, res) => {
+    try {
+        const data = await eventService.getProviders();
+        data.map(event => event.toJSON());
+
+        res.status(200).json({data});
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+}
+
 exports.getProviderEvents = async (req, res) => {
     const userId = req.params.id;
 
@@ -184,3 +209,17 @@ exports.cancelRegistration = async (req, res) => {
         res.status(500).json({ error: error.message });
     }
 };
+
+exports.loadPlanning = async (req, res) => {
+    const userId = req.params.id;
+
+    try {
+        const data = await eventService.loadPlanning(userId);
+        if (!data) {
+            return res.status(404).json({ error: `User with id ${userId} not found.` });
+        }
+        res.status(200).json(data);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+}

@@ -221,6 +221,12 @@ router.delete('/dates/:id', passport.authenticate('jwt', {session: false}), chec
  */
 router.post('/', passport.authenticate('jwt', {session: false}), checkRole([2]), upload.single('image'), eventController.createEvent);
 
+router.get('/planning/:id', passport.authenticate('jwt', {session: false}), eventController.loadPlanning);
+
+router.get('/provider/:id', eventController.getProvider);
+
+router.get('/providers', eventController.getProviders);
+
 router.get('/:id', eventController.getProviderEvents);
 
 /**

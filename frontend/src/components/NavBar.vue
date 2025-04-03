@@ -11,7 +11,7 @@
       <b-collapse id="nav-collapse" is-nav>
         <b-navbar-nav>
           <b-nav-item href="/Accueil">Accueil</b-nav-item>
-          <b-nav-item href="/Activites">Activités</b-nav-item>
+          <b-nav-item href="/activities">Activités</b-nav-item>
           <b-nav-item href="/Map">Carte interactive</b-nav-item>
           <b-nav-item href="/Boutique">Boutique</b-nav-item>
           <b-nav-item href="/Panier">Panier</b-nav-item>
@@ -33,7 +33,7 @@
             <!-- Afficher les éléments selon l'état de connexion -->
             <template v-if="isLoggedIn">
 
-              <b-dropdown-item href="/Profile">Profil</b-dropdown-item>
+              <b-dropdown-item href="/account/profile">Profil</b-dropdown-item>
               <b-dropdown-item href="/Accueil" @click="logout">Se déconnecter</b-dropdown-item>
             </template>
             <template v-else>

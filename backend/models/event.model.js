@@ -19,6 +19,7 @@ module.exports = (sequelize) => {
 
     Event.associate = (models) => {
         Event.hasMany(models.EventDate, {foreignKey: 'event_id', onDelete: 'CASCADE', as: 'schedules'});
+        Event.belongsTo(models.User, { as: "provider", foreignKey: "provider_id" });
     };
 
     return Event;

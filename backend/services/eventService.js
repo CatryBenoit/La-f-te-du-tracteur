@@ -1,11 +1,28 @@
 const db = require('../config/db.config');
-const {Event, EventDate} = require('../models');
+const {Event, EventDate, User, Registration } = require('../models');
 
 exports.createEvent = async ({title, description, providerId, image_path}) => {
     return await Event.create({
         title: title, description: description, provider_id: providerId, image_path: image_path,
     });
 };
+
+exports.getProvider = async (providerId) => {
+    return await User.findOne({
+        where: {
+            id: providerId
+        }
+    })
+};
+
+
+exports.getProviders = async () => {
+    return await User.findAll({
+        where: {
+            userTypeId: 2
+        }
+    });
+}
 
 exports.getProviderEvents = async (providerId) => {
     return await Event.findAll({
@@ -78,15 +95,54 @@ exports.deleteEventDate = async (dateId) => {
 }
 
 exports.registerEvent = async (registrationData) => {
-    const {clientId, eventDateId} = registrationData;
-    const query = 'INSERT INTO registration (client_id, event_date_id) VALUES ($1, $2) RETURNING *';
-    const values = [clientId, eventDateId];
-    const result = await db.query(query, values);
-    return result.rows[0];
+    const { clientId, eventDateId } = registrationData;
+
+    return await Registration.create({
+        public_id: clientId,
+        event_date_id: eventDateId
+    });
 };
 
+
 exports.cancelRegistration = async (registrationId) => {
-    const query = 'DELETE FROM registration WHERE id = $1';
-    await db.query(query, [registrationId]);
-    return true;
+    try {const result = await Registration.destroy({
+            where: {
+                id: registrationId
+            }
+        });
+
+        if (result === 0) {
+            throw new Error('Enregistrement non trouvé');
+        }
+
+        return true;
+    } catch (error) {
+        console.error('Erreur lors de la suppression de l\'enregistrement:', error);
+        throw error;
+    }
+};
+
+exports.loadPlanning = async (userId) => {
+    try {
+        const registrations = await Registration.findAll({
+            where: { public_id: userId },
+            include: [
+                {
+                    model: EventDate,
+                    attributes: ['id', 'start_time', 'end_time'],
+                    include: [
+                        {
+                            model: Event,
+                            attributes: ['id', 'title', 'description', 'image_path'],
+                        }
+                    ]
+                }
+            ]
+        });
+
+        return registrations;
+    } catch (error) {
+        console.error("Erreur lors du chargement du planning :", error);
+        throw new Error("Impossible de charger le planning.");
+    }
 };

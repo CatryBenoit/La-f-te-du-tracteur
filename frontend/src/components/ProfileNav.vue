@@ -15,17 +15,20 @@
         <thead>
         <tr>
           <th scope="col">Activité</th>
+          <th scope="col">Description</th>
           <th scope="col">Horaire</th>
+          <th scope="col">Actions</th>
         </tr>
         </thead>
         <tbody>
-        <tr v-for="(activity, index) in user.planning" :key="index">
-          <td>{{ activity.title }}</td>
-          <td>{{ activity.start }} {{ activity.end }}</td>
+        <tr v-for="(activity, index) in this.planning" :key="index">
+          <td>{{ activity.EventDate.Event.title }}</td>
+          <td>{{activity.EventDate.Event.description}}</td>
+          <td>{{ activity.EventDate.start_time }} - {{ activity.EventDate.end_time }}</td>
           <td>
             <div class="d-flex justify-content-end">
               <b-button-group>
-                <b-button squared variant="outline-danger" @click="deleteActivity(activity)">Supprimer</b-button>
+                <b-button squared variant="outline-danger" @click="deleteActivity(activity.id)">Supprimer</b-button>
                 <!--<b-button squared variant="outline-success" @click="addActivity(sessionStorage.getItem(login), hour, 'new event')">Ajouter</b-button>-->
               </b-button-group>
             </div>
@@ -88,6 +91,7 @@
 <script>
 import {getAllUsers} from '@/datasource/dataController'
 import {mapActions, mapState} from "vuex";
+import {cancelRegistration, loadPlanning} from "@/services/event.service";
 
 export default {
   data() {
@@ -118,8 +122,9 @@ export default {
     },
     async loadPlanning() {
       try {
-        if (this.user?.login) {
-          this.planning = await this.getPlanning(this.user.id);
+        if (this.user?.id) {
+          this.planning = await loadPlanning(this.user.id);
+          console.log('Planning loaded:', this.planning);
         } else {
           console.warn("User login is not available.");
         }
@@ -130,7 +135,9 @@ export default {
     async deleteActivity(activity) {
       try {
         console.log('vue');
-        await this.deletePlanningEvent(activity);
+        console.log(activity);
+        await cancelRegistration(activity);
+        await this.loadPlanning();
       } catch (error) {
         console.error('Error deleting planning event:', error);
       }
