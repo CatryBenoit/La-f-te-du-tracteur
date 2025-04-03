@@ -83,6 +83,7 @@
 import { LMap, LTileLayer, LMarker, LIcon, LPopup } from 'vue2-leaflet';
 import { Icon } from 'leaflet';
 import services from '../services/services.js';
+//import MapDataAdminService from '../services/mapAdmin.service';
 
 delete Icon.Default.prototype._getIconUrl;
 Icon.Default.mergeOptions({
