@@ -2,24 +2,30 @@
   <b-container class="mt-5">
     <b-card no-body class="shadow-sm">
       <b-card-header class="bg-primary text-white">
-        <h2 class="mb-0">Votre Panier</h2>
+        <h2 class="mb-0">{{ $t('cart.title') }}</h2>
       </b-card-header>
 
       <b-card-body>
         <!-- Liste des articles -->
         <b-list-group v-if="cartItems.length > 0">
-          <b-list-group-item v-for="(cartItem, index) in cartItems" :key="index" class="d-flex justify-content-between align-items-center">
+          <b-list-group-item
+              v-for="(cartItem, index) in cartItems"
+              :key="index"
+              class="d-flex justify-content-between align-items-center"
+          >
             <div>
               <strong>{{ cartItem.product.name }}</strong>
-              <b-badge variant="info" class="ml-2">{{ cartItem.quantity || 1 }}</b-badge>
+              <b-badge variant="info" class="ml-2">
+                {{ cartItem.quantity || 1 }} {{ $t('cart.items.quantity') }}
+              </b-badge>
             </div>
             <div>
               <span class="text-muted mr-3">{{ formatPrice(cartItem.product.price) }}</span>
               <b-button
                   variant="outline-danger"
                   size="sm"
-                  @click="removeFromCart(index)"
-                  v-b-tooltip.hover title="Supprimer"
+                  @click="removeFromCart(cartItem)"
+                  v-b-tooltip.hover :title="$t('cart.items.remove')"
               >
                 <b-icon-trash></b-icon-trash>
               </b-button>
@@ -29,14 +35,14 @@
 
         <!-- Panier vide -->
         <b-alert variant="info" show v-else>
-          <b-icon-cart-x class="mr-2"></b-icon-cart-x>
-          Votre panier est vide
+          <component :is="$t('cart.empty.icon')" class="mr-2"></component>
+          {{ $t('cart.empty.message') }}
         </b-alert>
 
         <!-- Résumé -->
         <b-card-footer v-if="cartItems.length > 0" class="bg-light">
           <div class="d-flex justify-content-between">
-            <h5 class="mb-0">Total :</h5>
+            <h5 class="mb-0">{{ $t('cart.summary.total') }} :</h5>
             <h5 class="mb-0 font-weight-bold">{{ formatPrice(total) }}</h5>
           </div>
           <b-button
@@ -44,10 +50,10 @@
               block
               class="mt-3"
               @click="checkout"
-              :disabled="cart.length === 0"
+              :disabled="cartItems.length === 0"
           >
-            <b-icon-credit-card class="mr-2"></b-icon-credit-card>
-            Valider la commande
+            <component :is="$t('cart.summary.checkoutIcon')" class="mr-2"></component>
+            {{ $t('cart.summary.checkout') }}
           </b-button>
         </b-card-footer>
       </b-card-body>
@@ -56,7 +62,7 @@
 </template>
 
 <script>
-import {mapState, mapMutations, mapActions, mapGetters} from "vuex";
+import {mapState, mapActions, mapGetters} from "vuex";
 import { BBadge, BIconTrash, BIconCartX, BIconCreditCard } from 'bootstrap-vue';
 import router from "@/router";
 
@@ -76,13 +82,17 @@ export default {
     }
   },
   methods: {
-    ...mapMutations("panier", ["removeFromCart"]),
-    ...mapActions("panier",["getProductFromOrder"]),
+    ...mapActions("panier",["getProductFromOrder","removeOrderItemFromCart"]),
     formatPrice(price) {
       return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(price);
     },
     checkout() {
       router.push('/commande')
+    },
+    removeFromCart(product){
+      console.log(product.id)
+      this.removeOrderItemFromCart(product.id)
+      this.getProductFromOrder()
     }
   },
   mounted() {
@@ -109,5 +119,9 @@ export default {
 
 .alert {
   border-radius: 0.5rem;
+}
+.list-group-item.removing {
+  transform: translateX(100%);
+  opacity: 0;
 }
 </style>

@@ -1,9 +1,9 @@
 <template>
   <div>
-    <p v-if="user.userTypeId === 1">Vous êtes connectés en tant que visiteur</p>
-    <p v-else-if="user.userTypeId === 2">Vous êtes connectés en tant que prestataire</p>
-    <p v-else-if="user.userTypeId === 3">Vous êtes connectés en tant qu'administrateur</p>
-    <p v-else>erreur</p>
+    <p v-if="user.userTypeId === 1">{{ $t('userRoles.visitor') }}</p>
+    <p v-else-if="user.userTypeId === 2">{{ $t('userRoles.provider') }}</p>
+    <p v-else-if="user.userTypeId === 3">{{ $t('userRoles.admin') }}</p>
+    <p v-else>{{ $t('userRoles.error') }}</p>
 
     <div v-if="user?.userTypeId === 1">
       <ProfileSideBar/>

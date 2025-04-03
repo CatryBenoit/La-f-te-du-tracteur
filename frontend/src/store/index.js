@@ -31,6 +31,7 @@ export default new Vuex.Store({
     plugins: [vuexPersist.plugin],
     state: {
         products:[],
+        meal:[],
         currentProduct:[],
         user: null,
         userType: null,
@@ -65,6 +66,9 @@ export default new Vuex.Store({
         },
         setProducts(state, products) {
             state.products = [...products];
+        },
+        setMeal(state, meals) {
+            state.meal = [...meals];
         },
         setUser(state, user) {
             state.user = user;
@@ -206,7 +210,12 @@ export default new Vuex.Store({
                 result = await getProductByTypeService(type)
                 console.log("Réponse brute de l'API :", result.data);
                 if (result.error === 0) {
-                    commit("setProducts", result.data)
+
+                    if(type===1){
+                        commit("setProducts", result.data)
+                    } else {
+                        commit("setMeal",result.data)
+                    }
                 }
                 else {
                     commit("setProducts", result.data)

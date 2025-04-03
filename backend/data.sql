@@ -237,3 +237,13 @@ VALUES
     (3, 'Peut-on acheter des produits locaux sur place ?', 'Oui, des producteurs locaux proposeront leurs produits dans des stands dédiés.'),
     (3, 'Y aura-t-il des stands pour les enfants ?', 'Oui, des stands avec des activités pour enfants seront disponibles.'),
     (3, 'Les stands acceptent-ils les paiements par carte bancaire ?', 'La plupart des stands acceptent les paiements par carte bancaire, mais il est conseillé d''apporter un peu d''espèces.');
+
+-- Création de la table newsletter
+CREATE TABLE IF NOT EXISTS public.newsletter (
+                                                 id SERIAL PRIMARY KEY,
+                                                 email VARCHAR(255) UNIQUE NOT NULL
+    );
+
+-- Insertion des données de test dans la table newsletter
+INSERT INTO public.newsletter (email)
+VALUES ('romainarnouxsecond@gmail.com');

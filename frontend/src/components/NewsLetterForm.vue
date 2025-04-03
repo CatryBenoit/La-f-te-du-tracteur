@@ -4,10 +4,12 @@
       <input
           v-model="email"
           type="email"
-          placeholder="Entrez votre email"
+          :placeholder="$t('newsletter.placeholder')"
           class="form-control"
       />
-      <button @click="subscribe" class="btn btn-success">S'abonner</button>
+      <button @click="subscribe" class="btn btn-success">
+        {{ $t('newsletter.button') }}
+      </button>
     </div>
     <p v-if="message" class="mt-3 text-info fw-semibold">{{ message }}</p>
   </div>
@@ -26,17 +28,23 @@ export default {
   methods: {
     async subscribe() {
       if (!this.email) {
-        this.message = "Veuillez entrer une adresse email.";
+        this.message = this.$t('newsletter.validation');
         return;
       }
 
-      const res = await postRequest("api/newsletter/subscribe", { email: this.email }, "Newsletter Subscription");
+      const res = await postRequest(
+          "api/newsletter/subscribe",
+          { email: this.email },
+          this.$t('newsletter.button')
+      );
 
       if (!res.error) {
-        this.message = "✅ Abonnement réussi ! Vérifiez votre boîte mail.";
+        this.message = this.$t('newsletter.success');
         this.email = "";
       } else {
-        this.message = "❌ Erreur : " + (res.data?.message || "Impossible de s'abonner.");
+        this.message = this.$t('newsletter.error', {
+          message: res.data?.message || this.$t('errors.default')
+        });
       }
     },
   },
