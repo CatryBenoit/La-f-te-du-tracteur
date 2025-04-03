@@ -31,22 +31,23 @@ db.Sequelize = Sequelize;
 
 module.exports = db;
 
-const {User, UserType, Event, EventDate, Registration, Product, Emplacement} = require('../models');
+const { User, UserType, Event, EventDate, Registration, Product, Emplacement, Faq, FaqCategory, Newsletter } = require('../models');
 
 async function insertInitialData() {
     try {
-        await UserType.findOrCreate({where: {id: 1, type: 'public'}});
-        await UserType.findOrCreate({where: {id: 2, type: 'provider'}});
-        await UserType.findOrCreate({where: {id: 3, type: 'organizer'}});
+        // Insérer des types d'utilisateur
+        await UserType.findOrCreate({ where: { id: 1, type: 'public' } });
+        await UserType.findOrCreate({ where: { id: 2, type: 'provider' } });
+        await UserType.findOrCreate({ where: { id: 3, type: 'organizer' } });
 
         await User.findOrCreate({
-            where: {emailId: 'public@public.com'}, defaults: {
+            where: { emailId: 'public@public.com' }, defaults: {
                 firstName: 'public', lastName: 'public', emailId: 'public@public.com', password: 'public', userTypeId: 1
             }
         });
 
         await User.findOrCreate({
-            where: {emailId: 'provider@provider.com'}, defaults: {
+            where: { emailId: 'provider@provider.com' }, defaults: {
                 firstName: 'provider',
                 lastName: 'provider',
                 emailId: 'provider@provider.com',
@@ -175,7 +176,6 @@ async function insertInitialData() {
                 provider_id: 1,
                 image_path: 'https://res.cloudinary.com/dh1jymwrh/image/upload/v1743707264/biere_ttzea8.jpg'
             },
-
         ];
 
         // Utilisation de findOrCreate pour chaque produit
@@ -192,12 +192,53 @@ async function insertInitialData() {
             }
         });
 
+        // Insérer des catégories FAQ
+        await FaqCategory.findOrCreate({
+            where: { id: 1 },
+            defaults: { label: 'Lieux et date' }
+        });
+        await FaqCategory.findOrCreate({
+            where: { id: 2 },
+            defaults: { label: 'Activités' }
+        });
+        await FaqCategory.findOrCreate({
+            where: { id: 3 },
+            defaults: { label: 'Stands' }
+        });
 
+        // Insérer des questions/réponses FAQ
+        const faqData = [
+            { categoryId: 1, question: 'Où se passe la fête du tracteur ?', answer: 'La fête du tracteur se déroule à La Sommette.' },
+            { categoryId: 1, question: 'Quand se déroule la fête du tracteur ?', answer: 'La fête du tracteur se déroulera le dimanche 7 septembre 2025.' },
+            { categoryId: 1, question: 'Comment se rendre à la fête du tracteur ?', answer: 'Vous pouvez vous rendre à la fête du tracteur en voiture.' },
+            { categoryId: 1, question: 'Y a-t-il un parking sur place ?', answer: 'Un grand parking vous attend sur place.' },
+            { categoryId: 2, question: 'Où voir les activités proposées ?', answer: 'Consultez la section "Activités" pour découvrir toutes les activités à découvrir le jour J.' },
+            { categoryId: 2, question: 'Comment s\'inscrire au défilé ?', answer: 'Un formulaire sera prochainement mis à disposition pour vous inscrire.' },
+            { categoryId: 3, question: 'Quels types de stands seront présents ?', answer: 'Vous trouverez des stands de produits locaux, des stands alimentaires, et des stands artisanaux.' },
+            { categoryId: 3, question: 'Est-ce qu\'il y aura des stands alimentaires ?', answer: 'Oui, plusieurs stands alimentaires proposeront des plats et des boissons tout au long de la journée.' }
+        ];
 
-        console.log('Initial users and user types have been inserted or already exist!');
+        for (const faq of faqData) {
+            await Faq.findOrCreate({
+                where: { question: faq.question },
+                defaults: { categoryId: faq.categoryId, answer: faq.answer }
+            });
+        }
+
+        // Insérer un email dans la table newsletter pour tester
+        await Newsletter.findOrCreate({
+            where: { email: 'romainarnouxsecond@gmail.com' },
+            defaults: { email: 'romainarnouxsecond@gmail.com' }
+        });
+
+        console.log('Données initiales insérées avec succès!');
     } catch (error) {
-        console.error('Error inserting initial data:', error);
+        console.error('Erreur lors de l\'insertion des données initiales:', error);
     }
 }
 
-insertInitialData();
+insertInitialData().then(() => {
+    console.log("Données initiales insérées.");
+}).catch(err => {
+    console.error("Erreur dans l'insertion des données initiales:", err);
+});
