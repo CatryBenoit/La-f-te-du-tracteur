@@ -1,38 +1,67 @@
 const {DataTypes} = require('sequelize');
 
 module.exports = function (sequelize) {
-    const InscriptionsDefile = sequelize.define('InscriptionsDefile', {
+    const Defileur = sequelize.define('Defileur', {
         id: {
             type: DataTypes.INTEGER,
             primaryKey: true,
             autoIncrement: true,
             allowNull: false
         },
-        nom: {
-            type: DataTypes.STRING(50),
-            allowNull: false
-        },
-        prenom: {
-            type: DataTypes.STRING(50),
-            allowNull: false
-        },
-        email: {
-            type: DataTypes.STRING(100),
+        user_id: {
+            type: DataTypes.INTEGER,
             allowNull: false,
-            unique: true
+            unique: true,
+            references: {
+                model: 'users',
+                key: 'id'
+            },
+            onDelete: 'CASCADE'
         },
-        presentation: {
-            type: DataTypes.TEXT,
+        tractor_brand: {
+            type: DataTypes.STRING,
+            allowNull: false,
+        },
+        tractor_model: {
+            type: DataTypes.STRING(50),
             allowNull: true
         },
-        confirmee: {
+        tractor_horsepower: {
+            type: DataTypes.INTEGER,
+            allowNull: true
+        },
+        tractor_image: {
+            type: DataTypes.STRING(255),
+            allowNull: true
+        },
+        tractor_year: { // Ajout du champ année
+            type: DataTypes.INTEGER,
+            allowNull: true,  // L'année peut être optionnelle
+            validate: {
+                isInt: {
+                    msg: "L'année doit être un nombre entier"
+                },
+                min: 1900, // L'année ne peut pas être avant 1900
+                max: new Date().getFullYear() // L'année ne peut pas être dans le futur
+            }
+        },
+        validate: {
             type: DataTypes.BOOLEAN,
-            defaultValue: false
+            defaultValue: false,
+            allowNull: false
         }
     }, {
-        tableName: 'inscriptions_defile',
+        tableName: 'defileur',
         timestamps: false
     });
 
-    return InscriptionsDefile;
+    // Définir la relation
+    Defileur.associate = (models) => {
+        Defileur.belongsTo(models.User, {
+            foreignKey: 'user_id',
+            as: 'user'
+        });
+    };
+
+    return Defileur;
 };

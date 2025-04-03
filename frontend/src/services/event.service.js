@@ -180,6 +180,79 @@ async function cancelRegistration(id) {
     }
 }
 
+async function increaseCounter(id) {
+    try {
+        await postRequest(`events/counter/${id}`, {},
+            'getCounter', {
+                headers: {"Content-Type": "application/json"}, mode: 'cors'
+            }
+        );
+    } catch (err) {
+        console.error(err)
+        return null;
+    }
+}
+
+async function getCounter(id) {
+    try {
+        let response = await getRequest(`events/counter/${id}`, 'getCounter', {
+            headers: {"Content-Type": "application/json"}, mode: 'cors'
+        });
+
+        console.log("axios", response);
+
+        if (response.error) {
+            console.error(response.data);
+            return null;
+        }
+
+        return response;
+    } catch (err) {
+        console.error(err)
+        return null;
+    }
+}
+
+async function getParticipants() {
+    try {
+        let response = await getRequest(`events/participants`, 'GetParticipants', {
+            headers: {"Content-Type": "application/json"}, mode: 'cors'
+        });
+
+        console.log("axios", response);
+
+        if (response.error) {
+            console.error(response.data);
+            return null;
+        }
+
+        return response;
+    } catch (err) {
+        console.error(err)
+        return null;
+    }
+}
+
+async function getEventsData() {
+    try {
+        let response = await getRequest(`events/data`, 'GetEvents', {
+            headers: {"Content-Type": "application/json"}, mode: 'cors'
+        });
+
+        console.log("axios", response);
+
+        if (response.error) {
+            console.error(response.data);
+            return null;
+        }
+
+        return response;
+    } catch (err) {
+        console.error(err)
+        return null;
+    }
+}
+
 export {
     createEventFromAPI,
     getProviderFromAPI,
@@ -190,5 +263,9 @@ export {
     deleteEventDatesFromAPI,
     register,
     loadPlanning,
-    cancelRegistration
+    cancelRegistration,
+    increaseCounter,
+    getCounter,
+    getParticipants,
+    getEventsData
 };

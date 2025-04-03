@@ -67,7 +67,7 @@
 
 <script>
 import { mapState, mapActions } from "vuex";
-import {getEventsByProviderFromAPI, getProviderFromAPI, register} from "@/services/event.service";
+import {getEventsByProviderFromAPI, getProviderFromAPI, increaseCounter, register} from "@/services/event.service";
 
 export default {
   name: "PublicProviderView",
@@ -107,6 +107,7 @@ export default {
         } else {
           alert("Impossible de charger les données du prestataire.");
         }
+        await increaseCounter(this.provider.id);
       } catch (error) {
         console.error("Erreur lors du chargement des données du prestataire :", error);
       }

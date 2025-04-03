@@ -223,3 +223,64 @@ exports.loadPlanning = async (req, res) => {
         res.status(500).json({ error: error.message });
     }
 }
+
+exports.increaseCounter = async (req, res) => {
+    try {
+    const id = req.params.id;
+
+    if (!id) {
+        return res.status(400).json({ error: 'Missing required field: eventId.' });
+    }
+
+
+        const result = await eventService.increaseCounter(id);
+        if (!result) {
+            return res.status(404).json({ error: `Provider with id ${id} not found.` });
+        }
+        res.status(200).json(result);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+}
+
+exports.getCounter = async (req, res) => {
+    try {
+        const id = req.params.id;
+
+        if (!id) {
+            return res.status(400).json({ error: 'Missing required field: eventId.' });
+        }
+
+        const result = await eventService.getCounter(id);
+        if (!result) {
+            return res.status(404).json({ error: `Provider with id ${id} not found.` });
+        }
+        res.status(200).json(result);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+}
+
+exports.getParticipants = async (req, res) => {
+    try {
+        const data = await eventService.getParticipants();
+        if (!data) {
+            return res.status(404).json({ error: `Participants not found.` });
+        }
+        res.status(200).json(data);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+}
+
+exports.getEventsData = async (req, res) => {
+    try {
+        const data = await eventService.getEventsData();
+        if (!data) {
+            return res.status(404).json({ error: `Events not found.` });
+        }
+        res.status(200).json(data);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+}

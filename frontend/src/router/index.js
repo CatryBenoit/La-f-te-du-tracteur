@@ -54,20 +54,6 @@ const routes = [
     // Routes Map
     { path: '/Map', name: 'Map', component: () => import('@/views/MapVue.vue') },
     { path: '/adminMap', name: 'AdminMap', component: () => import('@/views/MapAdminGestion.vue') },
-
-    // Routes Admin
-    {
-        path: '/admin/newsletter',
-        name: 'AdminNewsletter',
-        component: () => import('@/components/AdminNewsletter.vue'),
-        meta: { requiresAuth: true, adminOnly: true }
-    },
-    {
-        path: '/admin/faq',
-        name: 'AdminFAQ',
-        component: () => import('@/components/AdminFAQ.vue'),
-        meta: { requiresAuth: true, adminOnly: true }
-    }
 ];
 
 const router = new VueRouter({

@@ -2,7 +2,7 @@
   <div class="container">
     <br>
     <br>
-    <p>Votre page a été visitée {{this.counter[this.user.id]}} fois</p>
+    <p>Votre page a été visitée {{this.counter}} fois</p>
 
     <b-nav tabs justified>
       <b-nav-item :active="activeTab === 'active'" @click="setActiveTab('active')">Vos évènements</b-nav-item>
@@ -192,13 +192,14 @@
 
 <script>
 import {mapActions, mapState} from "vuex";
-import {createEventFromAPI, deleteEventDatesFromAPI} from "@/services/event.service";
+import {createEventFromAPI, deleteEventDatesFromAPI, getCounter} from "@/services/event.service";
 import {putProviderData} from "@/services/user.service";
 
 export default {
   name: "ProviderView",
   data() {
     return {
+      counter: 0,
       activeTab: "active",
       showAddEventForm: false,
       showAddScheduleForm: {},
@@ -220,7 +221,7 @@ export default {
     };
   },
   computed: {
-    ...mapState(["user", "counter"]),
+    ...mapState(["user"]),
   },
   methods: {
     ...mapActions([
@@ -337,8 +338,9 @@ export default {
       this.userImage = event.target.files[0]; // Sauvegarde l'image sélectionnée
     },
   },
-  created() {
-    this.fetchUserPlanningByProvider(this.user.id);
+  async mounted() {
+    await this.fetchUserPlanningByProvider(this.user.id);
+    this.counter = await getCounter(this.user.id);
   },
 };
 </script>

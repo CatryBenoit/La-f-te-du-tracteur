@@ -19,6 +19,12 @@
       <li class="nav-item">
         <a class="nav-link" :class="{ active: activeTab === 'charts' }" @click="activeTab = 'charts'">Statistiques</a>
       </li>
+      <li class="nav-item">
+        <a class="nav-link" :class="{ active: activeTab === 'newsletter' }" @click="activeTab = 'newsletter'">Newsletter</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" :class="{ active: activeTab === 'faq' }" @click="activeTab = 'faq'">F.A.Q</a>
+      </li>
     </ul>
 
     <!-- Onglet Liste des Utilisateurs et Événements -->
@@ -57,6 +63,14 @@
     <div v-if="activeTab === 'charts'">
       <AdminChartsView />
     </div>
+
+    <div v-if="activeTab === 'newsletter'">
+      <AdminNewsletter/>
+    </div>
+
+    <div v-if="activeTab === 'faq'">
+      <AdminFAQ/>
+    </div>
   </div>
 </template>
 
@@ -67,6 +81,8 @@ import PrestataireAdmin from "@/components/AdminPrestataireInscription.vue";
 import AdminDefilerInscription from "@/components/AdminDefilerInscription.vue";
 import GestionPresta from "@/components/AdminPrestaGestion.vue"
 import AdminChartsView from "@/components/AdminChartsView.vue";
+import AdminNewsletter from "@/components/AdminNewsletter.vue";
+import AdminFAQ from "@/components/AdminFAQ.vue";
 
 export default {
   name: "AdminView",
@@ -75,7 +91,9 @@ export default {
     MapAdmin,
     PrestataireAdmin,
     AdminDefilerInscription,
-    GestionPresta
+    GestionPresta,
+    AdminNewsletter,
+    AdminFAQ
   },
   data() {
     return {

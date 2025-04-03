@@ -1,5 +1,6 @@
 const db = require('../config/db.config');
-const {Event, EventDate, User, Registration } = require('../models');
+const {Event, EventDate, User, Registration, Defileur } = require('../models');
+const {Sequelize} = require("sequelize");
 
 exports.createEvent = async ({title, description, providerId, image_path}) => {
     return await Event.create({
@@ -146,3 +147,62 @@ exports.loadPlanning = async (userId) => {
         throw new Error("Impossible de charger le planning.");
     }
 };
+
+exports.increaseCounter = async (id) => {
+    try {
+        return User.increment('counter', {
+            by: 1,
+            where: {
+                id: id
+            }
+        });
+    } catch (error) {
+        console.error("Erreur lors de l'incrémentation du compteur :", error);
+        throw new Error("Impossible d'incrémenter le compteur.");
+    }
+}
+
+exports.getCounter = async (id) => {
+    try {
+        const user = await User.findByPk(id);
+
+        return user.counter;
+    } catch (error) {
+        console.error("Erreur lors de la récupération du compteur :", error);
+        throw new Error("Impossible de récupérer le compteur.");
+    }
+}
+
+exports.getParticipants = async () => {
+    try {
+        return Defileur.findAll();
+    } catch (error) {
+        console.error("Erreur lors de la récupération des participants :", error);
+        throw new Error("Impossible de récupérer les participants.");
+    }
+}
+
+exports.getEventsData = async () => {
+    return await Event.findAll({
+        attributes: [
+            'id',
+            'title',
+            [Sequelize.fn('COUNT', Sequelize.col('schedules.Registrations.id')), 'registration_count']
+        ],
+        include: [
+            {
+                model: EventDate,
+                as: 'schedules',
+                attributes: [],
+                include: [
+                    {
+                        model: Registration,
+                        attributes: []
+                    }
+                ]
+            }
+        ],
+        group: ['Event.id'],
+        order: [['id', 'ASC']]
+    });
+}
