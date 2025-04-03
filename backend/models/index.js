@@ -75,11 +75,69 @@ async function insertInitialData() {
             });
         }
 
+        const productsData = [
+            {
+                name: 'Mug Tractoriste du dimanche',
+                description: 'Ce mug robuste arbore un dessin humoristique d’un tracteur dans un champ. Idéal pour commencer la journée avec un bon café avant de grimper sur le tracteur !',
+                price: 12,
+                stock: 50,
+                type: 1,
+                provider_id: 2,
+                image_path: 'https://res.cloudinary.com/dh1jymwrh/image/upload/v1741350152/mug_tractoriste_d1x03r.jpg'
+            },
+            {
+                name: 'Casquette Champion des Labours',
+                description: 'Une casquette réglable brodée avec un petit tracteur et le texte Champion des Labours. Parfaite pour protéger du soleil en plein champ ou pour se la jouer stylé à la fête.',
+                price: 17,
+                stock: 10,
+                type: 1,
+                provider_id: 2,
+                image_path: 'https://res.cloudinary.com/dh1jymwrh/image/upload/v1741350152/casquette_drnyby.jpg'
+            },
+            {
+                name: 'Miniature de tracteur en métal',
+                description: 'Une réplique miniature 1/32 du JOHN DEERE 6250R W7836 WIKING. Un incontournable pour les collectionneurs ou les amateurs de belles mécaniques agricoles.',
+                price: 65,
+                stock: 10,
+                type: 1,
+                provider_id: 2,
+                image_path: 'https://res.cloudinary.com/dh1jymwrh/image/upload/v1741350152/tracteur_miniature_t2cpqc.jpg'
+            },
+            {
+                name: 'Porte clé de tracteur',
+                description: 'Un porte clé de tracteur Claas Xerion 5000 Trac TS UH5859 en métal.',
+                price: 8.9,
+                stock: 20,
+                type: 1,
+                provider_id: 2,
+                image_path: 'https://res.cloudinary.com/dh1jymwrh/image/upload/v1742561241/products/eqeixfka9vstxlrptzcb.jpg'
+            },
+            {
+                name: 'Sac en toile écologique',
+                description: 'Sac réutilisable en coton bio, parfait pour les courses.',
+                price: 9.99,
+                stock: 120,
+                type: 1,
+                provider_id: 1,
+                image_path: 'https://res.cloudinary.com/dh1jymwrh/image/upload/v1742563380/sac_tracteur_yp6lrg.jpg'
+            }
+        ];
+
+        // Utilisation de findOrCreate pour chaque produit
+        for (const productData of productsData) {
+            await Product.findOrCreate({
+                where: { name: productData.name }, // Critère de recherche
+                defaults: productData               // Données à créer si non trouvé
+            });
+        }
+
         await User.findOrCreate({
             where: {emailId: 'organizer@organizer.com'}, defaults: {
                 firstName: 'organizer', lastName: 'organizer', emailId: 'organizer@organizer.com', password: 'organizer', userTypeId: 3
             }
         });
+
+
 
         console.log('Initial users and user types have been inserted or already exist!');
     } catch (error) {
