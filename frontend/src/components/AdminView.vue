@@ -103,5 +103,5 @@ export default {
 </script>
 
 <style scoped>
-/* à ajouter plus tard */
+
 </style>

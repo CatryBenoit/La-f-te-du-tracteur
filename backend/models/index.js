@@ -57,6 +57,24 @@ async function insertInitialData() {
             }
         });
 
+        const emplacements = [
+            { id: 1, lat: 47.19231462111028, lon: 6.510297778716847 },
+            { id: 2, lat: 47.19219394617009, lon: 6.510189482064481 },
+            { id: 3, lat: 47.19205554542494, lon: 6.510353673763238 },
+            { id: 4, lat: 47.192006721344924, lon: 6.5101650279816825 },
+            { id: 5, lat: 47.191847753261214, lon: 6.509701907295282 },
+            { id: 6, lat: 47.19237050106173, lon: 6.508623148075889 },
+            { id: 7, lat: 47.19146173477216, lon: 6.505773303271907 },
+            { id: 8, lat: 47.191636029645274, lon: 6.50806373409583 }
+        ];
+
+        for (const emp of emplacements) {
+            await Emplacement.findOrCreate({
+                where: { id: emp.id },
+                defaults: emp
+            });
+        }
+
         await User.findOrCreate({
             where: {emailId: 'organizer@organizer.com'}, defaults: {
                 firstName: 'organizer', lastName: 'organizer', emailId: 'organizer@organizer.com', password: 'organizer', userTypeId: 3

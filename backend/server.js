@@ -30,13 +30,18 @@ const productRouter = require("./routes/product.router")
 const logMiddleware = require("./middlewares/log.middleware");
 app.use(logMiddleware);
 
-const corsOptions ={
-    origin:['http://localhost:3000', 'http://localhost:8080'],
-    credentials:true,            //access-control-allow-credentials:true
-    //optionSuccessStatus:200
-}
-app.use(cors(corsOptions));
+const corsOptions = {
+    origin: ['http://localhost:8080', 'http://localhost:8081'],  // Accepte les 2 frontends
+    credentials: true,
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept'],
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    optionsSuccessStatus: 200
+};
 
+app.use(cors(corsOptions));  // Active CORS avec les options
+
+// Gère les pré-requêtes CORS
+app.options('*', cors(corsOptions));
 
 // Middlewares
 app.use(express.json());
@@ -50,6 +55,10 @@ app.use(cors({
 
 // Body parser
 app.use(express.json());
+
+
+
+
 
 // Routes
 const userRouter = require("./routes/user.router");
