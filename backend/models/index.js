@@ -31,7 +31,7 @@ db.Sequelize = Sequelize;
 
 module.exports = db;
 
-const {User, UserType, Event, EventDate, Registration} = require('../models');
+const {User, UserType, Event, EventDate, Registration, Product, Emplacement} = require('../models');
 
 async function insertInitialData() {
     try {
