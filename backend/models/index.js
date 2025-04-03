@@ -120,7 +120,62 @@ async function insertInitialData() {
                 type: 1,
                 provider_id: 1,
                 image_path: 'https://res.cloudinary.com/dh1jymwrh/image/upload/v1742563380/sac_tracteur_yp6lrg.jpg'
-            }
+            },
+            {
+                name: 'Burger du fermier',
+                description: 'Un burger savoureux préparé avec des produits locaux, servi avec des frites croustillantes.',
+                price: 12.50,
+                stock: 50,
+                type: 2,
+                provider_id: 1,
+                image_path: 'https://res.cloudinary.com/dh1jymwrh/image/upload/v1743707264/Burger_lf5stb.jpg'
+            },
+            {
+                name: 'Salade campagnarde',
+                description: 'Une salade fraîche avec des légumes de saison, du fromage de chèvre et des noix.',
+                price: 9.00,
+                stock: 50,
+                type: 2,
+                provider_id: 1,
+                image_path: 'https://res.cloudinary.com/dh1jymwrh/image/upload/v1743707264/salade_qsonu4.jpg'
+            },
+            {
+                name: 'Tractor Grill',
+                description: 'Une généreuse assiette de viande grillée (steak, saucisse, poulet), accompagnée de pommes de terre sautées.',
+                price: 15.00,
+                stock: 50,
+                type: 2,
+                provider_id: 1,
+                image_path: 'https://res.cloudinary.com/dh1jymwrh/image/upload/v1743707264/gril_n0coob.jpg'
+            },
+            {
+                name: 'Assiette végétarienne',
+                description: 'Un plat équilibré avec des légumes rôtis, du riz basmati et une sauce aux herbes.',
+                price: 10.50,
+                stock: 50,
+                type: 2,
+                provider_id: 1,
+                image_path: 'https://res.cloudinary.com/dh1jymwrh/image/upload/v1743707264/vegan_bdod0r.jpg'
+            },
+            {
+                name: 'Dessert gourmand',
+                description: 'Un trio de desserts : tarte aux pommes, mousse au chocolat et panna cotta à la vanille.',
+                price: 6.50,
+                stock: 50,
+                type: 2,
+                provider_id: 1,
+                image_path: 'https://res.cloudinary.com/dh1jymwrh/image/upload/v1743707264/tarte_pomme_l6sok1.jpg'
+            },
+            {
+                name: 'Boisson artisanale',
+                description: 'Un choix de boissons artisanales : cidre local, bière de la ferme ou jus de pommes frais.',
+                price: 4.00,
+                stock: 50,
+                type: 2,
+                provider_id: 1,
+                image_path: 'https://res.cloudinary.com/dh1jymwrh/image/upload/v1743707264/biere_ttzea8.jpg'
+            },
+
         ];
 
         // Utilisation de findOrCreate pour chaque produit

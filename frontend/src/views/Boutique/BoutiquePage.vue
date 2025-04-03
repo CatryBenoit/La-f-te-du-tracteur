@@ -3,14 +3,28 @@
 
     <list-produit v-if="user && user.userTypeId===2"></list-produit>
 
-    <div class="grid-container" v-else>
-      <div v-for="(goodie, index) in products" :key="index" class="goodie-card">
+    <div v-else>
+      <h2>Produits</h2>
+      <div class="grid-container">
+      <div v-for="(goodie, index) in products" :key="'product-' + index" class="goodie-card">
         <img :src="goodie.image_path" alt="Image du goodie" class="goodie-image" />
         <div class="goodie-info">
           <h2 @click="selectProduct(goodie)">{{ goodie.name }}</h2>
           <p><strong>Prix:</strong> {{ goodie.price }} €</p>
           <button @click="acheter(goodie)" class="buy-button">Acheter</button>
         </div>
+      </div>
+    </div>
+      <h2>Repas et Boissons</h2>
+      <div class="grid-container">
+      <div v-for="(meal, index) in meal" :key="'meal-' + index" class="goodie-card">
+        <img :src="meal.image_path" alt="Image du goodie" class="goodie-image" />
+        <div class="goodie-info">
+          <h2 @click="selectProduct(meal)">{{ meal.name }}</h2>
+          <p><strong>Prix:</strong> {{ meal.price }} €</p>
+          <button @click="acheter(meal)" class="buy-button">Acheter</button>
+        </div>
+      </div>
       </div>
     </div>
     <ProductDetails
@@ -36,7 +50,7 @@ export default {
     ...mapState({
       isLoggedIn: state => state.user,
     }),
-    ...mapState(['products','user']),
+    ...mapState(['products','user','meal']),
   },
   name: 'ProductList',
   data: () => {
@@ -72,6 +86,7 @@ export default {
   mounted() {
     if (!this.user || this.user.userTypeId !== 2) {
       this.getProductByType(1);
+      this.getProductByType(2);
     } else {
       this.getProductByProviderId(this.user.id)
     }
