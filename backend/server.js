@@ -46,6 +46,7 @@ const eventRouter = require("./routes/eventRouter");
 const productRouter = require("./routes/product.router");
 const newsletterRouter = require("./routes/newsletter.router");
 const authRoutes = require('./routes/auth.router');
+const inscriptionDefilerRouter = require("./routes/inscriptionDefiler.router");
 
 app.use('/auth', authRoutes);
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpecs));
@@ -64,6 +65,9 @@ app.use('/api/products/type', productRouter);
 
 // Newsletter
 app.use('/api/newsletter', newsletterRouter);
+
+// defiler
+app.use('/api/defileurs', inscriptionDefilerRouter);
 
 // Lancement du serveur
 const PORT = process.env.PORT || 3000;

@@ -1,233 +1,226 @@
 <template>
   <div class="signup-form">
     <h1>Formulaire d'inscription - Défilé de Tracteurs</h1>
-    <form @submit.prevent="handleSubmit">
-      <!-- Prénom -->
+
+    <form v-if="isAuthenticated" @submit.prevent="handleSubmit">
+      <!-- Prénom (lecture seule) -->
       <div class="form-group">
         <label for="firstName">Prénom :</label>
-        <input
-            type="text"
-            id="firstName"
-            v-model="form.firstName"
-            @blur="validateField('firstName')"
-            placeholder="Entrez votre prénom"
-        />
-        <span class="error" v-if="errors.firstName">{{ errors.firstName }}</span>
+        <input type="text" id="firstName" :value="user.firstName" disabled />
       </div>
 
-      <!-- Nom -->
+      <!-- Nom (lecture seule) -->
       <div class="form-group">
         <label for="lastName">Nom :</label>
-        <input
-            type="text"
-            id="lastName"
-            v-model="form.lastName"
-            @blur="validateField('lastName')"
-            placeholder="Entrez votre nom"
-        />
-        <span class="error" v-if="errors.lastName">{{ errors.lastName }}</span>
+        <input type="text" id="lastName" :value="user.lastName" disabled />
       </div>
 
-      <!-- Email -->
+      <!-- Email (lecture seule) -->
       <div class="form-group">
         <label for="email">Adresse Email :</label>
-        <input
-            type="email"
-            id="email"
-            v-model="form.email"
-            @blur="validateField('email')"
-            placeholder="Entrez votre adresse email"
-        />
-        <span class="error" v-if="errors.email">{{ errors.email }}</span>
+        <input type="text" id="email" :value="user.emailId" disabled />
       </div>
 
-      <!-- Marque du Tracteur -->
+      <!-- Marque du Tracteur (Requise) -->
       <div class="form-group">
-        <label for="tractorBrand">Marque de votre tracteur :</label>
+        <label for="tractor_brand">Marque du tracteur :</label>
         <input
             type="text"
-            id="tractorBrand"
-            v-model="form.tractorBrand"
-            @blur="validateField('tractorBrand')"
+            id="tractor_brand"
+            v-model.trim="form.tractor_brand"
+            @blur="validateField('tractor_brand')"
             placeholder="Exemple : John Deere, Fendt..."
+            required
         />
-        <span class="error" v-if="errors.tractorBrand">{{ errors.tractorBrand }}</span>
+        <span class="error" v-if="errors.tractor_brand">{{ errors.tractor_brand }}</span>
       </div>
 
-      <!-- Modèle du Tracteur -->
+      <!-- Modèle du Tracteur (Optionnel) -->
       <div class="form-group">
-        <label for="tractorModel">Modèle de votre tracteur :</label>
+        <label for="tractor_model">Modèle de votre tracteur :</label>
         <input
             type="text"
-            id="tractorModel"
-            v-model="form.tractorModel"
-            @blur="validateField('tractorModel')"
+            id="tractor_model"
+            v-model.trim="form.tractor_model"
             placeholder="Entrez le modèle de votre tracteur"
         />
-        <span class="error" v-if="errors.tractorModel">{{ errors.tractorModel }}</span>
       </div>
 
-      <!-- Chevaux du Tracteur -->
+      <!-- Chevaux du Tracteur (Optionnel) -->
       <div class="form-group">
-        <label for="tractorHorsepower">Nombre de chevaux :</label>
+        <label for="tractor_horsepower">Nombre de chevaux :</label>
         <input
             type="number"
-            id="tractorHorsepower"
-            v-model="form.tractorHorsepower"
-            @blur="validateField('tractorHorsepower')"
+            id="tractor_horsepower"
+            v-model.number="form.tractor_horsepower"
             placeholder="Entrez la puissance en chevaux"
             min="1"
         />
-        <span class="error" v-if="errors.tractorHorsepower">{{ errors.tractorHorsepower }}</span>
       </div>
 
-      <!-- Image Tracteur (Optionnelle) -->
+      <!-- Année du Tracteur (Optionnel) -->
       <div class="form-group">
-        <label for="tractorImage">Image de votre tracteur (optionnelle) :</label>
-        <input type="file" id="tractorImage" @change="handleFileUpload" accept="image/*" />
+        <label for="tractor_year">Année de votre tracteur :</label>
+        <input
+            type="number"
+            id="tractor_year"
+            v-model.number="form.tractor_year"
+            placeholder="Entrez l'année de votre tracteur"
+            min="1900"
+        />
       </div>
+
+      <!-- Message utilisateur -->
+      <p v-if="message" :class="messageType">{{ message }}</p>
 
       <!-- Bouton Soumettre -->
-      <button type="submit">S'inscrire</button>
+      <button type="submit" :disabled="isLoading">
+        {{ isLoading ? "Inscription en cours..." : "S'inscrire" }}
+      </button>
     </form>
+
+    <div v-else class="login-prompt">
+      <p>Vous devez être connecté pour vous inscrire.</p>
+      <button @click="redirectToLogin">Se connecter</button>
+    </div>
   </div>
 </template>
 
 <script>
-import dataController from "@/datasource/dataController";
+import { postRequest } from "@/services/axios.service"; // Import du service API
+import { mapState } from "vuex";
 
 export default {
+  computed: {
+    ...mapState(["user"]),
+    isAuthenticated() {
+      return this.user !== null;
+    }
+  },
   data() {
     return {
       form: {
-        firstName: 'Gege',
-        lastName: 'Lefermier',
-        email: 'Gege@gmail.com',
-        tractorBrand: 'Valtra',
-        tractorModel: 'T213',
-        tractorHorsepower: '215',
-        tractorImage: null,
+        tractor_brand: "Voltra",
+        tractor_model: "t206",
+        tractor_horsepower: "206",
+        tractor_year: "2006"
       },
       errors: {
-        firstName: '',
-        lastName: '',
-        email: '',
-        tractorBrand: '',
-        tractorModel: '',
-        tractorHorsepower: '',
+        tractor_brand: ""
       },
-      registeredUsers: [],
+      isLoading: false,
+      message: "",
+      messageType: "" // "success" ou "error"
     };
   },
   methods: {
+    // Méthode de validation pour les champs du formulaire
     validateField(field) {
-      if (field === 'firstName' && !this.form.firstName.trim()) {
-        this.errors.firstName = 'Le prénom est requis.';
+      if (field === "tractor_brand" && !this.form.tractor_brand.trim()) {
+        this.errors.tractor_brand = "La marque du tracteur est requise.";
       } else {
-        this.errors.firstName = '';
+        this.errors.tractor_brand = "";
       }
+    },
 
-      if (field === 'lastName' && !this.form.lastName.trim()) {
-        this.errors.lastName = 'Le nom est requis.';
-      } else {
-        this.errors.lastName = '';
-      }
-
-      if (field === 'email') {
-        if (!this.validateEmail(this.form.email)) {
-          this.errors.email = 'Un email valide est requis.';
-        } else if (this.isEmailUsed(this.form.email)) {
-          this.errors.email = 'Cet email est déjà utilisé.';
-        } else {
-          this.errors.email = '';
+    // Méthode pour vérifier si l'utilisateur est déjà inscrit
+    async checkIfUserAlreadyRegistered() {
+      try {
+        // Vérification via l'API si l'utilisateur est déjà inscrit au défilé
+        const response = await postRequest(`/api/defileurs/${this.user.id}`);
+        if (response && response.error === 0) {
+          return true; // L'utilisateur est déjà inscrit
         }
-      }
-
-      if (field === 'tractorBrand' && !this.form.tractorBrand.trim()) {
-        this.errors.tractorBrand = 'La marque du tracteur est requise.';
-      } else {
-        this.errors.tractorBrand = '';
-      }
-
-      if (field === 'tractorModel' && !this.form.tractorModel.trim()) {
-        this.errors.tractorModel = 'Le modèle du tracteur est requis.';
-      } else {
-        this.errors.tractorModel = '';
-      }
-
-      if (field === 'tractorHorsepower') {
-        const hp = Number(this.form.tractorHorsepower);
-        if (!hp || hp <= 0) {
-          this.errors.tractorHorsepower = 'Veuillez entrer un nombre valide.';
-        } else {
-          this.errors.tractorHorsepower = '';
-        }
+        return false; // L'utilisateur n'est pas inscrit
+      } catch (error) {
+        // Erreur lors de la requête API
+        console.error("Erreur lors de la vérification de l'inscription :", error);
+        this.showMessage("Une erreur est survenue lors de la vérification de votre inscription.", "error");
+        return false; // Retourner false en cas d'erreur
       }
     },
 
-    validateEmail(email) {
-      const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      return re.test(email);
-    },
-
-    isEmailUsed(email) {
-      return this.registeredUsers.some((user) => user.email === email);
-    },
-
-    handleFileUpload(event) {
-      const file = event.target.files[0];
-      if (file) {
-        this.form.tractorImage = file;
-      }
-    },
-
+    // Méthode pour soumettre le formulaire
     async handleSubmit() {
-      Object.keys(this.form).forEach((field) => this.validateField(field));
+      // Validation avant soumission
+      this.validateField("tractor_brand");
 
-      if (Object.values(this.errors).every((error) => error === '')) {
-        const formData = {
-          firstName: this.form.firstName,
-          lastName: this.form.lastName,
-          email: this.form.email,
-          tractorBrand: this.form.tractorBrand,
-          tractorModel: this.form.tractorModel,
-          tractorHorsepower: this.form.tractorHorsepower,
-          tractorImage: this.form.tractorImage ? URL.createObjectURL(this.form.tractorImage) : null
-        };
-
-        const response = await dataController.addInscriptionDefiler(formData);
-        if (response.error === 0) {
-          alert("Inscription réussie !");
-          this.resetForm();
-          this.$emit('inscriptionAdded');
-        } else {
-          alert("Erreur lors de l'inscription.");
-        }
-      } else {
-        alert("Veuillez corriger les erreurs avant de soumettre.");
+      if (this.errors.tractor_brand) {
+        this.showMessage("Veuillez renseigner la marque du tracteur.", "error");
+        return;
       }
+
+      // Vérifier si l'utilisateur est déjà inscrit avant de soumettre
+      const isAlreadyRegistered = await this.checkIfUserAlreadyRegistered();
+      if (isAlreadyRegistered) {
+        this.showMessage("Vous êtes déjà inscrit au défilé.", "error");
+        return; // Si l'utilisateur est déjà inscrit, stopper la soumission
+      }
+
+      this.isLoading = true;
+      try {
+        const formData = new FormData();
+        formData.append("user_id", this.user.id); // Envoyer l'ID utilisateur
+        formData.append("tractor_brand", this.form.tractor_brand);
+        formData.append("tractor_image", "null"); // image toujours NULL
+        formData.append("tractor_year", this.form.tractor_year); // Ajout de l'année du tracteur
+
+        // Ajout des champs optionnels seulement s'ils sont remplis
+        if (this.form.tractor_model.trim()) {
+          formData.append("tractor_model", this.form.tractor_model);
+        }
+        if (this.form.tractor_horsepower) {
+          formData.append("tractor_horsepower", this.form.tractor_horsepower);
+        }
+
+        // ✅ Utilisation de postRequest au lieu d'axios.post()
+        const response = await postRequest("/api/defileurs", formData, "Inscription Défilé");
+
+        // Vérification de la réponse
+        if (response && response.error === 0) {
+          this.showMessage("Inscription réussie !", "success");
+          this.resetForm(); // Réinitialiser le formulaire après une inscription réussie
+          this.$emit("inscriptionAdded");
+        } else {
+          //this.showMessage(response.message || "Erreur lors de l'inscription.", "error");
+        }
+      } catch (error) {
+        // Gestion simplifiée des erreurs
+        console.error("Erreur lors de l'inscription :", error);
+        this.showMessage("Une erreur est survenue. Veuillez réessayer.", "error");
+      } finally {
+        this.isLoading = false;
+      }
+      this.resetForm();
     },
 
+    // Fonction pour rediriger l'utilisateur vers la page de connexion
+    redirectToLogin() {
+      this.$router.push("/account/login");
+    },
+
+    // Fonction pour réinitialiser les champs du formulaire
     resetForm() {
       this.form = {
-        firstName: '',
-        lastName: '',
-        email: '',
-        tractorBrand: '',
-        tractorModel: '',
-        tractorHorsepower: '',
-        tractorImage: null,
+        tractor_brand: "",
+        tractor_model: "",
+        tractor_horsepower: "",
+        tractor_year: "" // Réinitialisation du champ "tractor_year"
       };
       this.errors = {
-        firstName: '',
-        lastName: '',
-        email: '',
-        tractorBrand: '',
-        tractorModel: '',
-        tractorHorsepower: '',
+        tractor_brand: ""
       };
     },
-  },
+
+    // Fonction pour afficher des messages d'erreur ou de succès
+    showMessage(text, type) {
+      this.message = text;
+      this.messageType = type;
+      setTimeout(() => {
+        this.message = "";
+      }, 5000);
+    }
+  }
 };
 </script>
 
@@ -266,6 +259,10 @@ button {
   cursor: pointer;
 }
 
+button:disabled {
+  background-color: #ccc;
+}
+
 button:hover {
   background-color: #689d58;
 }
@@ -273,5 +270,16 @@ button:hover {
 .error {
   color: red;
   font-size: 0.9em;
+}
+
+.success {
+  color: green;
+  font-size: 1em;
+}
+
+.message {
+  text-align: center;
+  font-weight: bold;
+  margin-top: 10px;
 }
 </style>
