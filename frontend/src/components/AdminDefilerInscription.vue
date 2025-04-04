@@ -13,6 +13,7 @@
         <th>Modèle</th>
         <th>Marque</th>
         <th>Chevaux</th>
+        <th>Année</th>
         <th>Action</th>
       </tr>
       </thead>
@@ -24,6 +25,7 @@
         <td>{{ inscription.tractor_model }}</td>
         <td>{{ inscription.tractor_brand }}</td>
         <td>{{ inscription.tractor_horsepower }} CV</td>
+        <td>{{ inscription.tractor_year }}</td>
         <td>
           <button class="confirm-btn" @click="confirmerInscription(inscription.id)">Confirmer</button>
           <button class="refuse-btn" @click="refuserInscription(inscription.id)">Refuser</button>
@@ -43,6 +45,7 @@
         <th>Modèle</th>
         <th>Marque</th>
         <th>Chevaux</th>
+        <th>Année</th>
       </tr>
       </thead>
       <tbody>
@@ -53,11 +56,13 @@
         <td>{{ inscription.tractor_model }}</td>
         <td>{{ inscription.tractor_brand }}</td>
         <td>{{ inscription.tractor_horsepower }} CV</td>
+        <td>{{ inscription.tractor_year }}</td>
       </tr>
       </tbody>
     </table>
   </div>
 </template>
+
 
 <script>
 import { getRequest, putRequest, deleteRequest } from "@/services/axios.service";

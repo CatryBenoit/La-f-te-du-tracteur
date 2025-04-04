@@ -164,6 +164,7 @@ export default {
         formData.append("tractor_brand", this.form.tractor_brand);
         formData.append("tractor_image", "null"); // image toujours NULL
         formData.append("tractor_year", this.form.tractor_year); // Ajout de l'année du tracteur
+        formData.append("validate", false);
 
         // Ajout des champs optionnels seulement s'ils sont remplis
         if (this.form.tractor_model.trim()) {
