@@ -54,11 +54,8 @@ async function fetchUserData() {
     if (!token) throw new Error("Aucun token disponible");
 
     try {
-        const response = await getRequest("/user", "FetchUserData", {headers: {
-                "Content-Type": "application/json",
-                "Authorization": `Bearer ${token}`
-            }});
-        console.log(response);
+        const response = await getRequest("/user", "FetchUserData", {headers: {"Content-Type": "application/json", "Authorization": `Bearer ${token}`}});
+        console.log("user data", response);
         return response;
     } catch (err) {
         console.error("Error fetching user data", err);

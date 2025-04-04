@@ -16,6 +16,7 @@ exports.addProduct = async (productData) => {
             provider_id: provider_id,
             image_path: image_path
         });
+        console.log(newProduct)
         return newProduct;
     } catch (err) {
         console.error('Error adding product:', err);
@@ -78,3 +79,51 @@ exports.getProductsByProviderId = async (providerId) => {
         throw new Error('Erreur lors de la récupération des produits');
     }
 }
+
+exports.updateProduct = async (productId, productData) => {
+    const { name, description, price, stock, type, provider_id, image_path } = productData;
+
+    try {
+        // 1. Vérifier si le produit existe
+        const product = await Product.findByPk(productId);
+        if (!product) {
+            throw new Error('Product not found');
+        }
+
+        // 2. Mettre à jour les champs
+        const updatedFields = {};
+        if (name !== undefined) updatedFields.name = name;
+        if (description !== undefined) updatedFields.description = description;
+        if (price !== undefined) updatedFields.price = price;
+        if (stock !== undefined) updatedFields.stock = stock;
+        if (type !== undefined) updatedFields.type = type;
+        if (provider_id !== undefined) updatedFields.provider_id = provider_id;
+        if (image_path !== undefined) updatedFields.image_path = image_path;
+
+        // 3. Appliquer la mise à jour
+        await product.update(updatedFields);
+
+        return product;
+    } catch (err) {
+        console.error('Error updating product:', err);
+        throw new Error(err.message || 'Failed to update product');
+    }
+};
+
+
+const { ProductTranslation } = require('../models');
+const translate = require('@vitalets/google-translate-api');
+
+/**
+ * Traduit un texte dans une langue cible.
+ */
+async function translateText(text, targetLang) {
+    try {
+        const result = await translate(text, { to: targetLang });
+        return result.text;
+    } catch (error) {
+        console.error('Erreur lors de la traduction:', error);
+        return text; // Retourne le texte d'origine en cas d'erreur
+    }
+}
+

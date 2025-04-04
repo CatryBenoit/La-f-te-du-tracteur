@@ -1,29 +1,31 @@
 <template>
   <div class="faq-container">
     <h1 class="faq-title">Foire aux Questions</h1>
+
     <div class="faq-types">
       <button
           v-for="type in types"
-          :key="type.idTypeQuestion"
-          @click="setActiveType(type.idTypeQuestion)"
-          :class="['faq-type-button', { active: activeType === type.idTypeQuestion }]"
+          :key="type"
+          @click="setActiveType(type)"
+          :class="['faq-type-button', { active: activeType === type }]"
       >
-        {{ type.LabelTypeQuestion }}
+        {{ getCategoryLabel(type) }}
       </button>
     </div>
 
     <div v-if="activeType" class="faq-questions">
-      <h2>Questions sur {{ getActiveTypeLabel() }}</h2>
+      <h2>Questions sur la catégorie {{ getCategoryLabel(activeType) }}</h2>
+
       <div
           v-for="question in getQuestionsByType(activeType)"
-          :key="question.idQuestion"
-          class="faq-question-card"
+          :key="question.id"
+          :class="['faq-question-card', { expanded: activeQuestion === question.id }]"
       >
-        <h3 @click="toggleQuestion(question.idQuestion)">
-          {{ question.Question }}
+        <h3 @click="toggleQuestion(question.id)">
+          {{ question.question }}
         </h3>
-        <p v-if="activeQuestion === question.idQuestion">
-          {{ question.response }}
+        <p v-if="activeQuestion === question.id">
+          {{ question.answer }}
         </p>
       </div>
     </div>
@@ -31,120 +33,166 @@
 </template>
 
 <script>
-import questionsData from "@/assets/FaqData.json";
-import typesData from "@/assets/typeQuestionData.json";
+import { getAllFAQs, getAllCategories } from "@/services/faq.service.js";
 
 export default {
   name: "FaqPage",
   data() {
     return {
-      questions: questionsData,
-      types: typesData,
+      questions: [],
+      categories: [],
       activeType: null,
       activeQuestion: null,
     };
   },
+  computed: {
+    types() {
+      const uniqueCategories = new Set(this.questions.map(q => q.category_id));
+      return Array.from(uniqueCategories);
+    }
+  },
   methods: {
+    getCategoryLabel(id) {
+      const category = this.categories.find(cat => cat.id === id);
+      return category ? category.label : `Catégorie ${id}`;
+    },
+    async fetchFAQs() {
+      try {
+        this.questions = await getAllFAQs();
+        this.categories = await getAllCategories();
+      } catch (error) {
+        console.error("Erreur lors de la récupération des FAQs :", error);
+      }
+    },
     setActiveType(typeId) {
       this.activeType = typeId;
       this.activeQuestion = null;
     },
     getQuestionsByType(typeId) {
-      return this.questions.filter((question) => question.typequestion === typeId);
+      return this.questions.filter((q) => q.category_id === typeId);
     },
     toggleQuestion(questionId) {
       this.activeQuestion = this.activeQuestion === questionId ? null : questionId;
     },
-    getActiveTypeLabel() {
-      const type = this.types.find((t) => t.idTypeQuestion === this.activeType);
-      return type ? type.LabelTypeQuestion : "";
-    },
   },
+  mounted() {
+    this.fetchFAQs();
+  }
 };
 </script>
 
+
 <style scoped>
+/* Ton style d'origine inchangé */
 .faq-container {
-  margin-top: 75px;
+  margin-top: 100px;
+  padding: 0 20px;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
 }
-
-h1 {
-  margin-bottom: 20px;
-  font-size: 2.5rem;
-  text-align: center;
-  color: #333;
-}
-
 
 .faq-title {
-  font-size: 2.5rem;
-  margin-bottom: 20px;
-  color: #333;
+  font-size: 2.8rem;
+  font-weight: 600;
+  color: #2d2d2d;
+  text-align: center;
+  margin-bottom: 30px;
 }
 
 .faq-types {
   display: flex;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 15px;
-  margin-bottom: 30px;
+  margin-bottom: 40px;
 }
 
 .faq-type-button {
-  padding: 10px 20px;
-  font-size: 1.2rem;
+  padding: 10px 22px;
+  font-size: 1.1rem;
+  border-radius: 8px;
   border: 1px solid #ccc;
-  border-radius: 5px;
-  background-color: #f9f9f9;
+  background-color: #f5f5f5;
   cursor: pointer;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition: all 0.3s ease;
 }
 
 .faq-type-button:hover {
-  background-color: #e0e0e0;
+  background-color: #e9e9e9;
+  border-color: #bbb;
 }
 
 .faq-type-button.active {
   background-color: #28a745;
   color: white;
   border-color: #28a745;
+  font-weight: 600;
 }
 
 .faq-questions {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-  text-align: left;
+  margin-top: 30px;
+}
+
+.faq-questions h2 {
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+  text-align: center;
+  color: #444;
 }
 
 .faq-question-card {
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  padding: 15px;
   background-color: #fff;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  transition: box-shadow 0.3s ease, transform 0.3s ease;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
 }
 
 .faq-question-card:hover {
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
-  transform: translateY(-3px);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.08);
 }
 
 .faq-question-card h3 {
   margin: 0;
   font-size: 1.2rem;
-  color: #333;
+  color: #2b2b2b;
   cursor: pointer;
-  transition: color 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
-.faq-question-card h3:hover {
-  color: #28a745;
+.faq-question-card h3::after {
+  content: "▾";
+  font-size: 1.2rem;
+  transition: transform 0.3s ease;
+}
+
+.faq-question-card.expanded h3::after {
+  transform: rotate(180deg);
 }
 
 .faq-question-card p {
+  margin: 0;
   margin-top: 10px;
   font-size: 1rem;
+  line-height: 1.5;
   color: #555;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 </style>

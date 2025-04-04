@@ -3,7 +3,6 @@ const mapController = require('../controllers/mapData.controller');
 
 const router = express.Router();
 //data carte
-router.get('/', mapController.getDataMap);
 /**
  * @swagger
  * /map/getdata:
@@ -52,58 +51,190 @@ router.get('/', mapController.getDataMap);
  *       '500':
  *         description: Erreur serveur interne
  */
+router.get('/getdata', mapController.getDataMap);
 
-// Route pour récupérer les données de la carte pour un admin
-router.get('/', mapController.getDataMapAdmin);
 
+// Route pour récupérer les emplacement pour un admin
 /**
  * @swagger
- * /map/getdata/admin:
+ * /map/getdata/admin/emplacement:
  *   get:
  *     description: Récupère les données de la carte pour un administrateur.
- *     tags:
- *       - Carte
+ *     tags: [Admin - Carte]
  *     responses:
  *       '200':
  *         description: Données récupérées avec succès
  *       '500':
  *         description: Erreur serveur interne
  */
+router.get('/getdata/admin/emplacement', mapController.getDataMapAdminEmplacment);
+
+
+/**
+ * @swagger
+ * /map/getdata/admin/event:
+ *   get:
+ *     summary: Récupère tous les événements avec leurs types et providers
+ *     tags: [Admin - Carte]
+ *     responses:
+ *       200:
+ *         description: Liste des événements avec leurs types et infos providers
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 type: object
+ *                 properties:
+ *                   id:
+ *                     type: integer
+ *                   title:
+ *                     type: string
+ *                   description:
+ *                     type: string
+ *                   imageUrl:
+ *                     type: string
+ *                   emplacement_id:
+ *                     type: integer
+ *                   type:
+ *                     type: object
+ *                     properties:
+ *                       id:
+ *                         type: integer
+ *                       label:
+ *                         type: string
+ *                       image_url:
+ *                         type: string
+ *                   provider:
+ *                     type: object
+ *                     properties:
+ *                       id:
+ *                         type: integer
+ *                       firstName:
+ *                         type: string
+ *                       lastName:
+ *                         type: string
+ *                       email:
+ *                         type: string
+ *       500:
+ *         description: Erreur serveur
+ */
+router.get('/getdata/admin/event', mapController.getDataMapAdminEvent);
+
+
 
 // Route pour définir l'activité sur un emplacement spécifique
-router.post('/', mapController.setActivitySurEmplacement);
-
 /**
  * @swagger
  * /map/setActivity:
  *   post:
- *     description: Définit l'activité d'un emplacement.
- *     tags:
- *       - Carte
- *     parameters:
- *       - in: body
- *         name: data
- *         description: Données pour définir l'activité sur l'emplacement
- *         schema:
- *           type: object
- *           required:
- *             - emplacementId
- *             - activité
- *           properties:
- *             emplacementId:
- *               type: string
- *               example: "emplacement123"
- *             activité:
- *               type: string
- *               example: "réparations"
+ *     summary: Gère le placement des événements
+ *     tags: [Admin - Carte]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - eventId
+ *             properties:
+ *               emplacementId:
+ *                 type: integer
+ *                 nullable: true
+ *                 example: 14
+ *                 description: |
+ *                   ID de l'emplacement (obligatoire sauf pour retrait).
+ *                   Null pour retirer l'événement de son emplacement.
+ *               eventId:
+ *                 type: integer
+ *                 example: 25
+ *                 description: ID de l'événement à placer (toujours requis)
  *     responses:
- *       '200':
- *         description: Activité définie avec succès
- *       '400':
- *         description: Mauvaise requête
- *       '500':
- *         description: Erreur serveur interne
+ *       200:
+ *         description: Succès
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                 data:
+ *                   type: object
+ *                   properties:
+ *                     eventId:
+ *                       type: integer
+ *                     emplacementId:
+ *                       type: integer
+ *                       nullable: true
+ *                     previousEmplacement:
+ *                       type: integer
+ *                       nullable: true
+ *                     replacedEvent:
+ *                       type: integer
+ *                       nullable: true
+ *                     unchanged:
+ *                       type: boolean
+ *       400:
+ *         description: Requête invalide
+ *       404:
+ *         description: Ressource non trouvée
+ *       500:
+ *         description: Erreur serveur
  */
+router.post('/setActivity', mapController.setActivitySurEmplacement);
+
+// Route pour les emplacements vides
+/**
+ * @swagger
+ * /map/getdata/admin/emplacements-vides:
+ *   get:
+ *     summary: Récupère les emplacements sans événement
+ *     tags: [Admin - Carte]
+ *     responses:
+ *       200:
+ *         description: Liste des emplacements disponibles
+ */
+router.get('/getdata/admin/emplacements-vides', mapController.getEmplacementsVides);
+
+// Route pour les emplacements occupés
+/**
+ * @swagger
+ * /map/getdata/admin/emplacements-occupes:
+ *   get:
+ *     summary: Récupère les emplacements avec événement
+ *     tags: [Admin - Carte]
+ *     responses:
+ *       200:
+ *         description: Liste des emplacements occupés
+ */
+router.get('/getdata/admin/emplacements-occupes', mapController.getEmplacementsAvecEvents);
+
+
+// Route pour retirer un événement de son emplacement
+/**
+ * @swagger
+ * /map/remove-event/{eventId}:
+ *   delete:
+ *     summary: Retire un événement de son emplacement
+ *     tags: [Admin - Carte]
+ *     parameters:
+ *       - in: path
+ *         name: eventId
+ *         required: true
+ *         schema:
+ *           type: integer
+ *     responses:
+ *       200:
+ *         description: Événement retiré avec succès
+ *       404:
+ *         description: Événement non trouvé
+ *       500:
+ *         description: Erreur serveur
+ */
+router.delete('/remove-event/:eventId', mapController.removeEventFromEmplacement);
+
 
 module.exports = router;
 

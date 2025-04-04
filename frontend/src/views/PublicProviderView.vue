@@ -1,17 +1,22 @@
 <template>
   <div class="container">
     <h1 class="my-4">{{ provider.title }}</h1>
+    <img
+        :src="provider.imageUrl"
+        :alt="$t('providerPage.imageAlt')"
+        class="provider-image mb-4"
+        v-if="provider.imageUrl"
+    />
     <p class="mb-4">{{ provider.description }}</p>
 
-    <h2>Activités disponibles</h2>
+    <h2>{{ $t('providerPage.activities.title') }}</h2>
     <div v-if="provider.activities.length">
       <table class="table table-bordered">
         <thead>
         <tr>
-          <th scope="col">Titre</th>
-          <th scope="col">Description</th>
-          <th scope="col">Horaires</th>
-          <th scope="col">Action</th>
+          <th scope="col">{{ $t('providerPage.activities.tableHeaders.title') }}</th>
+          <th scope="col">{{ $t('providerPage.activities.tableHeaders.description') }}</th>
+          <th scope="col">{{ $t('providerPage.activities.tableHeaders.schedules') }}</th>
         </tr>
         </thead>
         <tbody>
@@ -20,64 +25,101 @@
           <td>{{ activity.description }}</td>
           <td>
             <ul>
-              <li v-for="(schedule, sIndex) in activity.schedules" :key="sIndex">
-                {{ formatDate(schedule.start_time) }} - {{ formatDate(schedule.end_time) }}
+              <li
+                  v-for="(schedule, sIndex) in activity.schedules"
+                  :key="sIndex"
+                  class="d-flex justify-content-between align-items-center"
+              >
+                <span>{{ schedule.start_time }} - {{ schedule.end_time }}</span>
+                <button
+                    class="btn btn-outline-primary"
+                    @click="registerForActivity(schedule.id, user.id)"
+                >
+                  {{ $t('providerPage.activities.register') }}
+                </button>
               </li>
             </ul>
-          </td>
-          <td>
-            <button class="btn btn-outline-primary" @click="registerForActivity(activity)">
-              S'inscrire
-            </button>
           </td>
         </tr>
         </tbody>
       </table>
     </div>
     <div v-else>
-      <p>Aucune activité disponible pour le moment.</p>
+      <p>{{ $t('providerPage.activities.noneAvailable') }}</p>
     </div>
 
-    <button class="btn btn-outline-secondary my-4" @click="showContactForm = !showContactForm">
-      Contact
+    <button
+        class="btn btn-outline-secondary my-4"
+        @click="showContactForm = !showContactForm"
+    >
+      {{ $t('providerPage.contact.button') }}
     </button>
 
     <div v-if="showContactForm" class="mt-4">
-      <h2>Contactez-nous</h2>
+      <h2>{{ $t('providerPage.contact.title') }}</h2>
       <form @submit.prevent="submitContactForm">
         <div class="mb-3">
-          <label for="name" class="form-label">Nom</label>
-          <input type="text" id="name" v-model="contactForm.name" class="form-control" required />
+          <label for="name" class="form-label">{{ $t('providerPage.contact.form.name') }}</label>
+          <input
+              type="text"
+              id="name"
+              v-model="contactForm.name"
+              class="form-control"
+              required
+          />
         </div>
         <div class="mb-3">
-          <label for="email" class="form-label">Email</label>
-          <input type="email" id="email" v-model="contactForm.email" class="form-control" required />
+          <label for="email" class="form-label">{{ $t('providerPage.contact.form.email') }}</label>
+          <input
+              type="email"
+              id="email"
+              v-model="contactForm.email"
+              class="form-control"
+              required
+          />
         </div>
         <div class="mb-3">
-          <label for="subject" class="form-label">Objet</label>
-          <input type="text" id="subject" v-model="contactForm.subject" class="form-control" required />
+          <label for="subject" class="form-label">{{ $t('providerPage.contact.form.subject') }}</label>
+          <input
+              type="text"
+              id="subject"
+              v-model="contactForm.subject"
+              class="form-control"
+              required
+          />
         </div>
         <div class="mb-3">
-          <label for="message" class="form-label">Message</label>
-          <textarea id="message" v-model="contactForm.message" class="form-control" rows="4" required></textarea>
+          <label for="message" class="form-label">{{ $t('providerPage.contact.form.message') }}</label>
+          <textarea
+              id="message"
+              v-model="contactForm.message"
+              class="form-control"
+              rows="4"
+              required
+          ></textarea>
         </div>
-        <button type="submit" class="btn btn-primary">Envoyer</button>
+        <button type="submit" class="btn btn-primary">
+          {{ $t('providerPage.contact.form.submit') }}
+        </button>
       </form>
     </div>
   </div>
 </template>
 
+
 <script>
-import { mapActions, mapState } from "vuex";
-import { getPublicProviderDetails } from "@/services/services";
+import { mapState, mapActions } from "vuex";
+import {getEventsByProviderFromAPI, getProviderFromAPI, increaseCounter, register} from "@/services/event.service";
 
 export default {
   name: "PublicProviderView",
   data() {
     return {
       provider: {
-        name: "",
+        id: null,
+        title: "",
         description: "",
+        imageUrl: "",
         activities: [],
       },
       showContactForm: false,
@@ -90,64 +132,59 @@ export default {
     };
   },
   computed: {
-    ...mapState(["counteruser", "user"]),
+    ...mapState(["user"]),
   },
   methods: {
-    ...mapActions(["fetchProviderDetails", "addActivityToPlanning", "incrementCounter"]),
+    ...mapActions(["addActivityToPlanning"]),
     async loadProviderData() {
       try {
         const providerId = parseInt(this.$route.params.id);
-        const response = await getPublicProviderDetails(providerId);
-        if (response.error === 0) {
-          this.provider = response.data.provider;
+        console.log("providerId", providerId);
+        const response = await getProviderFromAPI(providerId);
+        if (response) {
+          this.provider.id = response.id;
+          this.provider.title = response.title;
+          this.provider.description = response.description;
+          this.provider.imageUrl = response.imageUrl;
         } else {
-          console.error("Erreur API :", response.data);
           alert("Impossible de charger les données du prestataire.");
         }
+        await increaseCounter(this.provider.id);
       } catch (error) {
         console.error("Erreur lors du chargement des données du prestataire :", error);
-        alert("Une erreur est survenue.");
       }
+      let planning = await getEventsByProviderFromAPI(this.provider.id);
+      this.provider.activities = planning;
     },
-    formatDate(dateString) {
-      const options = {
-        year: "numeric",
-        month: "short",
-        day: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-      };
-      return new Date(dateString).toLocaleString("fr-FR", options);
-    },
-    async registerForActivity(activity) {
+    async registerForActivity(activity_id, user_id) {
+      if (!this.user || !this.user.id) {
+        alert("Vous devez être connecté pour vous inscrire.");
+        return;
+      }
       try {
-        let id = this.user.id;
-        if (!id) {
-          alert("Vous devez vous connecter pour vous inscrire à une activité.");
-          return;
-        }
-        await this.addActivityToPlanning({activity, id});
+        await register({ eventDateId: activity_id, clientId: user_id });
         alert("Inscription réussie !");
       } catch (error) {
-        console.error("Erreur lors de l'inscription :", error);
+        console.error("Erreur d'inscription :", error);
         alert("Une erreur est survenue lors de l'inscription.");
       }
     },
     submitContactForm() {
-      const {name, email, subject, message} = this.contactForm;
-      alert(`Message envoyé par ${name} (${email}) :\n\nSujet : ${subject}\n\nMessage : ${message}`);
+      alert(`Message envoyé par ${this.contactForm.name} (${this.contactForm.email}) :\n\nSujet : ${this.contactForm.subject}\n\nMessage : ${this.contactForm.message}`);
       this.showContactForm = false;
-      this.contactForm = {name: "", email: "", subject: "", message: ""}; // Réinitialise le formulaire
+      this.contactForm = { name: "", email: "", subject: "", message: "" };
     },
   },
   created() {
     this.loadProviderData();
-    this.incrementCounter(Number(this.$route.params.id));
   },
 };
 </script>
 
 <style scoped>
-/* à ajouter plus tard */
+.provider-image {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
 </style>
-

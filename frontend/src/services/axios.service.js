@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const axiosAgent = axios.create({
-    baseURL: 'http://localhost:3000/',
+    baseURL: 'http://localhost:3000',
     headers: {
         'Content-Type': 'application/json',
         'Accept': 'application/json',
@@ -9,6 +9,14 @@ const axiosAgent = axios.create({
     },
     withCredentials: true,
 })
+
+axiosAgent.interceptors.request.use(config => {
+    const token = localStorage.getItem('accessToken');
+    if (token) {
+        config.headers.Authorization = `Bearer ${token}`;
+    }
+    return config;
+}, error => Promise.reject(error));
 
 function handleError(serviceName, err) {
     if (err.response) {
@@ -74,7 +82,9 @@ async function getRequest(uri, name, config = {}) {
     let response = null
     console.log(config.baseURL+uri)
     try {
-        response = await axiosAgent.get(uri, config)
+        console.log(`Fetching: ${axiosAgent.defaults.baseURL}${uri}`);
+        response = await axiosAgent.get(uri, config);
+        console.log("API Response:", response); // Log complet de la réponse
     } catch (err) {
         // le catch se fait si le serveur répond avec une erreur type 4XX, 5XX, ou bien si le serveur est off
         // dans ce cas, on appelle la méthode pour traiter ces types d'erreurs et on met le résutlat dans response.
@@ -92,9 +102,27 @@ async function deleteRequest(uri, name, config = {}) {
     }
     return response.data;
 }
+async function putRequest(uri, data, name, config = {}) {
+    let response = null;
+    try {
+        if (data instanceof FormData) {
+            config.headers = {
+                ...config.headers,
+                "Content-Type": "multipart/form-data",
+            };
+        }
+
+        response = await axiosAgent.put(uri, data, config);
+    } catch (err) {
+        response = handleError(name, err);
+    }
+    return response.data;
+}
+
 
 export {
     postRequest,
     getRequest,
-    deleteRequest
+    deleteRequest,
+    putRequest
 }

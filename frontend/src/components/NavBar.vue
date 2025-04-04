@@ -10,34 +10,33 @@
 
       <b-collapse id="nav-collapse" is-nav>
         <b-navbar-nav>
-          <b-nav-item href="/Accueil">Accueil</b-nav-item>
-          <b-nav-item href="/Activites">Activités</b-nav-item>
-          <b-nav-item href="/Map">Carte interactive</b-nav-item>
-          <b-nav-item href="/Boutique">Boutique</b-nav-item>
-          <b-nav-item href="/Panier">Panier</b-nav-item>
-          <b-nav-item href="/FAQ">FAQ</b-nav-item>
+          <b-nav-item href="/Accueil">{{ $t('navbar.home') }}</b-nav-item>
+          <b-nav-item href="/activities">{{ $t('navbar.activities') }}</b-nav-item>
+          <b-nav-item href="/Map">{{ $t('navbar.map') }}</b-nav-item>
+          <b-nav-item href="/Boutique">{{ $t('navbar.shop') }}</b-nav-item>
+          <b-nav-item href="/Panier">{{ $t('navbar.cart') }}</b-nav-item>
+          <b-nav-item href="/FAQ">{{ $t('navbar.faq') }}</b-nav-item>
         </b-navbar-nav>
 
-        <!-- Right aligned nav items -->
+        <!-- Menu de droite -->
         <b-navbar-nav class="ml-auto">
-
+          <!-- Bouton pour changer de langue -->
           <b-nav-item-dropdown text="Langue" right>
-            <b-dropdown-item href="#">FR</b-dropdown-item>
-            <b-dropdown-item href="#">EN</b-dropdown-item>
+            <b-dropdown-item @click="changeLanguage('fr')">🇫🇷 Français</b-dropdown-item>
+            <b-dropdown-item @click="changeLanguage('en')">🇬🇧 English</b-dropdown-item>
           </b-nav-item-dropdown>
+
 
           <b-nav-item-dropdown right>
             <template #button-content>
-              <em>Utilisateur</em>
+              <em>{{ $t('navbar.user') }}</em>
             </template>
-            <!-- Afficher les éléments selon l'état de connexion -->
             <template v-if="isLoggedIn">
-
-              <b-dropdown-item href="/Profile">Profil</b-dropdown-item>
-              <b-dropdown-item href="/Accueil" @click="logout">Se déconnecter</b-dropdown-item>
+              <b-dropdown-item href="/account/profile">{{ $t('navbar.profile') }}</b-dropdown-item>
+              <b-dropdown-item href="/Accueil" @click="logout">{{ $t('navbar.logout') }}</b-dropdown-item>
             </template>
             <template v-else>
-              <b-dropdown-item href="/account/login">Se connecter</b-dropdown-item>
+              <b-dropdown-item href="/account/login">{{ $t('navbar.login') }}</b-dropdown-item>
             </template>
           </b-nav-item-dropdown>
         </b-navbar-nav>
@@ -47,14 +46,17 @@
 </template>
 
 <script>
-import {mapState, mapActions} from 'vuex';
+import { mapState, mapActions } from 'vuex';
 
 export default {
   name: 'NavBar',
   computed: {
     ...mapState({
       isLoggedIn: state => state.user
-    })
+    }),
+    currentLanguage() {
+      return this.$i18n.locale.toUpperCase();
+    }
   },
   methods: {
     ...mapActions(['login', 'logout']),
@@ -63,7 +65,19 @@ export default {
       this.$store.userType = null;
       this.$store.dispatch('logout');
       this.$router.push('/Accueil');
-    }
+    },
+    toggleLanguage() {
+      this.$i18n.locale = this.$i18n.locale === 'fr' ? 'en' : 'fr';
+    },
+    changeLanguage(lang) {
+      this.$store.dispatch('language/changeLanguage', lang);
+      this.$i18n.locale = lang; // Met à jour la langue immédiatement
+    },
   }
 }
 </script>
+<style scoped>
+.d-flex {
+  padding-right: 10px;
+}
+</style>

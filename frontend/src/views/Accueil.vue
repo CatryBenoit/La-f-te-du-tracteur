@@ -1,36 +1,28 @@
 <template>
   <div class="home-page text-center">
     <section class="hero-section">
-      <!-- <img src="@/assets/tractor-event.jpg" alt="Fête du Tracteur" class="hero-image" /> -->
       <div class="hero-text">
-        <h1>La Fête du Tracteur</h1>
-        <h2>Dimanche 7 septembre</h2>
-        <p>
-          Bienvenue à La Fête du Tracteur, une célébration unique en son genre dédiée au monde agricole et à la
-          convivialité villageoise!
-        </p>
+        <h1>{{ $t('homePage.heroTitle') }}</h1>
+        <h2>{{ $t('homePage.heroDate') }}</h2>
+        <p>{{ $t('homePage.heroDescription') }}</p>
       </div>
     </section>
 
     <section class="event-description">
-      <h2>À propos de l'événement</h2>
+      <h2>{{ $t('homePage.eventTitle') }}</h2>
       <img src="../assets/image_presentation.jpg" style="width: 35%">
-      <h3>Une journée inoubliable</h3>
+      <h3>{{ $t('homePage.unforgettableDay') }}</h3>
       <p>
-        <strong>Plongez dans l’univers rural à travers :</strong><br>
+        <strong>{{ $t('homePage.eventHighlights') }}</strong><br>
         <ul>
-          <li><strong>Un défilé de tracteurs anciens</strong>, témoins d’une riche histoire.</li>
-          <li><strong>Une course de tracteurs à pédales</strong>, pour les plus jeunes.</li>
-          <li><strong>Une ambiance festive,</strong> rythmée par des animations, de la musique et de la bonne humeur.
-          </li>
+          <li><strong>{{ $t('homePage.highlights.parade') }}</strong></li>
+          <li><strong>{{ $t('homePage.highlights.race') }}</strong></li>
+          <li><strong>{{ $t('homePage.highlights.atmosphere') }}</strong></li>
         </ul>
       </p>
-      <!--<img src="../assets/course_tracteur_pedales.png" style="width: 35%; margin-right: 10px">
-      <img src="../assets/course_tracteur_pedales_2.png" style="width: 35%">-->
 
       <div class="container">
         <div class="row">
-          <!-- Colonne gauche : Carrousel -->
           <div class="col-md-6">
             <b-carousel
                 id="carousel-fade"
@@ -49,53 +41,44 @@
             </b-carousel>
           </div>
 
-          <!-- Colonne droite : Texte associé -->
           <div class="col-md-6" style="text-align: justify;">
             <div v-html="currentCaption"></div>
           </div>
         </div>
       </div>
 
-
-      <p>
-        Cet événement se déroulera à <strong>La Sommette</strong>, charmant village de 245 habitants.
-        Avec près de <strong>3000 visiteurs attendus</strong>, la rue principale se transforme pour accueillir cet
-        événement marquant.
-      </p>
+      <p v-html="$t('homePage.location')"></p>
       <img src="../assets/la_sommette.jpg" style="width: 30%">
-      <h3>Pourquoi participer ?</h3>
+      <h3>{{ $t('homePage.whyParticipate') }}</h3>
       <p>
         <ul>
-          <li><strong>Originalité :</strong> Une fête atypique qui sort de l’ordinaire.</li>
-          <li><strong>Partage :</strong> Découvrez ou redécouvrez le monde agricole en famille.</li>
-          <li><strong>Activités pour tous :</strong> Spectacles, ateliers interactifs, et espace buvette/restauration.
-          </li>
+          <li><strong>{{ $t('homePage.participationReasons.originality') }}</strong></li>
+          <li><strong>{{ $t('homePage.participationReasons.sharing') }}</strong></li>
+          <li><strong>{{ $t('homePage.participationReasons.activities') }}</strong></li>
           <li>
-            <ul><strong>Services exclusifs :</strong>
-              <li>Réservez vos repas ou inscrivez vos enfants à la course.</li>
-              <li>Participez au défilé ou exposez vos produits en tant que commerçant.</li>
-              <li>Explorez notre carte interactive pour ne rien manquer de l’événement.</li>
+            <ul><strong>{{ $t('homePage.participationReasons.services.title') }}</strong>
+              <li>{{ $t('homePage.participationReasons.services.reserve') }}</li>
+              <li>{{ $t('homePage.participationReasons.services.participate') }}</li>
+              <li>{{ $t('homePage.participationReasons.services.explore') }}</li>
             </ul>
           </li>
         </ul>
-        La Fête du Tracteur, c’est <strong>un mélange de tradition et de modernité</strong> au service d’une expérience
-        authentique et
-        chaleureuse.
-
-        Rendez-vous à La Sommette pour une journée qui ne manquera pas de laisser des souvenirs impérissables !
+        {{ $t('homePage.conclusion') }}
       </p>
 
       <div class="signup-button-section">
         <router-link to="/inscriptionDefiler">
           <button class="btn btn-primary" style="margin-bottom: 20px;">
-            Inscrivez-vous au défilé !
+            {{ $t('homePage.signupButton') }}
           </button>
         </router-link>
       </div>
 
-      <div class="newsletter-section">
-        <h3>Restez informé des dernières actualités !</h3>
-        <NewsLetterForm @subscribe-newsletter="handleSubscription" />
+      <div class="newsletter-section container">
+        <div class="card-newsletter shadow">
+          <h3 class="mb-4">{{ $t('homePage.newsletterTitle') }}</h3>
+          <NewsLetterForm @subscribe-newsletter="handleSubscription" />
+        </div>
       </div>
     </section>
   </div>
@@ -107,7 +90,6 @@ import image2 from "@/assets/course_tracteur_pedales.png";
 import image3 from "@/assets/buvette.png"
 import NewsLetterForm from "@/components/NewsLetterForm.vue";
 
-
 export default {
   name: "HomePage",
   components: {
@@ -117,19 +99,19 @@ export default {
     return {
       slides: [
         {
-          caption: "<h3>Un défilé de tracteurs anciens</h3><br>Un défilé de plus de 150 tracteurs anciens, véritables morceaux du patrimoine agricole.</p>",
+          caption: this.$t('homePage.carouselCaptions.parade'),
           imgSrc: image1,
         },
         {
-          caption: "<h3>Une course de tracteurs à pédales pour les plus jeunes</h3><br>Une course de tracteurs à pédales conviviales saura ravir les jeunes futurs défileurs!",
+          caption: this.$t('homePage.carouselCaptions.race'),
           imgSrc: image2,
         },
         {
-          caption: "<h3>N'ayez pas peur d'avoir soif !</h3><br>Nos équipes sont là pour vous ravitailler toute la journée !",
+          caption: this.$t('homePage.carouselCaptions.drinks'),
           imgSrc: image3,
         },
       ],
-      currentCaption: "First Slide",
+      currentCaption: this.$t('homePage.carouselCaptions.parade'),
     };
   },
   methods: {
@@ -137,7 +119,7 @@ export default {
       this.currentCaption = this.slides[index].caption;
     },
     handleSubscription(email) {
-      alert(`Merci pour votre inscription avec l'adresse : ${email}`);
+      alert(this.$t('homePage.thanksForSubscription', { email }));
     },
   },
 };
@@ -217,14 +199,31 @@ export default {
   font-size: 2em;
 }
 
+/* section newsletter stylisée */
 .newsletter-section {
-  text-align: center;
-  padding: 20px;
-  background-color: #f8f9fa;
-  border-radius: 8px;
-  margin-top: auto;
+  display: flex;
+  justify-content: center;
+  padding: 40px 0;
+  background-color: #f4f4f4;
+  margin-top: 60px;
 }
 
+.card-newsletter {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  max-width: 600px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.card-newsletter h3 {
+  font-size: 1.8rem;
+  color: #28a745;
+}
+
+/* page entière */
 .home-page {
   display: flex;
   flex-direction: column;

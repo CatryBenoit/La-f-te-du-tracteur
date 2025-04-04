@@ -16,7 +16,7 @@ require('./config/passport')(passport);
 app.use(passport.initialize());
 
 // Connexion à la base de données
-db.sequelize.sync({ alter: true })
+db.sequelize.sync({ alter: true  })
     .then(() => {
         console.log("Database synchronized.");
     })
@@ -29,23 +29,32 @@ const logMiddleware = require("./middlewares/log.middleware");
 app.use(logMiddleware);
 
 // CORS - autoriser l'accès depuis le front en localhost:8080
-app.use(cors({
-    origin: 'http://localhost:8080',
+const corsOptions = {
+    origin: ['http://localhost:8080', 'http://localhost:8081'],  // Accepte les 2 frontends
     credentials: true,
-    methods: ['GET', 'POST', 'PUT', 'DELETE'],
-    allowedHeaders: ['Origin', 'Content-Type', 'Accept', 'Authorization'],
-}));
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept'],
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    optionsSuccessStatus: 200
+};
+
+app.use(cors(corsOptions));  // Active CORS avec les options
+
+// Gère les pré-requêtes CORS
+app.options('*', cors(corsOptions));
 
 // Body parser
 app.use(express.json());
 
 // Routes
-const mapDataRouter = require("./routes/mapData.route");
 const userRouter = require("./routes/user.router");
 const eventRouter = require("./routes/eventRouter");
-const productRouter = require("./routes/product.router");
+app.use('/events', eventRouter);
 const newsletterRouter = require("./routes/newsletter.router");
 const authRoutes = require('./routes/auth.router');
+const faqRoutes = require('./routes/faq.routes');
+const productRouter = require('./routes/product.router')
+const orderRouter = require('./routes/order.router')
+const orderItemRouter = require('./routes/orderItem.router')
 const inscriptionDefilerRouter = require("./routes/inscriptionDefiler.router");
 
 app.use('/auth', authRoutes);
@@ -54,17 +63,25 @@ app.use('/user', userRouter);
 app.use('/api/events', eventRouter);
 
 // Routes pour la carte interactive
-app.use('/api/map/getdata', mapDataRouter);
-app.use('/api/map/getdata/admin', mapDataRouter);
-app.use('/api/map/setActivity', mapDataRouter);
+const mapDataRouter = require('./routes/mapData.route');
+app.use('/map', mapDataRouter)
 
 // Produits
 app.use('/uploads', express.static('uploads'));
-app.use('/api/products', productRouter);
-app.use('/api/products/type', productRouter);
+app.use('/products', productRouter);
+app.use('/products/type', productRouter);
+
+// order
+app.use('/orders',orderRouter)
+app.use('/order-items',orderItemRouter)
 
 // Newsletter
 app.use('/api/newsletter', newsletterRouter);
+
+//tet trad
+//const productRoutes = require('../routes/product.router');
+//app.use('/api', productRoutes);
+
 
 // defiler
 app.use('/api/defileurs', inscriptionDefilerRouter);
@@ -74,3 +91,6 @@ const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);
 });
+
+// Intégration des routes FAQ
+app.use('/api', faqRoutes);  // Les routes de FAQ seront accessibles sous "/api/faq"

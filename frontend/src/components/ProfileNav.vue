@@ -1,32 +1,39 @@
 <template>
   <div class="container">
     <b-nav tabs justified>
-      <b-nav-item :active="activeTab === 'active'" @click="setActiveTab('active')">Votre planning</b-nav-item>
-      <b-nav-item :active="activeTab === 'link'" @click="setActiveTab('link')">Mes informations</b-nav-item>
+      <b-nav-item :active="activeTab === 'active'" @click="setActiveTab('active')">
+        {{ $t('tabs.schedule') }}
+      </b-nav-item>
+      <b-nav-item :active="activeTab === 'link'" @click="setActiveTab('link')">
+        {{ $t('tabs.info') }}
+      </b-nav-item>
       <b-nav-item v-if="user.role === 'admin'" :active="activeTab === 'gestion'" @click="setActiveTab('long-link')">
-        Gestion
-        des utilisateurs
+        {{ $t('tabs.management') }}
       </b-nav-item>
     </b-nav>
 
-    <!-- contenu conditionnel -->
+    <!-- Schedule Tab -->
     <div v-if="activeTab === 'active'">
       <table class="table table-bordered">
         <thead>
         <tr>
-          <th scope="col">Activité</th>
-          <th scope="col">Horaire</th>
+          <th scope="col">{{ $t('schedule.activity') }}</th>
+          <th scope="col">{{ $t('schedule.description') }}</th>
+          <th scope="col">{{ $t('schedule.time') }}</th>
+          <th scope="col">{{ $t('schedule.actions') }}</th>
         </tr>
         </thead>
         <tbody>
-        <tr v-for="(activity, index) in user.planning" :key="index">
-          <td>{{ activity.title }}</td>
-          <td>{{ activity.start }} {{ activity.end }}</td>
+        <tr v-for="(activity, index) in planning" :key="index">
+          <td>{{ activity.EventDate.Event.title }}</td>
+          <td>{{ activity.EventDate.Event.description }}</td>
+          <td>{{ activity.EventDate.start_time }} - {{ activity.EventDate.end_time }}</td>
           <td>
             <div class="d-flex justify-content-end">
               <b-button-group>
-                <b-button squared variant="outline-danger" @click="deleteActivity(activity)">Supprimer</b-button>
-                <!--<b-button squared variant="outline-success" @click="addActivity(sessionStorage.getItem(login), hour, 'new event')">Ajouter</b-button>-->
+                <b-button squared variant="outline-danger" @click="deleteActivity(activity.id)">
+                  {{ $t('schedule.delete') }}
+                </b-button>
               </b-button-group>
             </div>
           </td>
@@ -35,37 +42,37 @@
       </table>
     </div>
 
-
+    <!-- User Info Tab -->
     <div v-if="activeTab === 'link'">
       <table class="table table-bordered">
         <tbody>
         <tr>
-          <th scope="row">Prénom</th>
+          <th scope="row">{{ $t('userInfo.firstName') }}</th>
           <td>{{ user.firstName }}</td>
         </tr>
         <tr>
-          <th scope="row">Nom</th>
+          <th scope="row">{{ $t('userInfo.lastName') }}</th>
           <td>{{ user.lastName }}</td>
         </tr>
         <tr>
-          <th scope="row">E-mail</th>
+          <th scope="row">{{ $t('userInfo.email') }}</th>
           <td>{{ user.emailId }}</td>
         </tr>
         </tbody>
       </table>
     </div>
 
-
+    <!-- User Management Tab -->
     <div v-if="activeTab === 'long-link'">
       <table class="table table-bordered">
         <thead>
         <tr>
-          <th>ID</th>
-          <th>Login</th>
-          <th>Nom</th>
-          <th>Prénom</th>
-          <th>Email</th>
-          <th>Rôle</th>
+          <th>{{ $t('userManagement.id') }}</th>
+          <th>{{ $t('userManagement.login') }}</th>
+          <th>{{ $t('userManagement.name') }}</th>
+          <th>{{ $t('userManagement.firstName') }}</th>
+          <th>{{ $t('userManagement.email') }}</th>
+          <th>{{ $t('userManagement.role') }}</th>
         </tr>
         </thead>
         <tbody>
@@ -73,14 +80,16 @@
           <td>{{ user.id }}</td>
           <td>{{ user.login }}</td>
           <td>{{ user.name }}</td>
+          <td>{{ user.firstName }}</td>
           <td>{{ user.mail || user.email }}</td>
           <td>{{ user.role }}</td>
         </tr>
         </tbody>
       </table>
     </div>
+
     <div v-if="activeTab === 'disabled'">
-      <p>Le contenu de Disabled est désactivé.</p>
+      <p>{{ $t('messages.disabledContent') }}</p>
     </div>
   </div>
 </template>
@@ -88,6 +97,7 @@
 <script>
 import {getAllUsers} from '@/datasource/dataController'
 import {mapActions, mapState} from "vuex";
+import {cancelRegistration, loadPlanning} from "@/services/event.service";
 
 export default {
   data() {
@@ -118,8 +128,9 @@ export default {
     },
     async loadPlanning() {
       try {
-        if (this.user?.login) {
-          this.planning = await this.getPlanning(this.user.id);
+        if (this.user?.id) {
+          this.planning = await loadPlanning(this.user.id);
+          console.log('Planning loaded:', this.planning);
         } else {
           console.warn("User login is not available.");
         }
@@ -130,7 +141,9 @@ export default {
     async deleteActivity(activity) {
       try {
         console.log('vue');
-        await this.deletePlanningEvent(activity);
+        console.log(activity);
+        await cancelRegistration(activity);
+        await this.loadPlanning();
       } catch (error) {
         console.error('Error deleting planning event:', error);
       }

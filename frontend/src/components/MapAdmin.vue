@@ -1,84 +1,89 @@
 <template>
-  <div id="emplacment">
-  <div id="div1">
-    <div id="activitiesSansEmplacement">
-      <h3>Activités sans emplacement</h3>
-      <ul class="activity-list">
-        <li v-for="activite in activitesSansEmplacement" :key="activite.id">
-          {{ activite.nomActivite }}
-          <span class="type-activite">
-            ({{ (activite.type_activite_id) }})
-          </span>
-        </li>
-      </ul>
-    </div>
+  <div id="emplacement">
+    <!-- Conteneur flex pour la carte à gauche et les autres éléments à droite -->
+    <div id="mainContainer">
+      <!-- Section Carte -->
+      <div id="boxMap">
+        <l-map style="height: 100%" :zoom="zoom" :center="center">
+          <l-tile-layer :url="url" :attribution="attribution"></l-tile-layer>
+          <l-marker
+              v-for="marker in markers"
+              :key="marker.id"
+              :lat-lng="marker.coords"
+              @click="setIdemplacment(marker.id)"
+          >
+            <l-popup class="popup">
+              <h3>{{ marker.nomActivite }}</h3>
+            </l-popup>
+            <l-icon ref="icon">
+              <img
+                  :src="require(`@/assets/${marker.imageUrl}`)"
+                  alt="icon"
+                  class="iconRestaration"
+              />
+            </l-icon>
+          </l-marker>
+        </l-map>
+      </div>
 
-    <div id="boxMap">
-      <l-map style="height: 100%" :zoom="zoom" :center="center">
-        <l-tile-layer :url="url" :attribution="attribution"></l-tile-layer>
-        <l-marker
-            v-for="marker in markers"
-            :key="marker.id"
-            :lat-lng="marker.coords"
-            @click="setIdemplacment(marker.id)"
-        >
-          <l-popup class="popup">
-            <h3>{{ marker.nomActivite }}</h3>
-          </l-popup>
-          <l-icon ref="icon">
-            <img
-                :src="require(`@/assets/${marker.imageUrl}`)"
-                alt="icon"
-                class="iconRestaration"
-            />
-          </l-icon>
-        </l-marker>
-      </l-map>
-    </div>
-  </div>
-    <div id="formSection">
-      <h3>Associer une activité à un emplacement</h3>
-      <form @submit.prevent="changeActiviteEmplacement(selectedEmplacement, selectedActivity)">
-        <div>
-          <label for="selectedEmplacement">Sélectionnez un emplacement :</label>
-          <select v-model="selectedEmplacement">
-            <option
-                v-for="emplacement in emplacement"
-                :key="emplacement.id"
-                :value="emplacement.id"
-                @change="setIdemplacment(emplacement.id)"
-            >
-              Emplacement {{ emplacement.id }}
-            </option>
-          </select>
+      <!-- Section Liste d'activités et Formulaire -->
+      <div id="rightSection">
+        <!-- Formulaire pour associer une activité à un emplacement -->
+        <div id="formSection">
+          <h3>Associer une activité à un emplacement</h3>
+          <form @submit.prevent="changeActiviteEmplacement(selectedEmplacement, selectedActivity)">
+            <div>
+              <label for="selectedEmplacement">Sélectionnez un emplacement :</label>
+              <select v-model="selectedEmplacement">
+                <option
+                    v-for="emplacement in emplacement"
+                    :key="emplacement.id"
+                    :value="emplacement.id"
+                    @change="setIdemplacment(emplacement.id)"
+                >
+                  Emplacement {{ emplacement.id }}
+                </option>
+              </select>
+            </div>
+            <div>
+              <label for="selectedActivity">Sélectionnez une activité :</label>
+              <select v-model="selectedActivity">
+                <option
+                    v-for="activite in activitesSansEmplacement"
+                    :key="activite.id"
+                    :value="activite.id"
+                    @change="setactivite(activite.id)"
+                >
+                  {{ activite.nomActivite }} ({{ getTypeActiviteName(activite.type_activite_id) }})
+                </option>
+              </select>
+            </div>
+            <button type="submit">Associer</button>
+          </form>
         </div>
-        <div>
-          <label for="selectedActivity">Sélectionnez une activité :</label>
-          <select v-model="selectedActivity">
-            <option
-                v-for="activite in activitesSansEmplacement"
-                :key="activite.id"
-                :value="activite.id"
-                @change="setactivite(activite.id)"
-            >
-              {{ activite.nomActivite }} ({{ getTypeActiviteName(activite.type_activite_id) }})
-            </option>
-          </select>
-        </div>
-        <button type="submit">Associer</button>
-      </form>
-    </div>
 
+        <!-- Liste des activités sans emplacement -->
+        <div id="activitiesSansEmplacement">
+          <h3>Activités sans emplacement</h3>
+          <ul class="activity-list">
+            <li v-for="activite in activitesSansEmplacement" :key="activite.id">
+              {{ activite.nomActivite }}
+              <span class="type-activite">
+                ({{ (activite.type_activite_id) }})
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
-
-
-
 
 <script>
 import { LMap, LTileLayer, LMarker, LIcon, LPopup } from 'vue2-leaflet';
 import { Icon } from 'leaflet';
 import services from '../services/services.js';
+import MapDataAdminService from '../services/mapAdmin.service';
 
 delete Icon.Default.prototype._getIconUrl;
 Icon.Default.mergeOptions({
@@ -95,10 +100,18 @@ export default {
     LIcon,
     LPopup,
   },
-  created() {
-    this.setData();
+  async created() {
+    await this.LoadData();
+    await this.setData();
+
   },
   methods: {
+    async LoadData(){
+      let emplacementVide;
+      emplacementVide = await MapDataAdminService.getAllEmplacements();
+      console.log(emplacementVide)
+    },
+
     async setData() {
       this.activite = await this.setactivite();
       this.emplacement = await this.setEmplacement();
@@ -110,17 +123,15 @@ export default {
       const type = this.typeActivite.find(t => t.id === typeId);
       return type ? type.nom : 'Type inconnu';
     },
-    redirectToInscription() {
-      this.$router.push('/InscriptionDefiler');
-    },
     async setactivite() {
       let rep = await services.getAllActivite();
       return rep;
     },
     async setEmplacement() {
-      let rep = await services.getAllEmplacement();
+      const rep = await MapDataAdminService.getAllEmplacementsWithEvents();
       return rep;
     },
+
     async setType() {
       let rep = await services.getAlltypesactivite();
       return rep;
@@ -191,127 +202,49 @@ export default {
 };
 </script>
 
-<style>
-#boxMap {
-  width: 700px;
-  height: 700px;
-  border: 5px solid #000000;
-}
-.iconRestaration{
-  height: 40px;
-}
-.popup{
-  height: auto;
-  width: auto;
-}
-.popupimg{
-  height: auto;
-  height: 200px;
-}
-.popupdecription{
-  height: auto;
-  width: 300px;
-  font-size: 17px;
-}
-.popupbuton{
-  height: 40px;
-  width: 300px;
-  font-size: 24px;
-  font-weight: bold;
-  background-color: #28a745;
-}
-.filter {
-  margin: 10px;
-  text-align: center;
-}
-
-.filter label {
-  font-weight: bold;
-  margin-right: 5px;
-}
-
-.filter select {
-  font-size: 16px;
-  padding: 5px;
-}
-#div1 {
+<style scoped>
+#emplacement {
   display: flex;
-  flex-direction: row-reverse;
-  justify-content: space-around;
+  flex-direction: column;
+  margin: 20px;
+  justify-content: center;
+  align-items: center;
+}
+
+#mainContainer {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
   gap: 20px;
   width: 100%;
+  max-width: 1200px;
 }
 
-#activitiesSansEmplacement {
-  margin-right: 20px;
-  width: 200px;
-  overflow-y: auto;
-  max-height: 400px;
+#boxMap {
+  flex: 1;
+  height: 500px;
+  border: 5px solid #28a745;
+  border-radius: 8px;
+  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
 }
 
-.activity-list {
-  list-style-type: none;
-  padding: 0;
-  margin: 0;
-}
-
-.activity-list li:hover {
-  background-color: #e0e0e0;
-  cursor: pointer;
-}
-
-.scroll-container {
+#rightSection {
+  flex: 1;
   display: flex;
-  overflow-x: scroll;
-  padding: 10px;
-  gap: 10px;
-  scrollbar-width: thin;
-}
-
-.scroll-container::-webkit-scrollbar {
-  height: 8px;
-}
-
-.scroll-container::-webkit-scrollbar-thumb {
-  background-color: #888;
-  border-radius: 10px;
-}
-
-.activity-card {
-  min-width: 150px;
-  max-width: 150px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  padding: 10px;
-  background: #fff;
-  text-align: center;
-}
-
-.activity-card h4 {
-  font-size: 14px;
-  margin-top: 10px;
-}
-
-.activity-image {
+  flex-direction: column;
+  gap: 20px;
   width: 100%;
-  height: auto;
-  border-radius: 8px;
-}
-
-.type-activite {
-  font-size: 0.9em;
-  color: #666;
-  margin-left: 5px;
+  max-width: 500px;
 }
 
 #formSection {
-  margin-top: 20px;
   padding: 20px;
   border: 1px solid #ccc;
   background-color: #f9f9f9;
   width: 100%;
-  max-width: 700px;
+  max-width: 500px;
   text-align: left;
+  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
 }
 
 #formSection form {
@@ -325,29 +258,74 @@ export default {
 }
 
 #formSection select {
-  padding: 5px;
+  padding: 10px;
   font-size: 16px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
 }
 
 #formSection button {
-  padding: 10px;
+  padding: 12px;
   background-color: #28a745;
   color: white;
   font-weight: bold;
   border: none;
+  border-radius: 5px;
   cursor: pointer;
+  transition: background-color 0.3s ease;
 }
 
 #formSection button:hover {
   background-color: #218838;
 }
 
-#emplacment {
-  display: flex;
-  flex-direction: column;
-  margin: 20px;
-  justify-content: space-between;
-  align-items: center;
+#activitiesSansEmplacement {
+  padding: 20px;
+  background-color: #f9f9f9;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  width: 100%;
+  max-height: 400px;
+  overflow-y: auto;
 }
 
+.activity-list {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+.activity-list li {
+  padding: 10px;
+  cursor: pointer;
+}
+
+.activity-list li:hover {
+  background-color: #f0f0f0;
+  border-radius: 5px;
+}
+
+.iconRestaration {
+  height: 40px;
+  border-radius: 5px;
+}
+
+.popup {
+  max-width: 250px;
+  text-align: center;
+}
+
+.popupbuton {
+  background-color: #28a745;
+  color: white;
+  padding: 10px;
+  font-weight: bold;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.popupbuton:hover {
+  background-color: #218838;
+}
 </style>
