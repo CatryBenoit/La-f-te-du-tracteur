@@ -61,6 +61,12 @@ function handleError(serviceName, err) {
 async function postRequest(uri, data, name, config = {}) {
     let response = null
     try {
+        if (!(data instanceof FormData)) {
+            config.headers = {
+                ...config.headers,
+                "Content-Type": "application/json",
+            };
+        }
 
         if (data instanceof FormData) {
             config.headers = {

@@ -127,112 +127,27 @@ const getDataMapAdminEmplacementAvecEvent = async () => {
     }
 };
 
-// Fonction pour récupérer les événements sans emplacement
-const getDataMapAdminEvantSansEmplacment = async () => {
-    try {
-        const events = await Event.findAll({
-            where: {
-                id_emplacement: null
-            },
-            include: [{
-                model: EventType,
-                attributes: ['id', 'label', 'image_url']
-            }]
-        });
-
-        return events.map(event => ({
-            id: event.id,
-            nomActivite: event.title,
-            description: event.description,
-            imageUrl: event.image_path,
-            type_activite_id: event.EventType.id,
-            provider: event.provider_id,
-            type_activite_label: event.EventType.label
-        }));
-    } catch (error) {
-        console.error("❌ Erreur lors de la récupération des événements sans emplacement:", error);
-        throw error;
-    }
-};
 
 // Fonction pour définir un événement sur un emplacement spécifique
 const setActivitySurEmplacement = async (emplacementId, eventId) => {
-    // Validation des paramètres
-    if (eventId === undefined || eventId === null) {
-        throw new Error("L'ID d'événement est requis");
-    }
-
-    const transaction = await sequelize.transaction();
     try {
-        // 1. Vérifier l'existence de l'événement
-        const event = await Event.findByPk(eventId, {
-            include: [{
-                model: Emplacement,
-                as: 'emplacement'
-            }],
-            transaction
-        });
+        const event = await Event.findByPk(eventId);
 
         if (!event) {
-            throw new Error(`Événement avec ID ${eventId} non trouvé`);
+            throw new Error("❌ Événement non trouvé !");
         }
 
-        // 2. Cas particulier : retrait de l'emplacement (emplacementId = null)
-        if (emplacementId === null) {
-            await event.update({ id_emplacement: null }, { transaction });
-            await transaction.commit();
-            return {
-                success: true,
-                message: `Événement ${eventId} retiré de son emplacement avec succès`,
-                previousEmplacement: event.id_emplacement
-            };
+        if (!emplacementId) {
+            throw new Error("❌ Emplacement non spécifié !");
         }
 
-        // 3. Vérifier l'existence du nouvel emplacement
-        const newEmplacement = await Emplacement.findByPk(emplacementId, { transaction });
-        if (!newEmplacement) {
-            throw new Error(`Emplacement avec ID ${emplacementId} non trouvé`);
-        }
+        await event.update({ id_emplacement: emplacementId });
 
-        // 4. Retirer l'événement de son emplacement actuel s'il en a un
-        if (event.id_emplacement) {
-            await event.update({ id_emplacement: null }, { transaction });
-        }
-
-        // 5. Libérer l'emplacement cible s'il est occupé par un autre événement
-        const currentEventOnEmplacement = await Event.findOne({
-            where: {
-                id_emplacement: emplacementId,
-                id: { [Op.ne]: eventId } // Ne pas sélectionner l'événement actuel
-            },
-            transaction
-        });
-
-        if (currentEventOnEmplacement) {
-            await currentEventOnEmplacement.update({ id_emplacement: null }, { transaction });
-        }
-
-        // 6. Assigner le nouvel emplacement
-        await event.update({ id_emplacement: emplacementId }, { transaction });
-
-        // Commit transaction only if all operations succeed
-        await transaction.commit();
-
-        return {
-            success: true,
-            message: `Événement ${eventId} déplacé vers emplacement ${emplacementId}`,
-            data: {
-                eventId,
-                newEmplacement: emplacementId,
-                previousEmplacement: event.id_emplacement,
-                replacedEvent: currentEventOnEmplacement ? currentEventOnEmplacement.id : null
-            }
-        };
-
+        console.log("✅ Événement ajouté à l'emplacement avec succès !");
+        return { success: true };
     } catch (error) {
-        await transaction.rollback();
-        console.error("Erreur détaillée:", error);
-        throw error; // Propager l'erreur pour une gestion centralisée
+        console.error("❌ Erreur lors de l'ajout de l'événement à l'emplacement :", error);
+        throw error;
     }
 };
 
@@ -253,7 +168,25 @@ const removeEventFromEmplacement = async (eventId) => {
         throw error;
     }
 };
+const getDataMapAdminEvantSansEmplacment = async () => {
+    try {
+        const events = await Event.findAll({
+            where: {
+                id_emplacement: null // Cherche les événements sans emplacement
+            },
+            attributes: ['id', 'title'] // On sélectionne uniquement l'id et le titre de l'événement
+        });
 
+        // Formatage des résultats
+        return events.map(event => ({
+            id: event.id, // ID de l'événement
+            titre: event.title // Titre de l'événement
+        }));
+    } catch (error) {
+        console.error("❌ Erreur lors de la récupération des événements sans emplacement:", error);
+        throw error;
+    }
+};
 
 module.exports = {
     getDataMap,

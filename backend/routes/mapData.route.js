@@ -235,6 +235,40 @@ router.get('/getdata/admin/emplacements-occupes', mapController.getEmplacementsA
  */
 router.delete('/remove-event/:eventId', mapController.removeEventFromEmplacement);
 
+// Dans ton routeur Express
+
+/**
+ * @swagger
+ * /map/event/withoutEmplacement:
+ *   get:
+ *     summary: Récupère les événements sans emplacement
+ *     tags: [Admin - Carte]
+ *     responses:
+ *       200:
+ *         description: Liste des événements sans emplacement
+ *         schema:
+ *           type: array
+ *           items:
+ *             type: object
+ *             properties:
+ *               id:
+ *                 type: integer
+ *                 description: Identifiant de l'événement
+ *               titre:
+ *                 type: string
+ *                 description: Titre de l'événement
+ *       500:
+ *         description: Erreur serveur interne
+ *         schema:
+ *           type: object
+ *           properties:
+ *             error:
+ *               type: string
+ *               description: Message d'erreur détaillé
+ */
+router.get('/event/withoutEmplacement', mapController.getEventsSansEmplacement);
+
+
 
 module.exports = router;
 
