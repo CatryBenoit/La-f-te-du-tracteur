@@ -83,7 +83,7 @@
 import { LMap, LTileLayer, LMarker, LIcon, LPopup } from 'vue2-leaflet';
 import { Icon } from 'leaflet';
 import services from '../services/services.js';
-//import MapDataAdminService from '../services/mapAdmin.service';
+import MapDataAdminService from '../services/mapAdmin.service';
 
 delete Icon.Default.prototype._getIconUrl;
 Icon.Default.mergeOptions({
@@ -100,10 +100,17 @@ export default {
     LIcon,
     LPopup,
   },
-  created() {
-    this.setData();
+  async created() {
+    await this.setData();
+    await this.LoadData();
   },
   methods: {
+    async LoadData(){
+      let emplacementVide;
+      emplacementVide = await MapDataAdminService.getEventsWithoutEmplacement();
+      console.log(emplacementVide)
+    },
+
     async setData() {
       this.activite = await this.setactivite();
       this.emplacement = await this.setEmplacement();
