@@ -1,31 +1,27 @@
 import Vue from 'vue';
 import VueRouter from 'vue-router';
-
-import FAQ from "@/views/FAQ.vue";
-import BoutiquePage from "@/views/Boutique/BoutiquePage.vue";
-import Accueil from "@/views/Accueil.vue";
-import LoginView from "@/views/AuthView.vue";
-import AccountHome from "@/views/AccountHome.vue";
-import UserProfile from "@/views/UserProfile.vue";
-import inscriptionPresta from "@/views/inscriptionPrestataire.vue";
-//import AddGoodies from "@/views/GoodiesForm.vue";
+import Accueil from '@/views/Accueil.vue';
+import FAQ from '@/views/FAQ.vue';
+import BoutiquePage from '@/views/Boutique/BoutiquePage.vue';
+import LoginView from '@/views/AuthView.vue';
+import AccountHome from '@/views/AccountHome.vue';
+import UserProfile from '@/views/UserProfile.vue';
+import InscriptionPresta from '@/views/inscriptionPrestataire.vue';
 
 Vue.use(VueRouter);
 
 const routes = [
-    // Redirections
     { path: '/', redirect: '/Accueil' },
-
-    // Pages principales
     { path: '/Accueil', name: 'Accueil', component: Accueil },
-    { path: '/FAQ', name: 'FAQ', component: FAQ },
     { path: '/about', name: 'about', component: () => import('@/views/AboutView.vue') },
+    { path: '/FAQ', name: 'FAQ', component: FAQ },
+    { path: '/Boutique', name: 'BoutiquePage', component: BoutiquePage },
+    { path: '/Panier', name: 'Panier', component: () => import('@/views/PanierView.vue') },
+    { path: '/commande', name: 'OrderForm', component: () => import('@/views/OrderForm.vue') },
+    { path: '/InscriptionPrestataire', name: 'InscriptionPrestataire', component: InscriptionPresta },
+    { path: '/InscriptionDefiler', name: 'InscriptionDefiler', component: () => import('@/views/InscriptionDefiler.vue') },
 
-    // Prestataires
-    { path: '/Provider', name: 'Provider', component: () => import('@/views/ProviderView.vue') },
-    { path: '/provider/:id', name: 'PublicProviderView', component: () => import('@/views/PublicProviderView.vue') },
-
-    // Profil & Authentification
+    // Routes Account & Auth
     {
         path: '/account',
         component: AccountHome,
@@ -35,7 +31,11 @@ const routes = [
         ]
     },
 
-    // Activités
+    // Routes Provider
+    { path: '/Provider', name: 'Provider', component: () => import('@/views/ProviderView.vue') },
+    { path: '/provider/:id', name: 'PublicProviderView', component: () => import('@/views/PublicProviderView.vue') },
+
+    // Routes Activités
     {
         path: '/activities',
         name: 'activities',
@@ -47,33 +47,19 @@ const routes = [
         ]
     },
 
-    // Inscription et gestion
-    { path: '/InscriptionDefiler', name: 'InscriptionDefiler', component: () => import('@/views/InscriptionDefiler.vue') },
-    { path: '/InscriptionPrestataire', name: 'InscriptionPrestataire', component: inscriptionPresta },
-
-    // Boutique & Panier
-    { path: '/Boutique', name: 'BoutiquePage', component: BoutiquePage },
-    { path: '/Panier', name: 'Panier', component: () => import('@/views/PanierView.vue') },
-    { path: '/commande', name: 'OrderForm', component: () => import('@/views/OrderForm.vue') },
-
-    // Cartographie
-    { path: '/Map', name: 'Map', component: () => import('@/views/MapVue.vue') },
-    { path: '/adminMap', name: 'AdminMap', component: () => import('@/views/MapAdminGestion.vue') },
-
-    // Goodies
-    //{ path: '/goodies', component: AddGoodies },
+    // Routes Goodies
     { path: '/goodie/edit/:id', name: 'EditGoodie', component: () => import('@/views/Boutique/GoodiesForm.vue') },
     { path: '/goodie/add', name: 'AddGoodie', component: () => import('@/views/Boutique/GoodiesForm.vue') },
 
-    // Admin et autres pages sécurisées
-    { path: "/admin/newsletter", name: "AdminNewsletter", component: () => import("@/components/AdminNewsletter.vue"), meta: { requiresAuth: true, adminOnly: true } }
+    // Routes Map
+    { path: '/Map', name: 'Map', component: () => import('@/views/MapVue.vue') },
+    { path: '/adminMap', name: 'AdminMap', component: () => import('@/views/MapAdminGestion.vue') },
 ];
 
 const router = new VueRouter({
     mode: 'history',
     base: process.env.BASE_URL,
     routes
-
 });
 
 export default router;

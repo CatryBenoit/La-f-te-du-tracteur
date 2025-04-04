@@ -1,28 +1,61 @@
 <template>
   <div class="container">
+    <list-produit v-if="user && user.userTypeId === 2"></list-produit>
 
-    <list-produit v-if="user && user.userTypeId===2"></list-produit>
+    <div v-else>
+      <h2>{{ $t('productsPage.products.title') }}</h2>
+      <div class="grid-container">
+        <div v-for="(goodie, index) in products" :key="'product-' + index" class="goodie-card">
+          <img
+              :src="goodie.image_path"
+              :alt="$t('productsPage.products.imageAlt')"
+              class="goodie-image"
+          />
+          <div class="goodie-info">
+            <h2 @click="selectProduct(goodie)">{{ goodie.name }}</h2>
+            <p><strong>{{ $t('productsPage.products.price') }}:</strong> {{ goodie.price }} €</p>
+            <button @click="acheter(goodie)" class="buy-button">
+              {{ $t('productsPage.products.buy') }}
+            </button>
+          </div>
+        </div>
+      </div>
 
-    <div class="grid-container" v-else>
-      <div v-for="(goodie, index) in products" :key="index" class="goodie-card">
-        <img :src="goodie.image_path" alt="Image du goodie" class="goodie-image" />
-        <div class="goodie-info">
-          <h2 @click="selectProduct(goodie)">{{ goodie.name }}</h2>
-          <p><strong>Prix:</strong> {{ goodie.price }} €</p>
-          <button @click="acheter(goodie)" class="buy-button">Acheter</button>
+      <h2>{{ $t('productsPage.meals.title') }}</h2>
+      <div class="grid-container">
+        <div v-for="(meal, index) in meal" :key="'meal-' + index" class="goodie-card">
+          <img
+              :src="meal.image_path"
+              :alt="$t('productsPage.meals.imageAlt')"
+              class="goodie-image"
+          />
+          <div class="goodie-info">
+            <h2 @click="selectProduct(meal)">{{ meal.name }}</h2>
+            <p><strong>{{ $t('productsPage.meals.price') }}:</strong> {{ meal.price }} €</p>
+            <button @click="acheter(meal)" class="buy-button">
+              {{ $t('productsPage.meals.buy') }}
+            </button>
+          </div>
         </div>
       </div>
     </div>
+
     <ProductDetails
         v-if="selectedProduct"
         :product="selectedProduct"
         @close="selectedProduct = null"
     />
-    <b-button variant="success" @click="goToPage" v-if="user && user.userTypeId===2">
-      ajouter un article
+
+    <b-button
+        variant="success"
+        @click="goToPage"
+        v-if="user && user.userTypeId === 2"
+    >
+      {{ $t('productsPage.actions.addItem') }}
     </b-button>
   </div>
 </template>
+
 
 <script>
 import ProductDetails from './Goodies.vue';
@@ -36,7 +69,7 @@ export default {
     ...mapState({
       isLoggedIn: state => state.user,
     }),
-    ...mapState(['products','user']),
+    ...mapState(['products','user','meal']),
   },
   name: 'ProductList',
   data: () => {
@@ -50,12 +83,12 @@ export default {
     }
   },
   methods: {
-    ...mapActions("activites", ["addGoodieToCart"]),
+    ...mapActions("panier", ["addProductToCart"]),
     ...mapActions(["getProductByType","deleteProductById","getProductByProviderId"]),
 
     acheter(goodie) {
       if (this.isLoggedIn) {
-        this.addGoodieToCart(goodie);
+        this.addProductToCart(goodie);
         alert(`Vous avez ajouté "${goodie.name}" au panier.`);
       } else {
         this.$router.push({ name: 'Login' });
@@ -72,6 +105,7 @@ export default {
   mounted() {
     if (!this.user || this.user.userTypeId !== 2) {
       this.getProductByType(1);
+      this.getProductByType(2);
     } else {
       this.getProductByProviderId(this.user.id)
     }

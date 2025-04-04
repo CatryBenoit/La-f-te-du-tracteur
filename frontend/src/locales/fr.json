@@ -1,0 +1,161 @@
+{
+  "navbar": {
+    "title": " Fête du Tracteur",
+    "home": "Accueil",
+    "activities": "Activités",
+    "map": "Carte interactive",
+    "shop": "Boutique",
+    "cart": "Panier",
+    "faq": "FAQ",
+    "language": "Langue",
+    "user": "Utilisateur",
+    "profile": "Profil",
+    "logout": "Se déconnecter",
+    "login": "Se connecter"
+  },
+  "homePage": {
+    "heroTitle": "La Fête du Tracteur",
+    "heroDate": "Dimanche 7 septembre",
+    "heroDescription": "Bienvenue à La Fête du Tracteur, une célébration unique en son genre dédiée au monde agricole et à la convivialité villageoise!",
+    "eventTitle": "À propos de l'événement",
+    "unforgettableDay": "Une journée inoubliable",
+    "eventHighlights": "Plongez dans l'univers rural à travers :",
+    "highlights": {
+      "parade": "Un défilé de tracteurs anciens, témoins d'une riche histoire.",
+      "race": "Une course de tracteurs à pédales, pour les plus jeunes.",
+      "atmosphere": "Une ambiance festive, rythmée par des animations, de la musique et de la bonne humeur."
+    },
+    "location": "Cet événement se déroulera à <strong>La Sommette</strong>, charmant village de 245 habitants. Avec près de <strong>3000 visiteurs attendus</strong>, la rue principale se transforme pour accueillir cet événement marquant.",
+    "whyParticipate": "Pourquoi participer ?",
+    "participationReasons": {
+      "originality": "Originalité : Une fête atypique qui sort de l'ordinaire.",
+      "sharing": "Partage : Découvrez ou redécouvrez le monde agricole en famille.",
+      "activities": "Activités pour tous : Spectacles, ateliers interactifs, et espace buvette/restauration.",
+      "services": {
+        "title": "Services exclusifs :",
+        "reserve": "Réservez vos repas ou inscrivez vos enfants à la course.",
+        "participate": "Participez au défilé ou exposez vos produits en tant que commerçant.",
+        "explore": "Explorez notre carte interactive pour ne rien manquer de l'événement."
+      }
+    },
+    "conclusion": "La Fête du Tracteur, c'est un mélange de tradition et de modernité au service d'une expérience authentique et chaleureuse. Rendez-vous à La Sommette pour une journée qui ne manquera pas de laisser des souvenirs impérissables !",
+    "signupButton": "Inscrivez-vous au défilé !",
+    "newsletterTitle": "📬 Restez informé des dernières actualités !",
+    "carouselCaptions": {
+      "parade": "<h3>Un défilé de tracteurs anciens</h3><br>Un défilé de plus de 150 tracteurs anciens, véritables morceaux du patrimoine agricole.</p>",
+      "race": "<h3>Une course de tracteurs à pédales pour les plus jeunes</h3><br>Une course de tracteurs à pédales conviviales saura ravir les jeunes futurs défileurs!",
+      "drinks": "<h3>N'ayez pas peur d'avoir soif !</h3><br>Nos équipes sont là pour vous ravitailler toute la journée !"
+    }
+  },
+  "newsletter": {
+    "placeholder": "Entrez votre email",
+    "button": "S'abonner",
+    "success": "✅ Abonnement réussi ! Vérifiez votre boîte mail.",
+    "error": "❌ Erreur : {message}",
+    "validation": "Veuillez entrer une adresse email."
+  },
+  "userRoles": {
+    "visitor": "Vous êtes connecté en tant que visiteur",
+    "provider": "Vous êtes connecté en tant que prestataire",
+    "admin": "Vous êtes connecté en tant qu'administrateur",
+    "error": "Erreur de type d'utilisateur"
+  },
+  "tabs": {
+    "schedule": "Votre planning",
+    "info": "Mes informations",
+    "management": "Gestion des utilisateurs",
+    "disabled": "Contenu désactivé"
+  },
+  "schedule": {
+    "activity": "Activité",
+    "description": "Description",
+    "time": "Horaire",
+    "actions": "Actions",
+    "delete": "Supprimer",
+    "add": "Ajouter"
+  },
+  "userInfo": {
+    "firstName": "Prénom",
+    "lastName": "Nom",
+    "email": "E-mail"
+  },
+  "userManagement": {
+    "id": "ID",
+    "login": "Login",
+    "name": "Nom",
+    "firstName": "Prénom",
+    "email": "Email",
+    "role": "Rôle"
+  },
+  "messages": {
+    "disabledContent": "Le contenu de Disabled est désactivé.",
+    "loadingError": "Erreur lors du chargement",
+    "deletionSuccess": "Suppression réussie"
+  },
+  "providers": {
+    "title": "Liste des prestataires",
+    "card": {
+      "imageAlt": "Image du prestataire",
+      "viewDetails": "Voir les détails"
+    }
+  },
+  "providerPage": {
+    "title": "Détails du prestataire",
+    "imageAlt": "Image du prestataire",
+    "activities": {
+      "title": "Activités disponibles",
+      "tableHeaders": {
+        "title": "Titre",
+        "description": "Description",
+        "schedules": "Horaires"
+      },
+      "noneAvailable": "Aucune activité disponible pour le moment.",
+      "register": "S'inscrire"
+    },
+    "contact": {
+      "button": "Contact",
+      "title": "Contactez-nous",
+      "form": {
+        "name": "Nom",
+        "email": "Email",
+        "subject": "Objet",
+        "message": "Message",
+        "submit": "Envoyer"
+      }
+    }
+  },
+  "productsPage": {
+    "title": "Boutique",
+    "products": {
+      "title": "Produits",
+      "price": "Prix",
+      "buy": "Acheter",
+      "imageAlt": "Image du produit"
+    },
+    "meals": {
+      "title": "Repas et Boissons",
+      "price": "Prix",
+      "buy": "Acheter",
+      "imageAlt": "Image du repas"
+    },
+    "actions": {
+      "addItem": "Ajouter un article"
+    }
+  },
+  "cart": {
+    "title": "Votre Panier",
+    "empty": {
+      "message": "Votre panier est vide",
+      "icon": "b-icon-cart-x"
+    },
+    "items": {
+      "quantity": "Quantité",
+      "remove": "Supprimer"
+    },
+    "summary": {
+      "total": "Total",
+      "checkout": "Valider la commande",
+      "checkoutIcon": "b-icon-credit-card"
+    }
+  }
+}

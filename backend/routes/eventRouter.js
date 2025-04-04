@@ -227,7 +227,15 @@ router.get('/provider/:id', eventController.getProvider);
 
 router.get('/providers', eventController.getProviders);
 
+router.get('/data', passport.authenticate('jwt', {session: false}), checkRole([3]), eventController.getEventsData);
+
+router.get('/participants', eventController.getParticipants);
+
 router.get('/:id', eventController.getProviderEvents);
+
+router.get('/counter/:id', eventController.getCounter);
+
+router.post('/counter/:id', eventController.increaseCounter);
 
 /**
  * @swagger

@@ -1,6 +1,6 @@
 <template>
   <b-container class="mt-4">
-    <h1 class="text-center mb-4">Liste des prestataires</h1>
+    <h1 class="text-center mb-4">{{ $t('providers.title') }}</h1>
     <b-row>
       <b-col
           v-for="(provider, index) in providers"
@@ -13,12 +13,15 @@
         <b-card
             :title="provider.title"
             :img-src="provider.imageUrl"
-            img-alt="Image du prestataire"
+            :img-alt="$t('providers.card.imageAlt')"
             img-top
             class="text-center h-100 card-clickable"
             @click="goToProvider(provider.id)"
         >
           <p class="mb-2">{{ provider.description }}</p>
+          <b-button variant="primary" class="mt-2">
+            {{ $t('providers.card.viewDetails') }}
+          </b-button>
         </b-card>
       </b-col>
     </b-row>

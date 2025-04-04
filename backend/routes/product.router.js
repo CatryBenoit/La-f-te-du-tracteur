@@ -1,4 +1,4 @@
-/*const express = require("express");
+const express = require("express");
 const upload = require("../middlewares/uploadMiddleware");
 const productController = require("../controllers/productController");
 const passport = require("passport");
@@ -6,7 +6,7 @@ const userController = require("../controllers/user.controller");
 
 const router = express.Router();
 
-*/
+
 /**
  * @swagger
  * components:
@@ -71,7 +71,7 @@ const router = express.Router();
  *       500:
  *         description: Server error
  */
-//router.post('/', upload.single('image'), productController.addProduct);
+router.post('/', upload.single('image'), productController.addProduct);
 /**
  * @swagger
  * /products/type/{type}:
@@ -104,7 +104,7 @@ const router = express.Router();
  *       500:
  *         description: Server error
  */
-//router.get('/type/:type', productController.getProductsByType);
+router.get('/type/:type', productController.getProductsByType);
 
 /**
  * @swagger
@@ -154,7 +154,7 @@ const router = express.Router();
  *                   example: "Failed to delete product"
  */
 
-//router.delete('/:id', productController.deleteProduct);
+router.delete('/:id', productController.deleteProduct);
 
 
 /**
@@ -190,7 +190,7 @@ const router = express.Router();
  *         description: Server error
  */
 
-//router.get('/provider/:providerId', productController.getProductsByProviderId);
+router.get('/provider/:providerId', productController.getProductsByProviderId);
 
 /**
  * @swagger
@@ -251,11 +251,11 @@ const router = express.Router();
  *       500:
  *         description: Server error (Cloudinary or database)
  */
-//router.put('/:id', upload.single('image'), productController.updateProduct);
+router.put('/:id', upload.single('image'), productController.updateProduct);
 
 // Route pour créer un produit et test pour les trad
 //router.post('/products', productController.createProduct);
 
 
 
-//module.exports = router;
+module.exports = router;

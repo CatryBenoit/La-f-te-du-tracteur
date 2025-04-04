@@ -16,6 +16,11 @@ module.exports = function (sequelize) {
                 key: 'id'
             },
             onDelete: 'CASCADE'
+        },
+        status: {
+            type: DataTypes.ENUM('pending', 'validated', 'cancelled'),
+            defaultValue: 'pending',
+            allowNull: false
         }
     }, {
         tableName: 'orders',
@@ -35,4 +40,4 @@ module.exports = function (sequelize) {
     };
 
     return Order;
-};
+}

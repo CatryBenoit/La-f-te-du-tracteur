@@ -40,7 +40,7 @@ module.exports = function (sequelize) {
 
     // Définir les relations
     FaqTranslation.associate = (models) => {
-        FaqTranslation.belongsTo(models.Faq, {
+        FaqTranslation.belongsTo(models.FAQ, {
             foreignKey: 'faq_id',
             as: 'faq'
         });

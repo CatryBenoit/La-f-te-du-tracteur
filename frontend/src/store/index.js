@@ -3,7 +3,7 @@ import Vuex from 'vuex'
 import VuexPersist from 'vuex-persist';
 
 import Services from "@/services/services"
-import activites from "@/store/activites";
+import panier from "@/store/panier";
 import language from "./language";
 import {fetchUserData, logout} from "@/services/auth.service";
 import {
@@ -31,9 +31,11 @@ export default new Vuex.Store({
     plugins: [vuexPersist.plugin],
     state: {
         products:[],
+        meal:[],
         currentProduct:[],
         user: null,
         userType: null,
+        locale: localStorage.getItem('user-locale') || 'fr',
         counter: {
 
         },
@@ -41,6 +43,7 @@ export default new Vuex.Store({
     },
     getters: {
         getUserType: state => state.userType,
+        currentLocale: (state) => state.locale,
     },
     mutations: {
         updateUser(state, user) {
@@ -64,6 +67,9 @@ export default new Vuex.Store({
         setProducts(state, products) {
             state.products = [...products];
         },
+        setMeal(state, meals) {
+            state.meal = [...meals];
+        },
         setUser(state, user) {
             state.user = user;
         },
@@ -72,7 +78,10 @@ export default new Vuex.Store({
         },
         setCurrentProduct(state, products){
             state.currentProduct = products;
-        }
+        },
+        SET_LOCALE(state, locale) {
+            state.locale = locale;
+        },
     },
     actions: {
         async fetchUser({ commit }) {
@@ -201,7 +210,12 @@ export default new Vuex.Store({
                 result = await getProductByTypeService(type)
                 console.log("Réponse brute de l'API :", result.data);
                 if (result.error === 0) {
-                    commit("setProducts", result.data)
+
+                    if(type===1){
+                        commit("setProducts", result.data)
+                    } else {
+                        commit("setMeal",result.data)
+                    }
                 }
                 else {
                     commit("setProducts", result.data)
@@ -285,9 +299,14 @@ export default new Vuex.Store({
                 console.log("Cas anormal dans putProductById")
             }
         },
+        changeLanguage({ commit }, locale) {
+            commit('SET_LOCALE', locale);
+            localStorage.setItem('user-locale', locale);
+        },
+
     },
     modules:{
-        activites,
+        panier,
         language
-    }
+    },
 });

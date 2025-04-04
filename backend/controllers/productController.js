@@ -200,8 +200,3 @@ exports.updateProduct = async (req, res) => {
         res.status(500).json({ error: error.message || "Failed to update product" });
     }
 };
-
-
-
-
-module.exports = {  };

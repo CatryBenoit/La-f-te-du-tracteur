@@ -19,6 +19,8 @@ module.exports = function (sequelize) {
             type: DataTypes.STRING, allowNull: true
         }, imageUrl: {
             type: DataTypes.STRING, allowNull: true,
+        }, counter: {
+            type: DataTypes.INTEGER, allowNull: true, defaultValue: 0
         }, userTypeId: {
             type: DataTypes.INTEGER, references: {
                 model: 'user_types', key: 'id'
