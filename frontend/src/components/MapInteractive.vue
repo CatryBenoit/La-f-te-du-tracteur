@@ -81,7 +81,7 @@ export default {
       markers: [],
       loading: true,
       error: null,
-      selectedType: '', // Filter by type
+      selectedType: '', // Filtrer par type
       polyline: {
         latlngs:  [[47.19153575346031,6.512531404445543], [47.191790352844016,6.511902780507719], [47.19199119126152,6.5112017974988], [47.19213370476217,6.510337903734675],[47.192356270197486,6.510102296344438],[47.19378262810138,6.510172891821182],[47.194358342483994,6.51048307391823],[47.195265260609666,6.511528830702518],[47.195580267909904,6.5116436259598975],[47.19573925441947,6.511051087357433],[47.19582855500275,6.510409170538134],[47.19574235150686,6.510040733073836],[47.19567163356723,6.509455791120282],[47.19546412487792,6.508692327921182],[47.194098263797144,6.50918231176556],[47.19324806719573,6.5098166319361495],[47.193182508072454,6.509797640314274],[47.19312469208737,6.50993817831611],[47.19303848419918,6.510135691183532]],
         color: 'green'
@@ -92,12 +92,13 @@ export default {
         'Souvenir.png': require('@/assets/Souvenir.png'),
         'tracteur.jpg': require('@/assets/tracteur.jpg')
       },
-      activityTypes: ['Restauration', 'Spectacle', 'Attraction'], // Example of activity types
+      activityTypes: [], // Initialisé vide pour recevoir les types d'activités depuis l'API
       filteredMarkers: [] // Stores filtered markers
     };
   },
   async created() {
     await this.loadMapData();
+    await this.loadActivityTypes(); // Charger les types d'activités à partir des données de l'API
   },
   methods: {
     getImageUrl(imageName) {
@@ -136,12 +137,33 @@ export default {
         this.loading = false;
       }
     },
+    // Nouvelle méthode pour charger les types d'activités depuis les données de l'API
+    async loadActivityTypes() {
+      try {
+        // On crée un ensemble pour ne garder que les types d'activités uniques
+        const activityLabels = new Set();
+
+        // On parcourt les marqueurs pour récupérer les labels uniques
+        this.markers.forEach(marker => {
+          if (marker.type_activite_label) {
+            activityLabels.add(marker.type_activite_label); // Ajoute chaque label d'activité dans le Set
+          }
+        });
+
+        // Mettre à jour la liste des types d'activités avec les valeurs uniques
+        this.activityTypes = Array.from(activityLabels);
+      } catch (err) {
+        console.error('Erreur lors du chargement des types d\'activités:', err);
+        this.error = 'Erreur lors du chargement des types d\'activités';
+      }
+    },
     filterMarkers() {
-      // Filter markers based on selected activity type
+      // Filtrer les marqueurs en fonction du type d'activité sélectionné
       if (this.selectedType) {
         this.filteredMarkers = this.markers.filter(marker => marker.type_activite_label === this.selectedType);
       } else {
-        this.filteredMarkers = this.markers;
+        // Si aucun type n'est sélectionné, afficher tous les marqueurs
+        this.filteredMarkers = [...this.markers];
       }
     }
   }
