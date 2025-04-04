@@ -20,7 +20,7 @@
       >
         <l-popup class="popup">
           <h3>{{ marker.nomActivite }}</h3>
-          <img :src="getImageUrl(marker.imagePopup)" alt="icon" class="popupimg">
+          <img :src= marker.imagePopup alt="icon" class="popupimg">
           <p class="popupdecription">{{ marker.description }}</p>
           <router-link :to="'/provider/' + marker.provider">
             <button class="popupbuton">Page du prestataire</button>
@@ -28,7 +28,7 @@
         </l-popup>
 
         <l-icon>
-          <img :src="getImageUrl(marker.imageUrl)" alt="icon" class="iconRestaration">
+          <img :src="marker.imageUrl" alt="icon" class="iconRestaration">
         </l-icon>
       </l-marker>
 
@@ -119,10 +119,10 @@ export default {
             parseFloat(item.coords[0]), // Convert latitude to a number
             parseFloat(item.coords[1])  // Convert longitude to a number
           ],
-          imageUrl: item.imageUrl,
+          imageUrl: item.imagePopup,
           nomActivite: item.nomActivite,
           description: item.description,
-          imagePopup: item.imagePopup,
+          imagePopup: item.imageUrl,
           type_activite_id: item.type_activite_id,
           provider: item.provider,
           type_activite_label: item.type_activite_label

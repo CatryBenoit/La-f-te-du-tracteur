@@ -101,13 +101,14 @@ export default {
     LPopup,
   },
   async created() {
-    await this.setData();
     await this.LoadData();
+    await this.setData();
+
   },
   methods: {
     async LoadData(){
       let emplacementVide;
-      emplacementVide = await MapDataAdminService.getEventsWithoutEmplacement();
+      emplacementVide = await MapDataAdminService.getAllEmplacements();
       console.log(emplacementVide)
     },
 
@@ -127,9 +128,10 @@ export default {
       return rep;
     },
     async setEmplacement() {
-      let rep = await services.getAllEmplacement();
+      const rep = await MapDataAdminService.getAllEmplacementsWithEvents();
       return rep;
     },
+
     async setType() {
       let rep = await services.getAlltypesactivite();
       return rep;

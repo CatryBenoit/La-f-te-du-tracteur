@@ -2,11 +2,15 @@ const { Sequelize } = require('sequelize');
 const fs = require("fs");
 const path = require("path");
 const config = require('../config/db.config');
-
-const sequelize = new Sequelize(config.database, config.username, config.password, {
-    host: config.host,
-    port: config.port,
-    dialect: config.dialect
+require("dotenv").config();
+const sequelize = new Sequelize({
+    host: process.env.DB_HOST,
+    port: process.env.DB_PORT,
+    username: process.env.DB_USERNAME,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_DATABASE,
+    dialect: "postgres",
+    logging: false, // Optional: Turn off logging for cleaner output
 });
 
 const db = {};
@@ -31,7 +35,7 @@ db.Sequelize = Sequelize;
 
 module.exports = db;
 
-const { User, UserType, Event, EventDate, Registration, Product, Emplacement, Faq, FaqCategory, Newsletter } = require('../models');
+const { User, UserType,EventType, Event, EventDate, Registration, Product, Emplacement, FAQ, FaqCategory, newsletter } = require('../models');
 
 async function insertInitialData() {
     try {
@@ -58,6 +62,78 @@ async function insertInitialData() {
             }
         });
 
+
+        //insertion de provider
+        const usersData = [
+            {
+                firstName: 'Alice',
+                lastName: 'Doe',
+                emailId: 'alice@example.com',
+                password: 'password123',
+                title: 'Manager',
+                description: 'I manage things',
+                userTypeId: 2
+            },
+            {
+                firstName: 'Bob',
+                lastName: 'Smith',
+                emailId: 'bob@example.com',
+                password: 'securePass',
+                title: 'Engineer',
+                description: 'I build things',
+                userTypeId: 3
+            },
+            {
+                firstName: 'Charlie',
+                lastName: 'Johnson',
+                emailId: 'charlie@example.com',
+                password: 'charliePass',
+                title: 'Consultant',
+                description: 'I provide advice',
+                userTypeId: 2
+            },
+            {
+                firstName: 'gege',
+                lastName: 'gege',
+                emailId: 'gege@example.com',
+                password: 'charliePass',
+                title: 'Consultant',
+                description: 'bienvenue',
+                userTypeId: 2
+            },
+            {
+                firstName: 'patrik',
+                lastName: 'gege',
+                emailId: 'gege@example.com',
+                password: 'charliePass',
+                title: 'Consultant',
+                description: 'bienvenue',
+                userTypeId: 2
+            },
+            {
+                firstName: 'brigite',
+                lastName: 'gege',
+                emailId: 'gege@example.com',
+                password: 'charliePass',
+                title: 'Consultant',
+                description: 'bienvenue',
+                userTypeId: 2
+            }
+        ];
+
+        for (const userData of usersData) {
+            await User.findOrCreate({
+                where: { emailId: userData.emailId },
+                defaults: userData
+            });
+        }
+
+        
+
+
+
+
+
         const emplacements = [
             { id: 1, lat: 47.19231462111028, lon: 6.510297778716847 },
             { id: 2, lat: 47.19219394617009, lon: 6.510189482064481 },
@@ -65,8 +141,16 @@ async function insertInitialData() {
             { id: 4, lat: 47.192006721344924, lon: 6.5101650279816825 },
             { id: 5, lat: 47.191847753261214, lon: 6.509701907295282 },
             { id: 6, lat: 47.19237050106173, lon: 6.508623148075889 },
-            { id: 7, lat: 47.19146173477216, lon: 6.505773303271907 },
-            { id: 8, lat: 47.191636029645274, lon: 6.50806373409583 }
+            { id: 7, lat: 47.19178178843445, lon: 6.509211960069492 },
+            { id: 8, lat: 47.191685527108255, lon: 6.508573433686324 },
+            { id: 9, lat: 47.191676829354606, lon: 6.507960793507777 },
+            { id: 10, lat: 47.19191284028132, lon: 6.508789152059049 },
+            { id: 11, lat: 47.1919197789844, lon: 6.507891763628524 },
+            { id: 12, lat: 47.192736280633085, lon: 6.510221522053823 },
+            { id: 13, lat: 47.191847753261214, lon: 6.509701907295282 },
+            { id: 14, lat: 47.19237050106173, lon: 6.508623148075889 },
+            { id: 15, lat: 47.19146173477216, lon: 6.505773303271907 },
+            { id: 16, lat: 47.191636029645274, lon: 6.50806373409583 },
         ];
 
         for (const emp of emplacements) {
@@ -75,6 +159,206 @@ async function insertInitialData() {
                 defaults: emp
             });
         }
+        
+        // les event type 
+
+        const eventTypesData = [
+            {
+                image_url: "https://res.cloudinary.com/daafudcay/image/upload/v1743730455/Course_dwdv7y.png",
+                label: "Course"
+            },
+            {
+                image_url: "https://res.cloudinary.com/daafudcay/image/upload/v1743730455/47567323-exposition-supporter-cabine-icone-logo-signe-contour-vectoriel_v9dxtx.jpg",
+                label: "exposition"
+            },
+            {
+                image_url: "https://res.cloudinary.com/daafudcay/image/upload/v1743731032/1369042_q7ymcx.png",
+                label: "Concours"
+            },
+            {
+                image_url: "https://res.cloudinary.com/daafudcay/image/upload/v1743730456/iconRestaration_ynr7zg.webp",
+                label: "buvette"
+            },
+            {
+                image_url: "https://res.cloudinary.com/daafudcay/image/upload/v1743730456/iconRestaration_ynr7zg.webp",
+                label: "réstoration"
+            },
+            {
+                image_url: "https://res.cloudinary.com/daafudcay/image/upload/v1743730456/431247_uqgk9m.png",
+                label: "Concert"
+            },
+            {
+                image_url: "https://res.cloudinary.com/daafudcay/image/upload/v1743730456/Souvenir_fbwjyn.png",
+                label: "boutique"
+            },
+            {
+                image_url: "https://res.cloudinary.com/daafudcay/image/upload/v1743730457/activit%C3%A9Enfant_t9hb90.png",
+                label: "Animations pour Enfants"
+            },
+            {
+                image_url: "https://res.cloudinary.com/daafudcay/image/upload/v1743730456/pngtree-black-and-white-wine-bottle-and-glass-set-of-six-circle-vector-png-image_7054685_y4xqvm.png",
+                label: "Dégustation de Produits du Terroir"
+            },
+            {
+                image_url: "https://res.cloudinary.com/daafudcay/image/upload/v1743730459/tracteur_gxedza.png",
+                label: "tours"
+            },
+        {
+            image_url: "https://res.cloudinary.com/daafudcay/image/upload/v1743730457/farmeur_eroysm.png",
+                label: "agriculteur"
+        }
+        ];
+
+        for (const eventType of eventTypesData) {
+            await EventType.findOrCreate({
+                where: { label: eventType.label },
+                defaults: eventType
+            });
+        }
+
+
+        //les event
+        const eventsData = [
+            {
+                title: "Buvette Gourmande",
+                description: "Envie d’une pause ? La buvette vous accueille avec des snacks délicieux et des boissons pour petits et grands.",
+                image_path: "https://res.cloudinary.com/daafudcay/image/upload/v1743730459/buvette_r37gp0.jpg",
+                provider_id: 2,
+                id_emplacement: 1,
+                event_type_id: 4
+            },
+            {
+                title: "Course de Tracteurs à Pédales",
+                description: "Prends les commandes d’un tracteur à pédales et affronte tes amis dans une course palpitante !",
+                image_path: "https://res.cloudinary.com/daafudcay/image/upload/v1743730477/course_tracteur_pedales_2_pwknv3.png",
+                provider_id: 3,
+                id_emplacement: null,
+                event_type_id: 1
+            },
+            {
+                title: "Restauration du Terroir",
+                description: "Découvrez nos plats préparés avec des produits frais et locaux. Une vraie pause gourmande !",
+                image_path: "restauration.jpg",
+                provider_id: 4,
+                id_emplacement: 2,
+                event_type_id: 5
+            },
+            {
+                title: "Marché des Agriculteurs",
+                description: "Un marché avec les meilleurs produits locaux : fromages, miel, légumes frais et bien plus !",
+                image_path: "https://res.cloudinary.com/daafudcay/image/upload/v1743732728/salon_agriculture_provence_2022_banniere_htfao0.jpg",
+                provider_id: 5,
+                id_emplacement: 3,
+                event_type_id: 11
+            },
+            {
+                title: "Concours du Meilleur Laboureur",
+                description: "Venez admirer les meilleurs laboureurs en action dans ce concours impressionnant !",
+                image_path: "concours_labour.jpg",
+                provider_id: 6,
+                id_emplacement: null,
+                event_type_id: 3
+            },
+            {
+                title: "Exposition de Tracteurs Anciens",
+                description: "Une collection unique de tracteurs anciens restaurés avec soin par des passionnés.",
+                image_path: "expo_anciens.jpg",
+                provider_id: 2,
+                id_emplacement: 4,
+                event_type_id: 2
+            },
+            {
+                title: "Concert ",
+                description: "Un concert live avec des groupes country pour une ambiance festive et conviviale !",
+                image_path: "concert_country.jpg",
+                provider_id: 3,
+                id_emplacement: 5,
+                event_type_id: 6
+            },
+            {
+                title: "Atelier Mécanique pour Enfants",
+                description: "Les enfants découvrent les bases de la mécanique en démontant et remontant un mini-tracteur !",
+                image_path: "atelier_mecanique.jpg",
+                provider_id: 4,
+                id_emplacement: 6,
+                event_type_id: 8
+            },
+            {
+                title: "Défi de Force des Tracteurs",
+                description: "Quel tracteur est le plus puissant ? Assistez à ce défi impressionnant de force et de traction !",
+                image_path: "defi_force.jpg",
+                provider_id: 5,
+                id_emplacement: null,
+                event_type_id: 10
+            },
+            {
+                title: "Animations pour Enfants",
+                description: "Des jeux et animations pour amuser les plus jeunes toute la journée !",
+                image_path: "https://res.cloudinary.com/daafudcay/image/upload/v1743732616/animation-enfant-1_gzhtdf.jpg",
+                provider_id: 6,
+                id_emplacement: 7,
+                event_type_id: 9
+            },
+            {
+                title: "Dégustation de Produits Locaux",
+                description: "Savourez les meilleurs produits locaux : fromages, charcuteries, vins et bien plus encore !",
+                image_path: "https://res.cloudinary.com/daafudcay/image/upload/v1743730456/restauration_g26c2j.jpg",
+                provider_id: 2,
+                id_emplacement: 8,
+                event_type_id: 9
+            },
+            {
+                title: "Balade en Tracteur",
+                description: "Montez à bord d’un tracteur pour une balade à travers les champs et les paysages agricoles.",
+                image_path: "balade_tracteur.jpg",
+                provider_id: 3,
+                id_emplacement: 9,
+                event_type_id: 10
+            },
+            {
+                title: "Concours d'Épouvantails",
+                description: "Votez pour le plus original des épouvantails fabriqués par les habitants du village !",
+                image_path: "concours_epouvantails.jpg",
+                provider_id: 4,
+                id_emplacement: 10,
+                event_type_id: 3
+            },
+            {
+                title: "Démonstration de Moissonneuses",
+                description: "Assistez à une démonstration de moissonneuses en pleine action dans un champ de blé.",
+                image_path: "demo_moissonneuse.jpg",
+                provider_id: 5,
+                id_emplacement: null,
+                event_type_id: 11
+            },
+            {
+                title: "Initiation à la Conduite de Tracteur",
+                description: "Apprenez à conduire un vrai tracteur avec les conseils de professionnels !",
+                image_path: "initiation_tracteur.jpg",
+                provider_id: 6,
+                id_emplacement: 11,
+                event_type_id: 10
+            },
+            {
+                title: "Spectacle de Voltige Équestre",
+                description: "Un spectacle impressionnant alliant chevaux et acrobaties dans une ambiance western.",
+                image_path: "voltige_equestre.jpg",
+                provider_id: 2,
+                id_emplacement: 12,
+                event_type_id: 7
+            }
+        ];
+
+        for (const event of eventsData) {
+            await Event.findOrCreate({
+                where: { title: event.title },
+                defaults: event
+            });
+        }
+        
+        
+        
+        
 
         const productsData = [
             {
@@ -219,16 +503,16 @@ async function insertInitialData() {
         ];
 
         for (const faq of faqData) {
-            await Faq.findOrCreate({
+            await FAQ.findOrCreate({
                 where: { question: faq.question },
-                defaults: { categoryId: faq.categoryId, answer: faq.answer }
+                defaults: { category_id: faq.categoryId, answer: faq.answer }
             });
         }
 
         // Insérer un email dans la table newsletter pour tester
-        await Newsletter.findOrCreate({
-            where: { email: 'romainarnouxsecond@gmail.com' },
-            defaults: { email: 'romainarnouxsecond@gmail.com' }
+        await newsletter.findOrCreate({
+            where: { email: "romainarnouxsecond@gmail.com" },
+            defaults: { email: "romainarnouxsecond@gmail.com" }
         });
 
         console.log('Données initiales insérées avec succès!');
