@@ -27,9 +27,8 @@ const router = express.Router();
  *           schema:
  *             type: object
  *             required:
- *               - userId
- *               - eventId
- *               - dateId
+ *               - clientId
+ *               - eventDateId
  *             properties:
  *               clientId:
  *                 type: integer
@@ -97,16 +96,20 @@ router.delete('/register/:id', eventController.cancelRegistration);
  *           schema:
  *             type: object
  *             required:
- *               - date
- *               - time
+ *               - startTime
+ *               - endTime
  *             properties:
- *               eventDate:
+ *               startTime:
  *                 type: string
- *                 format: date
- *                 description: The date of the event
+ *                 format: date-time
+ *                 description: The start time of the event
+ *               endTime:
+ *                 type: string
+ *                 format: date-time
+ *                 description: The end time of the event
  *             example:
- *               eventDate: "2025-01-12"
- *
+ *               startTime: "2025-01-12T10:00:00Z"
+ *               endTime: "2025-01-12T12:00:00Z"
  *     responses:
  *       200:
  *         description: Date added successfully
@@ -140,8 +143,7 @@ router.post('/dates', passport.authenticate('jwt', {session: false}), checkRole(
  *           schema:
  *             type: object
  *             required:
- *               - date
- *               - time
+ *               - eventDate
  *             properties:
  *               eventDate:
  *                 type: string
@@ -209,8 +211,8 @@ router.delete('/dates/:id', passport.authenticate('jwt', {session: false}), chec
  *                 type: string
  *                 description: The description of the event
  *             example:
- *               title: new event
- *               description: description
+ *               title: New Event
+ *               description: Description of the new event
  *     responses:
  *       200:
  *         description: Event created successfully
@@ -221,20 +223,173 @@ router.delete('/dates/:id', passport.authenticate('jwt', {session: false}), chec
  */
 router.post('/', passport.authenticate('jwt', {session: false}), checkRole([2]), upload.single('image'), eventController.createEvent);
 
+/**
+ * @swagger
+ * /events/planning/{id}:
+ *   get:
+ *     summary: Load planning for a user
+ *     description: Retrieve the planning for a specific user
+ *     tags: [event]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         description: ID of the user
+ *         schema:
+ *           type: integer
+ *     responses:
+ *       200:
+ *         description: Planning loaded successfully
+ *       404:
+ *         description: User not found
+ *       500:
+ *         description: Server error
+ */
 router.get('/planning/:id', passport.authenticate('jwt', {session: false}), eventController.loadPlanning);
 
+/**
+ * @swagger
+ * /events/provider/{id}:
+ *   get:
+ *     summary: Get provider details
+ *     description: Retrieve details of a specific provider
+ *     tags: [event]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         description: ID of the provider
+ *         schema:
+ *           type: integer
+ *     responses:
+ *       200:
+ *         description: Provider details retrieved successfully
+ *       404:
+ *         description: Provider not found
+ *       500:
+ *         description: Server error
+ */
 router.get('/provider/:id', eventController.getProvider);
 
+/**
+ * @swagger
+ * /events/providers:
+ *   get:
+ *     summary: Get all providers
+ *     description: Retrieve a list of all providers
+ *     tags: [event]
+ *     responses:
+ *       200:
+ *         description: List of providers retrieved successfully
+ *       500:
+ *         description: Server error
+ */
 router.get('/providers', eventController.getProviders);
 
+/**
+ * @swagger
+ * /events/data:
+ *   get:
+ *     summary: Get events data
+ *     description: Retrieve data for all events
+ *     tags: [event]
+ *     responses:
+ *       200:
+ *         description: Events data retrieved successfully
+ *       404:
+ *         description: Events not found
+ *       500:
+ *         description: Server error
+ */
 router.get('/data', passport.authenticate('jwt', {session: false}), checkRole([3]), eventController.getEventsData);
 
+/**
+ * @swagger
+ * /events/participants:
+ *   get:
+ *     summary: Get participants
+ *     description: Retrieve a list of all participants
+ *     tags: [event]
+ *     responses:
+ *       200:
+ *         description: List of participants retrieved successfully
+ *       404:
+ *         description: Participants not found
+ *       500:
+ *         description: Server error
+ */
 router.get('/participants', eventController.getParticipants);
 
+/**
+ * @swagger
+ * /events/{id}:
+ *   get:
+ *     summary: Get provider events
+ *     description: Retrieve events for a specific provider
+ *     tags: [event]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         description: ID of the provider
+ *         schema:
+ *           type: integer
+ *     responses:
+ *       200:
+ *         description: Provider events retrieved successfully
+ *       404:
+ *         description: Provider not found
+ *       500:
+ *         description: Server error
+ */
 router.get('/:id', eventController.getProviderEvents);
 
+/**
+ * @swagger
+ * /events/counter/{id}:
+ *   get:
+ *     summary: Get counter value
+ *     description: Retrieve the counter value for a specific provider
+ *     tags: [event]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         description: ID of the provider
+ *         schema:
+ *           type: integer
+ *     responses:
+ *       200:
+ *         description: Counter value retrieved successfully
+ *       404:
+ *         description: Provider not found
+ *       500:
+ *         description: Server error
+ */
 router.get('/counter/:id', eventController.getCounter);
 
+/**
+ * @swagger
+ * /events/counter/{id}:
+ *   post:
+ *     summary: Increase counter value
+ *     description: Increase the counter value for a specific provider
+ *     tags: [event]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         description: ID of the provider
+ *         schema:
+ *           type: integer
+ *     responses:
+ *       200:
+ *         description: Counter value increased successfully
+ *       404:
+ *         description: Provider not found
+ *       500:
+ *         description: Server error
+ */
 router.post('/counter/:id', eventController.increaseCounter);
 
 /**
@@ -268,8 +423,8 @@ router.post('/counter/:id', eventController.increaseCounter);
  *                 type: string
  *                 description: The description of the event
  *             example:
- *               title: new event
- *               description: new description
+ *               title: Updated Event
+ *               description: Updated description of the event
  *     responses:
  *       200:
  *         description: Event updated successfully
