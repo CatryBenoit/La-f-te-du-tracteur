@@ -22,3 +22,13 @@ npm run lint
 
 ### Customize configuration
 See [Configuration Reference](https://cli.vuejs.org/config/).
+
+
+
+### Utilisateurs de test
+
+| Type d'utilisateur | Email                     | Mot de passe |
+|---------------------|---------------------------|--------------|
+| Organisateur        | organizer@organizer.com   | organizer    |
+| Prestataire         | provider@provider.com     | provider     |
+| Public              | public@public.com         | public       |

@@ -35,7 +35,7 @@ db.Sequelize = Sequelize;
 
 module.exports = db;
 
-const { User, UserType,EventType, Event, EventDate, Registration, Product, Emplacement, FAQ, FaqCategory, newsletter } = require('../models');
+const { User, UserType,EventType, Event, EventDate, Registration, Product, Emplacement, FAQ, FaqCategory, newsletter,Defileur } = require('../models');
 
 async function insertInitialData() {
     try {
@@ -70,7 +70,7 @@ async function insertInitialData() {
                 lastName: 'Doe',
                 emailId: 'alice@example.com',
                 password: 'password123',
-                title: 'Manager',
+                title: 'Provider',
                 description: 'I manage things',
                 userTypeId: 3
             },
@@ -79,7 +79,7 @@ async function insertInitialData() {
                 lastName: 'Smith',
                 emailId: 'bob@example.com',
                 password: 'securePass',
-                title: 'Engineer',
+                title: 'Provider',
                 description: 'I build things',
                 userTypeId: 3
             },
@@ -88,7 +88,7 @@ async function insertInitialData() {
                 lastName: 'Johnson',
                 emailId: 'charlie@example.com',
                 password: 'charliePass',
-                title: 'Consultant',
+                title: 'Provider',
                 description: 'I provide advice',
                 userTypeId: 2
             },
@@ -97,7 +97,7 @@ async function insertInitialData() {
                 lastName: 'gege',
                 emailId: 'gege@example.com',
                 password: 'charliePass',
-                title: 'Consultant',
+                title: 'Provider',
                 description: 'bienvenue',
                 userTypeId: 2
             },
@@ -106,7 +106,7 @@ async function insertInitialData() {
                 lastName: 'gege',
                 emailId: 'gege@example.com',
                 password: 'charliePass',
-                title: 'Consultant',
+                title: 'Provider',
                 description: 'bienvenue',
                 userTypeId: 2
             },
@@ -115,7 +115,7 @@ async function insertInitialData() {
                 lastName: 'gege',
                 emailId: 'gege@example.com',
                 password: 'charliePass',
-                title: 'Consultant',
+                title: 'Provider',
                 description: 'bienvenue',
                 userTypeId: 2
             }
@@ -147,9 +147,9 @@ async function insertInitialData() {
             { id: 10, lat: 47.19191284028132, lon: 6.508789152059049 },
             { id: 11, lat: 47.1919197789844, lon: 6.507891763628524 },
             { id: 12, lat: 47.192736280633085, lon: 6.510221522053823 },
-            { id: 13, lat: 47.191847753261214, lon: 6.509701907295282 },
-            { id: 14, lat: 47.19237050106173, lon: 6.508623148075889 },
-            { id: 15, lat: 47.19146173477216, lon: 6.505773303271907 },
+            { id: 13, lat: 47.19181283484715, lon: 6.508306219679723 },
+            { id: 14, lat: 47.19244697265543, lon: 6.5098530473303295 },
+            { id: 15, lat: 47.193141787201725, lon: 6.510067540764504 },
             { id: 16, lat: 47.191636029645274, lon: 6.50806373409583 },
         ];
 
@@ -225,7 +225,7 @@ async function insertInitialData() {
                 image_path: "https://res.cloudinary.com/daafudcay/image/upload/v1743730459/buvette_r37gp0.jpg",
                 provider_id: 2,
                 id_emplacement: 1,
-                event_type_id: 4
+                event_type_id: 4 // buvette
             },
             {
                 title: "Course de Tracteurs à Pédales",
@@ -233,7 +233,7 @@ async function insertInitialData() {
                 image_path: "https://res.cloudinary.com/daafudcay/image/upload/v1743730477/course_tracteur_pedales_2_pwknv3.png",
                 provider_id: 3,
                 id_emplacement: null,
-                event_type_id: 1
+                event_type_id: 1 // course
             },
             {
                 title: "Restauration du Terroir",
@@ -241,7 +241,7 @@ async function insertInitialData() {
                 image_path: "restauration.jpg",
                 provider_id: 4,
                 id_emplacement: 2,
-                event_type_id: 5
+                event_type_id: 5 // réstoration
             },
             {
                 title: "Marché des Agriculteurs",
@@ -249,7 +249,7 @@ async function insertInitialData() {
                 image_path: "https://res.cloudinary.com/daafudcay/image/upload/v1743732728/salon_agriculture_provence_2022_banniere_htfao0.jpg",
                 provider_id: 5,
                 id_emplacement: 3,
-                event_type_id: 11
+                event_type_id: 11 // agriculteur
             },
             {
                 title: "Concours du Meilleur Laboureur",
@@ -257,7 +257,7 @@ async function insertInitialData() {
                 image_path: "concours_labour.jpg",
                 provider_id: 6,
                 id_emplacement: null,
-                event_type_id: 3
+                event_type_id: 3 // concours
             },
             {
                 title: "Exposition de Tracteurs Anciens",
@@ -265,7 +265,7 @@ async function insertInitialData() {
                 image_path: "expo_anciens.jpg",
                 provider_id: 2,
                 id_emplacement: 4,
-                event_type_id: 2
+                event_type_id: 2 // exposition
             },
             {
                 title: "Concert ",
@@ -273,7 +273,7 @@ async function insertInitialData() {
                 image_path: "concert_country.jpg",
                 provider_id: 3,
                 id_emplacement: 5,
-                event_type_id: 6
+                event_type_id: 6 // concert
             },
             {
                 title: "Atelier Mécanique pour Enfants",
@@ -281,7 +281,7 @@ async function insertInitialData() {
                 image_path: "atelier_mecanique.jpg",
                 provider_id: 4,
                 id_emplacement: 6,
-                event_type_id: 8
+                event_type_id: 8 // animations pour enfants
             },
             {
                 title: "Défi de Force des Tracteurs",
@@ -289,7 +289,7 @@ async function insertInitialData() {
                 image_path: "defi_force.jpg",
                 provider_id: 5,
                 id_emplacement: null,
-                event_type_id: 10
+                event_type_id: 10 // tours
             },
             {
                 title: "Animations pour Enfants",
@@ -297,7 +297,7 @@ async function insertInitialData() {
                 image_path: "https://res.cloudinary.com/daafudcay/image/upload/v1743732616/animation-enfant-1_gzhtdf.jpg",
                 provider_id: 6,
                 id_emplacement: 7,
-                event_type_id: 8
+                event_type_id: 8 // animations pour enfants
             },
             {
                 title: "Dégustation de Produits Locaux",
@@ -305,7 +305,7 @@ async function insertInitialData() {
                 image_path: "https://res.cloudinary.com/daafudcay/image/upload/v1743730456/restauration_g26c2j.jpg",
                 provider_id: 2,
                 id_emplacement: 8,
-                event_type_id: 9
+                event_type_id: 9 // dégustation
             },
             {
                 title: "Balade en Tracteur",
@@ -313,7 +313,7 @@ async function insertInitialData() {
                 image_path: "balade_tracteur.jpg",
                 provider_id: 3,
                 id_emplacement: 9,
-                event_type_id: 10
+                event_type_id: 10 // tours
             },
             {
                 title: "Concours d'Épouvantails",
@@ -321,7 +321,7 @@ async function insertInitialData() {
                 image_path: "concours_epouvantails.jpg",
                 provider_id: 4,
                 id_emplacement: 10,
-                event_type_id: 3
+                event_type_id: 3 // concours
             },
             {
                 title: "Démonstration de Moissonneuses",
@@ -329,7 +329,7 @@ async function insertInitialData() {
                 image_path: "demo_moissonneuse.jpg",
                 provider_id: 5,
                 id_emplacement: null,
-                event_type_id: 11
+                event_type_id: 11 // agriculteur
             },
             {
                 title: "Initiation à la Conduite de Tracteur",
@@ -337,7 +337,7 @@ async function insertInitialData() {
                 image_path: "initiation_tracteur.jpg",
                 provider_id: 6,
                 id_emplacement: 11,
-                event_type_id: 10
+                event_type_id: 10 // tours
             },
             {
                 title: "Spectacle de Voltige Équestre",
@@ -345,7 +345,7 @@ async function insertInitialData() {
                 image_path: "voltige_equestre.jpg",
                 provider_id: 2,
                 id_emplacement: null,
-                event_type_id: 7
+                event_type_id: 7 // boutique (le plus proche, si pas d’autre catégorie)
             }
         ];
 
@@ -355,6 +355,38 @@ async function insertInitialData() {
                 defaults: event
             });
         }
+
+
+        const eventDates = [
+            { event_id: 1, start_time: "10:00:00", end_time: "18:00:00" }, // Buvette Gourmande
+            { event_id: 2, start_time: "11:00:00", end_time: "12:00:00" }, // Course de Tracteurs à Pédales
+            { event_id: 3, start_time: "12:00:00", end_time: "14:30:00" }, // Restauration du Terroir
+            { event_id: 4, start_time: "09:00:00", end_time: "17:00:00" }, // Marché des Agriculteurs
+            { event_id: 5, start_time: "15:00:00", end_time: "16:30:00" }, // Concours du Meilleur Laboureur
+            { event_id: 6, start_time: "10:00:00", end_time: "16:00:00" }, // Exposition de Tracteurs Anciens
+            { event_id: 7, start_time: "19:00:00", end_time: "21:00:00" }, // Concert
+            { event_id: 8, start_time: "13:00:00", end_time: "15:00:00" }, // Atelier Mécanique pour Enfants
+            { event_id: 9, start_time: "14:00:00", end_time: "15:30:00" }, // Défi de Force des Tracteurs
+            { event_id: 10, start_time: "10:00:00", end_time: "17:00:00" }, // Animations pour Enfants
+            { event_id: 11, start_time: "11:30:00", end_time: "13:30:00" }, // Dégustation de Produits Locaux
+            { event_id: 12, start_time: "09:30:00", end_time: "10:30:00" }, // Balade en Tracteur
+            { event_id: 13, start_time: "16:00:00", end_time: "17:00:00" }, // Concours d'Épouvantails
+            { event_id: 14, start_time: "10:00:00", end_time: "11:00:00" }, // Démonstration de Moissonneuses
+            { event_id: 15, start_time: "15:00:00", end_time: "16:00:00" }, // Initiation à la Conduite de Tracteur
+            { event_id: 16, start_time: "17:30:00", end_time: "18:30:00" }  // Spectacle de Voltige Équestre
+        ];
+
+        for (const dates of eventDates) {
+            await EventDate.findOrCreate({
+                where: {
+                    event_id: dates.event_id,
+                    start_time: dates.start_time,
+                    end_time: dates.end_time
+                },
+                defaults: dates
+            });
+        }
+        
         
         
         
@@ -514,6 +546,196 @@ async function insertInitialData() {
             where: { email: "romainarnouxsecond@gmail.com" },
             defaults: { email: "romainarnouxsecond@gmail.com" }
         });
+
+
+        // les iscription + quelque user
+
+        const users = [
+            {
+                id: 9,
+                firstName: 'Lucas',
+                lastName: 'Martin',
+                emailId: 'lucas.martin@example.com',
+                password: 'motdepasse123',
+                userTypeId: 1
+            },
+            {
+                id: 10,
+                firstName: 'Claire',
+                lastName: 'Dubois',
+                emailId: 'claire.dubois@example.com',
+                password: 'motdepasse123',
+                userTypeId: 1
+            },
+            {
+                id: 11,
+                firstName: 'Hugo',
+                lastName: 'Lemoine',
+                emailId: 'hugo.lemoine@example.com',
+                password: 'motdepasse123',
+                userTypeId: 1
+            },
+            {
+                id: 12,
+                firstName: 'Sophie',
+                lastName: 'Garnier',
+                emailId: 'sophie.garnier@example.com',
+                password: 'motdepasse123',
+                userTypeId: 1
+            },
+            {
+                id: 13,
+                firstName: 'Nathan',
+                lastName: 'Bertrand',
+                emailId: 'nathan.bertrand@example.com',
+                password: 'motdepasse123',
+                userTypeId: 1
+            }, {
+                id: 14, firstName: 'Julie', lastName: 'Moreau', emailId: 'julie.moreau@example.com',
+                password: 'motdepasse123', userTypeId: 1
+            },
+            {
+                id: 15, firstName: 'Antoine', lastName: 'Roux', emailId: 'antoine.roux@example.com',
+                password: 'motdepasse123', userTypeId: 1
+            },
+            {
+                id: 16, firstName: 'Camille', lastName: 'Faure', emailId: 'camille.faure@example.com',
+                password: 'motdepasse123', userTypeId: 1
+            },
+            {
+                id: 17, firstName: 'Bastien', lastName: 'Lemoine', emailId: 'bastien.lemoine@example.com',
+                password: 'motdepasse123', userTypeId: 1
+            },
+            {
+                id: 18, firstName: 'Marion', lastName: 'Perrot', emailId: 'marion.perrot@example.com',
+                password: 'motdepasse123', userTypeId: 1
+            },
+            {
+                id: 19, firstName: 'Lucas', lastName: 'Rey', emailId: 'lucas.rey@example.com',
+                password: 'motdepasse123', userTypeId: 1
+            },
+            {
+                id: 20, firstName: 'Manon', lastName: 'Charrier', emailId: 'manon.charrier@example.com',
+                password: 'motdepasse123', userTypeId: 1
+            },
+            {
+                id: 21, firstName: 'Théo', lastName: 'Marchand', emailId: 'theo.marchand@example.com',
+                password: 'motdepasse123', userTypeId: 1
+            },
+            {
+                id: 22, firstName: 'Élise', lastName: 'Maury', emailId: 'elise.maury@example.com',
+                password: 'motdepasse123', userTypeId: 1
+            },
+            {
+                id: 23, firstName: 'Adrien', lastName: 'Coste', emailId: 'adrien.coste@example.com',
+                password: 'motdepasse123', userTypeId: 1
+            }
+        ];
+
+        const defileurs = [
+            {
+                user_id: 9,
+                tractor_brand: 'John Deere',
+                tractor_model: 'X350',
+                tractor_horsepower: 42,
+                tractor_image: 'https://example.com/tractors/john_deere_x350.jpg',
+                tractor_year: 2016,
+                validate: true
+            },
+            {
+                user_id: 10,
+                tractor_brand: 'Case IH',
+                tractor_model: 'Farmall 75C',
+                tractor_horsepower: 75,
+                tractor_image: 'https://example.com/tractors/case_farmall.jpg',
+                tractor_year: 2019,
+                validate: false
+            },
+            {
+                user_id: 11,
+                tractor_brand: 'Valtra',
+                tractor_model: 'N174',
+                tractor_horsepower: 174,
+                tractor_image: 'https://example.com/tractors/valtra_n174.jpg',
+                tractor_year: 2021,
+                validate: true
+            },
+            {
+                user_id: 12,
+                tractor_brand: 'Renault',
+                tractor_model: 'Ceres 95X',
+                tractor_horsepower: 95,
+                tractor_image: 'https://example.com/tractors/renault_ceres.jpg',
+                tractor_year: 2001,
+                validate: true
+            },
+            {
+                user_id: 13,
+                tractor_brand: 'Deutz-Fahr',
+                tractor_model: 'Agrotron 620',
+                tractor_horsepower: 160,
+                tractor_image: 'https://example.com/tractors/deutz_agrotron.jpg',
+                tractor_year: 2013,
+                validate: false
+            },
+            { user_id: 14, tractor_brand: 'Fendt', tractor_model: '720 Vario', tractor_horsepower: 200, tractor_image: 'https://example.com/tractors/fendt_720.jpg', tractor_year: 2020, validate: true },
+            { user_id: 15, tractor_brand: 'Kubota', tractor_model: 'M7-172', tractor_horsepower: 170, tractor_image: 'https://example.com/tractors/kubota_m7.jpg', tractor_year: 2018, validate: false },
+            { user_id: 16, tractor_brand: 'Massey Ferguson', tractor_model: '5711S', tractor_horsepower: 110, tractor_image: 'https://example.com/tractors/massey_5711s.jpg', tractor_year: 2019, validate: true },
+            { user_id: 17, tractor_brand: 'New Holland', tractor_model: 'T7.230', tractor_horsepower: 230, tractor_image: 'https://example.com/tractors/nh_t7.jpg', tractor_year: 2021, validate: true },
+            { user_id: 18, tractor_brand: 'John Deere', tractor_model: '6120M', tractor_horsepower: 120, tractor_image: 'https://example.com/tractors/jd_6120m.jpg', tractor_year: 2017, validate: false },
+            { user_id: 19, tractor_brand: 'Case IH', tractor_model: 'Maxxum 145', tractor_horsepower: 145, tractor_image: 'https://example.com/tractors/case_maxxum.jpg', tractor_year: 2022, validate: true },
+            { user_id: 20, tractor_brand: 'Claas', tractor_model: 'Arion 460', tractor_horsepower: 140, tractor_image: 'https://example.com/tractors/claas_arion.jpg', tractor_year: 2015, validate: true },
+            { user_id: 21, tractor_brand: 'Landini', tractor_model: '6C', tractor_horsepower: 114, tractor_image: 'https://example.com/tractors/landini_6c.jpg', tractor_year: 2013, validate: true },
+            { user_id: 22, tractor_brand: 'Valtra', tractor_model: 'T234', tractor_horsepower: 250, tractor_image: 'https://example.com/tractors/valtra_t234.jpg', tractor_year: 2020, validate: true },
+            { user_id: 23, tractor_brand: 'Renault', tractor_model: 'Ergos 100', tractor_horsepower: 100, tractor_image: 'https://example.com/tractors/renault_ergos.jpg', tractor_year: 2007, validate: false }
+        ];
+
+
+        const registrations = [
+            { public_id: 9, event_date_id: 1 },
+            { public_id: 10, event_date_id: 1 },
+            { public_id: 11, event_date_id: 2 },
+            { public_id: 12, event_date_id: 4 },
+            { public_id: 13, event_date_id: 4 },
+            { public_id: 14, event_date_id: 2 },
+            { public_id: 15, event_date_id: 2 },
+            { public_id: 16, event_date_id: 1 },
+            { public_id: 17, event_date_id: 1 },
+            { public_id: 18, event_date_id: 8 },
+            { public_id: 19, event_date_id: 9 },
+            { public_id: 20, event_date_id: 1 },
+            { public_id: 21, event_date_id: 4 },
+            { public_id: 22, event_date_id: 2 },
+            { public_id: 23, event_date_id: 3 },
+        ];
+// Users
+        for (const user of users) {
+            await User.findOrCreate({
+                where: { id: user.id },
+                defaults: user
+            });
+        }
+
+// Defileurs
+        for (const defileur of defileurs) {
+            await Defileur.findOrCreate({
+                where: { user_id: defileur.user_id },
+                defaults: defileur
+            });
+        }
+
+// Inscriptions au défilé
+        for (const registration of registrations) {
+            await Registration.findOrCreate({
+                where: {
+                    public_id: registration.public_id,
+                    event_date_id: registration.event_date_id
+                },
+                defaults: registration
+            });
+        }
+
+
 
         console.log('Données initiales insérées avec succès!');
     } catch (error) {
