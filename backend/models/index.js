@@ -72,7 +72,7 @@ async function insertInitialData() {
                 password: 'password123',
                 title: 'Manager',
                 description: 'I manage things',
-                userTypeId: 2
+                userTypeId: 3
             },
             {
                 firstName: 'Bob',
@@ -297,7 +297,7 @@ async function insertInitialData() {
                 image_path: "https://res.cloudinary.com/daafudcay/image/upload/v1743732616/animation-enfant-1_gzhtdf.jpg",
                 provider_id: 6,
                 id_emplacement: 7,
-                event_type_id: 9
+                event_type_id: 8
             },
             {
                 title: "Dégustation de Produits Locaux",
@@ -344,7 +344,7 @@ async function insertInitialData() {
                 description: "Un spectacle impressionnant alliant chevaux et acrobaties dans une ambiance western.",
                 image_path: "voltige_equestre.jpg",
                 provider_id: 2,
-                id_emplacement: 12,
+                id_emplacement: null,
                 event_type_id: 7
             }
         ];
