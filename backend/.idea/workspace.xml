@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="86787334-0b77-49bf-9ddf-847f734416aa" name="Changes" comment="fix bug user">
+      <change beforePath="$PROJECT_DIR$/routes/mapData.route.js" beforeDir="false" afterPath="$PROJECT_DIR$/routes/mapData.route.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../frontend/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../frontend/src/main.js" beforeDir="false" afterPath="$PROJECT_DIR$/../frontend/src/main.js" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="JavaScript File" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;benoitcatry&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/nponthie-iut90/fete_du_tracteur.git&quot;,
+    &quot;accountId&quot;: &quot;c4f80967-3995-4b44-b548-e472bdcc5ffd&quot;
+  }
+}</component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 8
+}</component>
+  <component name="ProjectId" id="2v9vdmWnospQ1SOFLqPBkVyhShc" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/home/benoit/Documents/IUT-main/deuxieme année/S4/R401-Services-web/projot/git/projetweb/projet 1/Frontent/frontentProjet1&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;npm.start.executor&quot;: &quot;Run&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/models" />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration name="start" type="js.build_tools.npm" temporary="true" nameIsGenerated="true">
+      <package-json value="$PROJECT_DIR$/package.json" />
+      <command value="run" />
+      <scripts>
+        <script value="start" />
+      </scripts>
+      <node-interpreter value="project" />
+      <envs />
+      <method v="2" />
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-9823dce3aa75-bf35d07a577b-intellij.indexing.shared.core-IU-252.25557.131" />
+        <option value="bundled-js-predefined-d6986cc7102b-b598e85cdad2-JavaScript-IU-252.25557.131" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="86787334-0b77-49bf-9ddf-847f734416aa" name="Changes" comment="let me cook" />
+      <created>1743570195790</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1743570195790</updated>
+      <workItem from="1743570198872" duration="652000" />
+      <workItem from="1743574206284" duration="11689000" />
+      <workItem from="1743589898890" duration="8249000" />
+      <workItem from="1743644385958" duration="9614000" />
+      <workItem from="1743680890959" duration="10978000" />
+      <workItem from="1743725165435" duration="14442000" />
+      <workItem from="1743745997569" duration="10000" />
+      <workItem from="1743746450898" duration="7705000" />
+      <workItem from="1743943161433" duration="1784000" />
+      <workItem from="1743960294256" duration="4716000" />
+      <workItem from="1743969020119" duration="671000" />
+      <workItem from="1745788552091" duration="41000" />
+      <workItem from="1745950694232" duration="630000" />
+      <workItem from="1746009414139" duration="749000" />
+      <workItem from="1746026127466" duration="98000" />
+      <workItem from="1756823875081" duration="407000" />
+    </task>
+    <task id="LOCAL-00001" summary="model sans donnée et le route pas sok encore">
+      <option name="closed" value="true" />
+      <created>1743574462289</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1743574462289</updated>
+    </task>
+    <task id="LOCAL-00002" summary="fix model normalement et combine de activité et event">
+      <option name="closed" value="true" />
+      <created>1743595093616</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1743595093616</updated>
+    </task>
+    <task id="LOCAL-00003" summary="fix bug user">
+      <option name="closed" value="true" />
+      <created>1743597364914</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1743597364914</updated>
+    </task>
+    <task id="LOCAL-00004" summary="fix bug user">
+      <option name="closed" value="true" />
+      <created>1743726221698</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1743726221698</updated>
+    </task>
+    <task id="LOCAL-00005" summary="fix bug user">
+      <option name="closed" value="true" />
+      <created>1743964647258</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1743964647258</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="let me cook" />
+    <MESSAGE value="model sans donnée et le route pas sok encore" />
+    <MESSAGE value="fix model normalement et combine de activité et event" />
+    <MESSAGE value="fix bug user" />
+    <option name="LAST_COMMIT_MESSAGE" value="fix bug user" />
+  </component>
+</project>

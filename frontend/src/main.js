@@ -6,7 +6,7 @@ import router from './router';
 import store from './store';
 import VueI18n from 'vue-i18n';
 import { BootstrapVue } from 'bootstrap-vue';
-
+import { createPinia } from 'pinia';
 import 'bootstrap/dist/css/bootstrap.css';
 import 'bootstrap-vue/dist/bootstrap-vue.css';
 import 'leaflet/dist/leaflet.css';
@@ -15,8 +15,10 @@ import 'leaflet/dist/leaflet.css';
 import fr from '@/locales/fr.json';
 import en from '@/locales/en.json';
 
+
 Vue.use(BootstrapVue);
 Vue.use(VueI18n);
+
 Vue.config.productionTip = false;
 
 // Récupérer la langue depuis localStorage, sinon utiliser 'fr' par défaut
