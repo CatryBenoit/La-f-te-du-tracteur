@@ -1,3 +1,11 @@
+<!-- PORTFOLIO_CONFIG
+system: Scolaire
+tech: JavaScript / VueJS / MySQL / HTML / CSS
+desc: Développement d'une plateforme web facilitant l'organisation de la Fête du Tracteur avec gestion des réservations, des activités, des intervenants et intégration d'une carte interactive afin d'améliorer l'expérience des visiteurs et des organisateurs.
+color: #16a34a
+-->
+
+
 # sae
 
 ## Project setup
